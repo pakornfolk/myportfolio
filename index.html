@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#101218" name="theme-color"/>
+  <meta content="Pakornkiat Vonma — Full-Stack Developer Portfolio. Selected work in web, mobile, DevOps, QA and IoT." name="description"/>
+  <title>
+   Pakornkiat Vonma — Full-Stack Developer
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="css/main.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div aria-hidden="true" class="ambient">
+  </div>
+  <header class="site-header">
+   <nav aria-label="Main navigation" class="nav wrap">
+    <a aria-label="Home" class="brand" href="#home">
+     <span class="brand-symbol">
+      p
+      <span>
+       .
+      </span>
+     </span>
+     <span>
+      PAKORNKIAT
+      <small>
+       PORTFOLIO / 2026
+      </small>
+     </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+     <a data-i18n="navWork" href="#work">
+      Projects
+     </a>
+     <a data-i18n="navAbout" href="#about">
+      About
+     </a>
+     <a data-i18n="navSkills" href="#skills">
+      Skills
+     </a>
+     <a data-i18n="navExperience" href="#experience">
+      Experience
+     </a>
+     <a data-i18n="navContact" href="#contact">
+      Contact
+     </a>
+    </div>
+    <div class="nav-actions">
+     <button aria-label="Toggle theme" class="utility" id="themeToggle">
+      ☼
+     </button>
+     <button aria-label="Switch language" class="utility lang" id="langToggle">
+      EN
+     </button>
+     <button aria-expanded="false" aria-label="Open navigation" class="utility mobile-toggle" id="menuToggle">
+      ☰
+     </button>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section class="hero wrap" id="home">
+    <div class="hero-main reveal">
+     <h1>
+      <span data-i18n="heroTitleA">
+       Hello
+      </span>
+      <br/>
+      <em data-i18n="heroTitleB">
+       I'm Folk
+      </em>
+     </h1>
+     <p class="hero-role">
+      <span data-i18n="heroStudent">
+       ICT Mahidol University
+      </span>
+     </p>
+     <p class="hero-description" data-i18n="heroDesc">
+      I'm Pakornkiat Vonma, a third-year Digital Science and Technology student. I am interested in a Full-stack Developer (Web & App) and in Software Development. I have gained practical experience through internships and various university projects. Please feel free to take a look at my work—thank you!
+     <div class="hero-buttons">
+      <a class="button primary" href="#work">
+       <span data-i18n="viewWork">
+        Explore my work
+       </span>
+       <span>
+        ↗
+       </span>
+      </a>
+      <a class="button ghost" href="https://line.me/ti/p/~folk.za7" rel="noopener noreferrer" target="_blank">
+       <span data-i18n="sayHello">
+        Contact on LINE
+       </span>
+       <span>
+        ↗
+       </span>
+      </a>
+     </div>
+     <div class="hero-meta">
+      <span>
+       HTML / CSS / JS
+      </span>
+      <span>
+       REACT / SPRING BOOT
+      </span>
+      <span>
+       QA / DEVOPS / IOT
+      </span>
+     </div>
+    </div>
+    <div class="hero-side reveal">
+     <div class="portrait-shell">
+      <img alt="Portrait of Pakornkiat Vonma" src="assets/images/profile.jpg"/>
+      <div class="portrait-overlay">
+       <span>
+        PAKORNKIAT VONMA
+       </span>
+      </div>
+     </div>
+     <div class="portrait-sticker">
+      <span class="sticker-star">
+       ✳
+      </span>
+      <span>
+       LEARN.
+       <br/>
+       BUILD.
+       <br/>
+       IMPROVE.
+      </span>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="work">
+    <div class="section-head reveal">
+     <div>
+      <div class="section-index">
+       01 /
+       <span data-i18n="workEyebrow">
+        SELECTED WORK
+       </span>
+      </div>
+      <h2 data-i18n="workTitle">
+       Things I've built
+       <span class="accent-dot">
+        .
+       </span>
+      </h2>
+      <p data-i18n="workDesc">
+       A collection of university projects, personal experiments and real-world web work.
+      </p>
+     </div>
+     <span class="section-count" id="projectCount">
+      — PROJECTS
+     </span>
+    </div>
+    <div aria-label="Project filters" class="filters reveal" id="filters">
+    </div>
+    <div class="project-grid" id="projectGrid">
+    </div>
+   </section>
+   <section class="section about-section" id="about">
+    <div class="wrap about-layout">
+     <div class="reveal">
+      <div class="section-index">
+       02 / ABOUT ME
+      </div>
+      <h2 data-i18n="aboutTitle">
+       Curious about how things work
+       <span class="accent-dot">
+        .
+       </span>
+      </h2>
+     </div>
+     <div class="about-copy reveal">
+      <p data-i18n="aboutP1">
+       I'm Folk, a third-year Digital Science and Technology student at Mahidol University's Faculty of ICT. My interests span frontend, backend and the process of making software reliable.
+      </p>
+      <p data-i18n="aboutP2">
+       I've worked on real websites, university team projects and hands-on technical labs. I enjoy learning by building, solving problems with teammates and improving the little details that make products easier to use.
+      </p>
+      <div class="about-tags">
+       <span>
+        FULL-STACK
+       </span>
+       <span>
+        WEB &amp; MOBILE
+       </span>
+       <span>
+        DEVOPS &amp; QA
+       </span>
+       <span>
+        IOT
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="skills">
+    <div class="section-head reveal">
+     <div>
+      <div class="section-index">
+       03 / TOOLKIT
+      </div>
+      <h2 data-i18n="skillsTitle">
+       Tools I work with
+       <span class="accent-dot">
+        .
+       </span>
+      </h2>
+      <p data-i18n="skillsDesc">
+       Technologies I've used in coursework and projects — always learning more.
+      </p>
+     </div>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+    </div>
+   </section>
+   <section class="section wrap" id="experience">
+    <div class="section-head reveal">
+     <div>
+      <div class="section-index">
+       04 / JOURNEY
+      </div>
+      <h2 data-i18n="experienceTitle">
+       Learning by doing
+       <span class="accent-dot">
+        .
+       </span>
+      </h2>
+     </div>
+    </div>
+    <div class="experience-grid">
+     <article class="experience-card reveal">
+      <span class="experience-number">
+       01 / EDUCATION
+      </span>
+      <span class="experience-year">
+       2023 — PRESENT
+      </span>
+      <h3 data-i18n="eduTitle">
+       Mahidol University
+      </h3>
+      <p data-i18n="eduSubtitle">
+       Faculty of ICT · Digital Science and Technology
+      </p>
+      <p data-i18n="eduDesc">
+       Third-year student exploring software development, databases, mobile apps, DevOps and software testing through coursework and team projects.
+      </p>
+     </article>
+     <article class="experience-card reveal">
+      <span class="experience-number">
+       02 / EXPERIENCE (Year 2)
+      </span>
+      <span class="experience-year">
+       JUN — JUL 2026 (2 month)
+      </span>
+      <h3 data-i18n="internTitle">
+       Faculty of Nursing, Mahidol University
+      </h3>
+      <p data-i18n="internSubtitle">
+       Web Administrator · Internship
+      </p>
+      <p data-i18n="internDesc">
+       Improved departmental websites and supported IT and audiovisual tasks. Worked on information layout, usability and web content in Thai and English.
+      </p>
+      <a class="internship-explore action-float" href="internship/index.html">
+       <span data-i18n="internExplore">
+        ดูรายละเอียดการฝึกงาน
+       </span>
+       <span>
+        ↗
+       </span>
+      </a>
+     </article>
+    </div>
+   </section>
+   <section class="contact-section" id="contact">
+    <div class="wrap contact-inner reveal">
+     <div class="section-index">
+      05 / CONTACT
+     </div>
+     <h2 data-i18n="contactTitle">
+      Let's connect
+      <span class="accent-dot">
+       .
+      </span>
+     </h2>
+     <a class="button contact-button" href="https://line.me/ti/p/~folk.za7" rel="noopener noreferrer" target="_blank">
+      <span data-i18n="contactButton">
+       Chat with me on LINE
+      </span>
+      <span>
+       ↗
+      </span>
+     </a>
+     <div class="contact-socials">
+      <a href="https://github.com/pakornfolk" rel="noopener noreferrer" target="_blank">
+       GITHUB ↗
+      </a>
+      <a href="mailto:pakornfolk10@gmail.com">
+       EMAIL ↗
+      </a>
+      <a href="https://www.instagram.com/10_.pakxrnvm/" rel="noopener noreferrer" target="_blank">
+       INSTAGRAM ↗
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer wrap">
+   <a class="footer-brand" href="#home">
+    P
+    <span>
+     .
+    </span>
+   </a>
+   <span>
+    © 2026 PAKORNKIAT VONMA
+   </span>
+   <a data-i18n="backTop" href="#home">
+    BACK TO TOP ↑
+   </a>
+  </footer>
+  <dialog class="project-dialog" id="projectDialog">
+   <button aria-label="Close project details" class="dialog-close" id="closeDialog">
+    ✕
+   </button>
+   <div id="dialogContent">
+   </div>
+  </dialog>
+  <script defer="" src="js/app.js">
+  </script>
+ </body>
+</html>
