@@ -1039,3 +1039,27 @@ h1 em {
 .light .internship-explore, .light .intern-back { background: #252d22; color: #f4ffe2; }
 @keyframes actionFloat { 0%,100% {translate:0 0} 50% {translate:0 -5px} }
 @media (prefers-reduced-motion: reduce) { .internship-explore { animation: none; } }
+
+
+/* INTERNSHIP JOURNEY — three accessible navigation cards */
+.internship-journey {padding-top:36px;}
+.journey-intro {max-width:680px; color:var(--muted,#aeb7b2); margin-top:14px; line-height:1.8;}
+.journey-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;}
+.journey-card {display:flex;flex-direction:column;gap:12px;min-width:0;min-height:260px;padding:26px;border:1px solid #3c4840;border-radius:22px;background:#1b2320;color:#f5f7f3;text-decoration:none;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;}
+.journey-card:hover,.journey-card:focus-visible {transform:translateY(-6px);border-color:#b8e67c;box-shadow:0 16px 40px rgba(0,0,0,.18);outline-offset:4px;}
+.journey-top {display:flex;justify-content:space-between;gap:12px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.08em;}
+.journey-top i {font-size:16px;transition:transform .3s ease;}
+.journey-card:hover .journey-top i {transform:translate(3px,-3px);}
+.journey-status {margin-top:12px;color:#c8f68a;font-size:11px;font-weight:700;letter-spacing:.07em;}
+.journey-status i {margin-right:5px;}
+.journey-card h3 {font-size:clamp(19px,2vw,24px);line-height:1.4;margin:0;color:inherit;}
+.journey-card p {font-size:13px;line-height:1.7;color:#c3cec5;margin:0;}
+.journey-action {margin-top:auto;align-self:flex-start;padding:10px 16px;border-radius:999px;background:#c9fa75;color:#172016;font-size:12px;font-weight:700;}
+.journey-done {background:linear-gradient(145deg,#2b3a30,#17221d);border-color:#71896b;}
+body.light .journey-card {background:#f0f3e9;color:#1c2921;border-color:#c4d0bd;}
+body.light .journey-done {background:#e5eddc;}
+body.light .journey-card p {color:#4d5e52;}
+body.light .journey-status {color:#3e6429;}
+body.light .journey-action {background:#385c27;color:#fff;}
+@media(max-width:850px){.journey-grid{grid-template-columns:1fr}.journey-card{min-height:215px}}
+@media(prefers-reduced-motion:reduce){.journey-card,.journey-top i{transition:none}}

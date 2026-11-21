@@ -19,7 +19,7 @@ const copy = {
      aboutP1: 'ผมโฟล์ค นักศึกษาชั้นปีที่ 3 สาขาวิทยาการและเทคโนโลยีดิจิทัล คณะ ICT มหาวิทยาลัยมหิดล สนใจทั้งงาน Frontend, Backend และการพัฒนาซอฟต์แวร์ให้ใช้งานได้จริง',
      aboutP2: 'ที่ผ่านมาได้ทำเว็บไซต์ที่ใช้งานจริง โปรเจกต์มหาวิทยาลัย และงานทดลองด้านเทคโนโลยี ชอบแก้ปัญหา เรียนรู้จากการทำงานเป็นทีม และปรับรายละเอียดเล็ก ๆ ให้ผู้ใช้งานสะดวกขึ้น',
      skillsTitle: 'เทคโนโลยีที่ใช้<span class="accent-dot">.</span>',
-     skillsDesc: 'เครื่องมือและเทคโนโลยีที่เคยใช้ในโปรเจกต์และรายวิชา ยังเรียนรู้เพิ่มเติมอยู่เสมอ',
+     skillsDesc: 'เครื่องมือและเทคโนโลยีที่ใช้ในการทำงาน — ยังเรียนรู้เพิ่มเติมอยู่เสมอ',
      experienceTitle: 'เรียนรู้ผ่านประสบการณ์<span class="accent-dot">.</span>',
      eduTitle: 'มหาวิทยาลัยมหิดล',
      eduSubtitle: 'คณะ ICT · สาขาวิทยาการและเทคโนโลยีดิจิทัล',
@@ -30,7 +30,7 @@ const copy = {
      internExplore: 'ดูรายละเอียดการฝึกงาน',
      contactTitle: 'ช่องทางการติดต่อ<span class="accent-dot">.</span>',
      contactButton: 'ติดต่อผ่าน LINE',
-     backTop: 'กลับขึ้นด้านบน ↑',
+     backTop: 'กลับขึ้นด้านบน <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>',
      all: 'ทั้งหมด',
      personal: 'ส่วนตัว / งานจริง',
      university: 'มหาวิทยาลัย',
@@ -41,7 +41,16 @@ const copy = {
      report: 'รายงาน',
      figma: 'Figma',
      features: 'สิ่งที่ทำ',
-     learnings: 'สิ่งที่ได้เรียนรู้'
+     learnings: 'สิ่งที่ได้เรียนรู้',
+     journeyTitle: 'เส้นทางการฝึกงาน<span class="accent-dot">.</span>',
+     journeyDesc: 'ประสบการณ์ฝึกงานแต่ละช่วงของการศึกษา พร้อมพื้นที่สำหรับผลงานในอนาคต',
+     journeyDone: 'เสร็จสิ้นแล้ว',
+     journeyY2: 'คณะพยาบาลศาสตร์ มหาวิทยาลัยมหิดล',
+     journeyY3: 'ฝึกงานปี 3',
+     journeyY4: 'ฝึกงานปี 4',
+     journeyPending: 'รอเพิ่มประสบการณ์และผลงาน',
+     journeyView: 'ดูรายละเอียดการฝึกงาน',
+     journeyExplore: 'ดูหน้าฝึกงาน'
   },
    en: {
      navWork: 'Projects',
@@ -62,7 +71,7 @@ const copy = {
      aboutP1: "I'm Folk, a third-year Digital Science and Technology student at Mahidol University's Faculty of ICT. My interests span frontend, backend and making software reliable.",
      aboutP2: "I've worked on real websites, university team projects and hands-on technical labs. I enjoy learning by building, solving problems with teammates and improving the details that make products easier to use.",
      skillsTitle: 'Tools I work with<span class="accent-dot">.</span>',
-     skillsDesc: "Technologies I've used in coursework and projects — always learning more.",
+     skillsDesc: "Technologies I've used in work — always learning more.",
      experienceTitle: 'Learning by doing<span class="accent-dot">.</span>',
      eduTitle: 'Mahidol University',
      eduSubtitle: 'Faculty of ICT · Digital Science and Technology',
@@ -73,7 +82,7 @@ const copy = {
      internExplore: 'Explore internship experience',
      contactTitle: 'Contact channel<span class="accent-dot">.</span>',
      contactButton: 'Chat with me on LINE',
-     backTop: 'BACK TO TOP ↑',
+     backTop: 'BACK TO TOP <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>',
      all: 'All projects',
      personal: 'Personal / Live',
      university: 'University',
@@ -84,7 +93,16 @@ const copy = {
      report: 'Report',
      figma: 'Figma',
      features: 'Features',
-     learnings: 'What I learned'
+     learnings: 'What I learned',
+     journeyTitle: 'Internship journey<span class="accent-dot">.</span>',
+     journeyDesc: 'A record of hands-on experience, with room for the next chapters.',
+     journeyDone: 'COMPLETED',
+     journeyY2: 'Faculty of Nursing, Mahidol University',
+     journeyY3: 'Year 3 internship',
+     journeyY4: 'Year 4 internship',
+     journeyPending: 'Experience and projects to be added.',
+     journeyView: 'Explore experience',
+     journeyExplore: 'View internship page'
   }
 };
 const skills = [['Programming Languages', ['HTML', 'CSS', 'JavaScript', 'Dart', 'Python', 'Java']], ['Frontend & Mobile', ['React', 'Flutter', 'Responsive Design', 'HTML5', 'CSS3']], ['Backend & APIs', ['Spring Boot', 'Node.js', 'REST APIs', 'Postman']], ['Database & Cloud', ['PostgreSQL', 'MySQL', 'Firebase', 'Supabase']], ['DevOps & Deployment', ['Docker', 'Git', 'GitHub Actions (CI/CD)', 'Netlify', 'Vercel']], ['QA & Testing', ['JUnit 5', 'Playwright', 'Unit Testing', 'E2E Testing', 'Automated Testing']], ['Design & Collaboration', ['Figma', 'GitHub', 'Teamwork']]];
@@ -106,7 +124,7 @@ function projectPreview(p, index) {
   const safeDomain = escapeHTML(domain);
   const presets = {
     'nt-service': { brand: 'NT<span>SERVICE</span>', nav: 'HOME　 SERVICES　 CONTACT', eyebrow: 'YOUR TRUSTED AUTO CARE', headline: 'KEEP YOUR<br>CAR <em>RUNNING.</em>', foot: 'FAMILY BUSINESS · WEB APPLICATION', style: 'garage' },
-    'littlemagic-queue': { brand: 'little<span>magic ✦</span>', nav: 'BOOK　 PLAY　 EXPLORE', eyebrow: 'BOARD GAME CAFÉ', headline: 'A LITTLE<br><em>MAGIC.</em>', foot: 'BOOKING · REAL-TIME QUEUE', style: 'magic' },
+    'littlemagic-queue': { brand: 'little<span>magic <i class="fa-solid fa-star" aria-hidden="true"></i></span>', nav: 'BOOK　 PLAY　 EXPLORE', eyebrow: 'BOARD GAME CAFÉ', headline: 'A LITTLE<br><em>MAGIC.</em>', foot: 'BOOKING · REAL-TIME QUEUE', style: 'magic' },
     'frontend-decoded': { brand: '&lt;/&gt; <span>DECODED</span>', nav: 'HTML　 CSS　 JS', eyebrow: 'LEARN BY BUILDING', headline: 'CODE.<br><em>CREATE.</em>', foot: 'INTERACTIVE LEARNING', style: 'code' },
     'internship-who': { brand: 'WHO <span>CC</span>', nav: 'ABOUT　 RESEARCH', eyebrow: 'MAHIDOL UNIVERSITY', headline: 'HEALTH<br><em>FOR ALL.</em>', foot: 'INSTITUTIONAL WEBSITE', style: 'health' },
     'internship-mn': { brand: 'MAHIDOL <span>ICT</span>', nav: 'ACADEMICS　 PEOPLE', eyebrow: 'FACULTY OF NURSING', headline: 'MEDICAL<br><em>NURSING.</em>', foot: 'INTERNSHIP · WEB', style: 'health' },
@@ -124,9 +142,9 @@ function projectPreview(p, index) {
     foot: escapeHTML((p.tech || []).slice(0, 3).join(' · ')), style: 'generic'
   };
   return `<div class="project-visual project-preview preview-${preset.style}" aria-label="${escapeHTML(localized(p.title))}">
-    <div class="preview-browser"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-domain">${safeDomain}</span><span class="browser-arrow">↗</span></div>
+    <div class="preview-browser"><span class="browser-dots"><i></i><i></i><i></i></span><span class="browser-domain">${safeDomain}</span><span class="browser-arrow"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span></div>
     <div class="preview-page"><div class="preview-navbar"><strong>${preset.brand}</strong><small>${preset.nav}</small></div>
-    <div class="preview-content"><span class="preview-eyebrow">${preset.eyebrow}</span><div class="preview-headline">${preset.headline}</div><div class="preview-bottom"><span>${preset.foot}</span><span class="preview-action">EXPLORE ↗</span></div></div>
+    <div class="preview-content"><span class="preview-eyebrow">${preset.eyebrow}</span><div class="preview-headline">${preset.headline}</div><div class="preview-bottom"><span>${preset.foot}</span></div></div>
     <div class="preview-deco" aria-hidden="true"></div></div>
   </div>`;
 }
@@ -146,15 +164,15 @@ function renderProjects() {
         <div class="project-topline"><span>${escapeHTML(category)}</span><span>${String(ix + 1).padStart(2, '0')} / ${PROJECTS.length}</span></div>
         <h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p>
         <div class="chips">${(p.tech || []).slice(0, 5).map(x => `<span class="chip">${escapeHTML(x)}</span>`).join('')}</div>
-        <div class="project-footer"><button type="button" data-project="${ix}">${t('details')} ↗</button>
-        ${links.github ? `<a href="${escapeHTML(links.github)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>` : links.live ? `<a href="${escapeHTML(links.live)}" target="_blank" rel="noopener noreferrer">${t('demo')} ↗</a>` : links.report ? `<a href="${escapeHTML(links.report)}" target="_blank" rel="noopener noreferrer">PDF ↗</a>` : '<span></span>'}</div>
+        <div class="project-footer"><button type="button" data-project="${ix}">${t('details')} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+        ${links.github ? `<a href="${escapeHTML(links.github)}" target="_blank" rel="noopener noreferrer">GITHUB <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : links.live ? `<a href="${escapeHTML(links.live)}" target="_blank" rel="noopener noreferrer">${t('demo')} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : links.report ? `<a href="${escapeHTML(links.report)}" target="_blank" rel="noopener noreferrer">PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : '<span></span>'}</div>
       </div></article>`;
   }).join('');
   document.querySelectorAll('[data-project]').forEach(b => b.addEventListener('click', () => openProject(Number(b.dataset.project))));
 }
 function renderSkills() { $('skillsGrid').innerHTML = skills.map(([name, items], i) => `<article class="skill-card reveal visible"><span class="skill-index">0${i + 1} / TOOLKIT</span><h3>${name}</h3><div class="skill-list">${items.map(x => `<span>${escapeHTML(x)}</span>`).join('')}</div></article>`).join(''); }
-function openProject(i) { const p = PROJECTS[i], links = p.links || {}, features = localized(p.features), learnings = localized(p.learnings); const list = a => Array.isArray(a) && a.length ? `<ul>${a.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul>` : ''; const buttons = [['live', 'demo'], ['github', 'source'], ['figma', 'figma'], ['report', 'report']].filter(([key]) => links[key]).map(([key, label]) => `<a href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${t(label)} ↗</a>`).join(''); $('dialogContent').innerHTML = `<div class="section-index">${escapeHTML(localized(p.category))}</div><h2>${escapeHTML(localized(p.title))}</h2><p>${escapeHTML(localized(p.desc))}</p><div class="chips">${(p.tech || []).map(x => `<span class="chip">${escapeHTML(x)}</span>`).join('')}</div>${Array.isArray(features) && features.length ? `<h3 style="margin-top:26px">${t('features')}</h3>${list(features)}` : ''}${Array.isArray(learnings) && learnings.length ? `<h3 style="margin-top:22px">${t('learnings')}</h3>${list(learnings)}` : ''}<div class="dialog-links">${buttons}</div>`; $('projectDialog').showModal(); }
-function applyTheme() { document.body.classList.toggle('light', theme === 'light'); $('themeToggle').textContent = theme === 'light' ? '☾' : '☼'; localStorage.setItem('folio_theme', theme); }
+function openProject(i) { const p = PROJECTS[i], links = p.links || {}, features = localized(p.features), learnings = localized(p.learnings); const list = a => Array.isArray(a) && a.length ? `<ul>${a.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul>` : ''; const buttons = [['live', 'demo'], ['github', 'source'], ['figma', 'figma'], ['report', 'report']].filter(([key]) => links[key]).map(([key, label]) => `<a href="${escapeHTML(links[key])}" target="_blank" rel="noopener noreferrer">${t(label)} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`).join(''); $('dialogContent').innerHTML = `<div class="section-index">${escapeHTML(localized(p.category))}</div><h2>${escapeHTML(localized(p.title))}</h2><p>${escapeHTML(localized(p.desc))}</p><div class="chips">${(p.tech || []).map(x => `<span class="chip">${escapeHTML(x)}</span>`).join('')}</div>${Array.isArray(features) && features.length ? `<h3 style="margin-top:26px">${t('features')}</h3>${list(features)}` : ''}${Array.isArray(learnings) && learnings.length ? `<h3 style="margin-top:22px">${t('learnings')}</h3>${list(learnings)}` : ''}<div class="dialog-links">${buttons}</div>`; $('projectDialog').showModal(); }
+function applyTheme() { document.body.classList.toggle('light', theme === 'light'); $('themeToggle').innerHTML = theme === 'light' ? '<i class="fa-solid fa-moon" aria-hidden="true"></i>' : '<i class="fa-solid fa-sun" aria-hidden="true"></i>'; localStorage.setItem('folio_theme', theme); }
 $('themeToggle').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); });
 $('langToggle').addEventListener('click', () => { lang = lang === 'th' ? 'en' : 'th'; applyLang(); });
 $('menuToggle').addEventListener('click', () => { const opened = $('navLinks').classList.toggle('open'); $('menuToggle').setAttribute('aria-expanded', String(opened)); });
