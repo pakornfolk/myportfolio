@@ -1,0 +1,16 @@
+{
+  "name": "pakornkiat-portfolio",
+  "version": "2.0.0",
+  "description": "Pakornkiat Vonma - Full-Stack Portfolio & Resume (Express + MySQL + Admin CMS)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "db:init": "node database/init.js",
+    "supabase:seed-sql": "node database/generate-supabase-seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

@@ -1,0 +1,256 @@
+(() => {
+  let clientInstance = null;
+
+  function isConfigured() {
+    const cfg = window.SUPABASE_CONFIG || {};
+    return Boolean(
+      window.supabase &&
+      typeof cfg.url === 'string' &&
+      cfg.url.trim().startsWith('https://') &&
+      typeof cfg.anonKey === 'string' &&
+      cfg.anonKey.trim().length > 20
+    );
+  }
+
+  function getClient() {
+    if (!isConfigured()) {
+      throw new Error('Supabase is not configured in public/js/supabase-config.js');
+    }
+    if (!clientInstance) {
+      const cfg = window.SUPABASE_CONFIG;
+      clientInstance = window.supabase.createClient(cfg.url.trim(), cfg.anonKey.trim());
+    }
+    return clientInstance;
+  }
+
+  function slugifyId(text, prefix = 'item') {
+    const slug = String(text || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return slug || `${prefix}-${Date.now()}`;
+  }
+
+  function mapProjectRow(row) {
+    return {
+      id: row.id,
+      groupType: row.group_type,
+      kind: row.kind,
+      isSpotlight: Boolean(row.is_spotlight),
+      icon: row.icon,
+      previewType: row.preview_type,
+      previewStyle: row.preview_style,
+      previewHeadline: row.preview_headline,
+      previewSubline: row.preview_subline,
+      addressUrl: row.address_url,
+      category: { th: row.category_th, en: row.category_en },
+      title: { th: row.title_th, en: row.title_en },
+      desc: { th: row.desc_th, en: row.desc_en },
+      tech: Array.isArray(row.tech) ? row.tech : [],
+      features: row.features || { th: [], en: [] },
+      learnings: row.learnings || { th: [], en: [] },
+      links: row.links || {},
+      sortOrder: Number(row.sort_order || 0)
+    };
+  }
+
+  function toProjectRow(input, fixedId = null) {
+    const id = fixedId || (input.id ? slugifyId(input.id, 'project') : slugifyId(input.title?.en || input.title?.th, 'project'));
+    return {
+      id,
+      group_type: ['personal', 'university', 'internship'].includes(input.groupType) ? input.groupType : 'personal',
+      kind: input.kind || 'Personal',
+      is_spotlight: Boolean(input.isSpotlight),
+      icon: input.icon || 'ri-window-line',
+      preview_type: ['browser', 'mobile', 'api', 'iot'].includes(input.previewType) ? input.previewType : 'browser',
+      preview_style: ['sky', 'amber', 'rose', 'emerald', 'cyan', 'indigo', 'violet'].includes(input.previewStyle) ? input.previewStyle : 'sky',
+      preview_headline: String(input.previewHeadline || '').trim(),
+      preview_subline: String(input.previewSubline || '').trim(),
+      address_url: String(input.addressUrl || '').trim(),
+      category_th: String(input.category?.th || '').trim(),
+      category_en: String(input.category?.en || '').trim(),
+      title_th: String(input.title?.th || '').trim(),
+      title_en: String(input.title?.en || '').trim(),
+      desc_th: String(input.desc?.th || '').trim(),
+      desc_en: String(input.desc?.en || '').trim(),
+      tech: Array.isArray(input.tech) ? input.tech : [],
+      features: input.features || { th: [], en: [] },
+      learnings: input.learnings || { th: [], en: [] },
+      links: {
+        live: input.links?.live || null,
+        github: input.links?.github || null,
+        figma: input.links?.figma || null,
+        report: input.links?.report || null
+      },
+      sort_order: Number(input.sortOrder || 0),
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  function mapSkillRow(row) {
+    return {
+      id: row.id,
+      icon: row.icon,
+      title: { th: row.title_th, en: row.title_en },
+      items: Array.isArray(row.items) ? row.items : [],
+      sortOrder: Number(row.sort_order || 0)
+    };
+  }
+
+  function toSkillRow(input, fixedId = null) {
+    const id = fixedId || (input.id ? slugifyId(input.id, 'skill') : slugifyId(input.title?.en || input.title?.th, 'skill'));
+    return {
+      id,
+      icon: input.icon || 'ri-code-s-slash-line',
+      title_th: String(input.title?.th || '').trim(),
+      title_en: String(input.title?.en || '').trim(),
+      items: Array.isArray(input.items) ? input.items : [],
+      sort_order: Number(input.sortOrder || 0),
+      updated_at: new Date().toISOString()
+    };
+  }
+
+  async function fetchPortfolio() {
+    const sb = getClient();
+    const [profileRes, skillsRes, projectsRes, internRes] = await Promise.all([
+      sb.from('profile').select('data').eq('id', 1).maybeSingle(),
+      sb.from('skill_groups').select('*').order('sort_order', { ascending: true }),
+      sb.from('projects').select('*').order('sort_order', { ascending: true }),
+      sb.from('internships').select('*').order('year_number', { ascending: true })
+    ]);
+
+    for (const r of [profileRes, skillsRes, projectsRes, internRes]) {
+      if (r.error) throw new Error(r.error.message);
+    }
+
+    return {
+      mode: 'supabase',
+      profile: profileRes.data?.data || {},
+      skills: (skillsRes.data || []).map(mapSkillRow),
+      projects: (projectsRes.data || []).map(mapProjectRow),
+      internships: (internRes.data || []).map((r) => r.data).filter(Boolean)
+    };
+  }
+
+  async function signIn(email, password) {
+    const sb = getClient();
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(error.message);
+    return data.session;
+  }
+
+  async function signOut() {
+    const sb = getClient();
+    const { error } = await sb.auth.signOut();
+    if (error) throw new Error(error.message);
+  }
+
+  async function getSession() {
+    const sb = getClient();
+    const { data, error } = await sb.auth.getSession();
+    if (error) throw new Error(error.message);
+    return data.session;
+  }
+
+  async function saveProfile(profilePayload) {
+    const sb = getClient();
+    const { error } = await sb
+      .from('profile')
+      .upsert({ id: 1, data: profilePayload, updated_at: new Date().toISOString() });
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', profile: profilePayload };
+  }
+
+  async function createProject(input) {
+    const sb = getClient();
+    const row = toProjectRow(input);
+    const { data: existing } = await sb.from('projects').select('id').eq('id', row.id).maybeSingle();
+    if (existing) {
+      row.id = `${row.id}-${Date.now().toString().slice(-4)}`;
+    }
+    const { data, error } = await sb.from('projects').insert(row).select('*').single();
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', project: mapProjectRow(data) };
+  }
+
+  async function updateProject(id, input) {
+    const sb = getClient();
+    const row = toProjectRow(input, id);
+    const { data, error } = await sb.from('projects').update(row).eq('id', id).select('*').single();
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', project: mapProjectRow(data) };
+  }
+
+  async function deleteProject(id) {
+    const sb = getClient();
+    const { error } = await sb.from('projects').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', id };
+  }
+
+  async function createSkillGroup(input) {
+    const sb = getClient();
+    const row = toSkillRow(input);
+    const { data: existing } = await sb.from('skill_groups').select('id').eq('id', row.id).maybeSingle();
+    if (existing) {
+      row.id = `${row.id}-${Date.now().toString().slice(-4)}`;
+    }
+    const { data, error } = await sb.from('skill_groups').insert(row).select('*').single();
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', skill: mapSkillRow(data) };
+  }
+
+  async function updateSkillGroup(id, input) {
+    const sb = getClient();
+    const row = toSkillRow(input, id);
+    const { data, error } = await sb.from('skill_groups').update(row).eq('id', id).select('*').single();
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', skill: mapSkillRow(data) };
+  }
+
+  async function deleteSkillGroup(id) {
+    const sb = getClient();
+    const { error } = await sb.from('skill_groups').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', id };
+  }
+
+  async function updateInternship(id, input) {
+    const sb = getClient();
+    const merged = {
+      ...input,
+      id,
+      yearNumber: Number(input.yearNumber),
+      status: input.status === 'completed' ? 'completed' : 'coming_soon'
+    };
+    const { error } = await sb
+      .from('internships')
+      .update({
+        year_number: merged.yearNumber,
+        status: merged.status,
+        data: merged,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id);
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', internship: merged };
+  }
+
+  window.FolioSupabase = {
+    isConfigured,
+    getClient,
+    fetchPortfolio,
+    signIn,
+    signOut,
+    getSession,
+    saveProfile,
+    createProject,
+    updateProject,
+    deleteProject,
+    createSkillGroup,
+    updateSkillGroup,
+    deleteSkillGroup,
+    updateInternship
+  };
+})();

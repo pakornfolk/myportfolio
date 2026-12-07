@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Year 2 Internship Experience - Pakornkiat Vonma at Faculty of Nursing, Mahidol University." />
+  <title>Year 2 Internship | Pakornkiat Vonma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="../css/tokens.css" rel="stylesheet" />
+  <link href="../css/base.css" rel="stylesheet" />
+  <link href="../css/home.css" rel="stylesheet" />
+  <link href="../css/internship.css" rel="stylesheet" />
+</head>
+<body data-root=".." data-internship="year-2">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Internship navigation">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">P.</span>
+        <span class="brand-text">
+          <strong>PAKORNKIAT</strong>
+          <small>INTERNSHIP</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="../index.html#journey" style="padding:8px 14px">
+          <i class="ri-arrow-left-line" aria-hidden="true"></i>
+          <span id="backNavLabel">กลับหน้าหลัก</span>
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="ri-sun-line" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="internshipMain"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 PAKORNKIAT VONMA · INTERNSHIP ARCHIVE</span>
+      <div class="footer-links">
+        <a href="../admin/index.html"><i class="ri-settings-3-line" aria-hidden="true"></i>Admin</a>
+        <a href="../index.html"><i class="ri-home-4-line" aria-hidden="true"></i>Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../js/supabase-config.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/core.js"></script>
+  <script defer src="../js/internship.js"></script>
+</body>
+</html>

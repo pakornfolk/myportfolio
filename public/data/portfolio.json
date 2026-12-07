@@ -1,0 +1,1203 @@
+{
+  "profile": {
+    "badge": {
+      "en": "3rd-Year ICT Student · Mahidol University",
+      "th": "นักศึกษาชั้นปีที่ 3 คณะ ICT มหาวิทยาลัยมหิดล"
+    },
+    "avatar": "assets/images/profile.jpg",
+    "aboutP1": {
+      "en": "I'm Folk, a third-year Digital Science and Technology student at Mahidol University's Faculty of ICT. I enjoy working across frontend interfaces, backend APIs, and software testing to keep systems dependable.",
+      "th": "ผมโฟล์ค นักศึกษาชั้นปีที่ 3 สาขาวิทยาการและเทคโนโลยีดิจิทัล คณะ ICT มหาวิทยาลัยมหิดล ชอบทำทั้งงานหน้าบ้าน หลังบ้าน และการวางระบบให้ซอฟต์แวร์ทำงานได้เสถียรและใช้งานง่าย"
+    },
+    "aboutP2": {
+      "en": "My work ranges from a family garage website and a board game cafe queue system to university department portals, mobile apps, and IoT hardware labs. I like solving practical problems with teammates and refining small details that make software easier to use.",
+      "th": "ที่ผ่านมาได้ทำตั้งแต่เว็บไซต์ธุรกิจของครอบครัว เว็บจองคิวร้านบอร์ดเกม เว็บไซต์หน่วยงานในมหาวิทยาลัย ไปจนถึงโปรเจกต์แอปมือถือและระบบ IoT ชอบแก้ปัญหาหน้างาน ทำงานร่วมกับทีม และเก็บรายละเอียดเล็กๆ ที่ช่วยให้คนใช้งานสะดวกขึ้น"
+    },
+    "contacts": {
+      "email": "pakornfolk10@gmail.com",
+      "lineId": "folk.za7",
+      "lineUrl": "https://line.me/ti/p/~folk.za7",
+      "githubUrl": "https://github.com/pakornfolk",
+      "instagramUrl": "https://www.instagram.com/10_.pakxrnvm/"
+    },
+    "fullName": {
+      "en": "Pakornkiat Vonma",
+      "th": "ปกรณ์เกียรติ์ วนมา"
+    },
+    "heroDesc": {
+      "en": "I'm Pakornkiat Vonma, a third-year Digital Science and Technology student at Mahidol University's Faculty of ICT. I focus on Full-Stack Web and Mobile App Development, with hands-on experience from live client websites, a university internship, and coursework projects. Feel free to browse my work and demos below.",
+      "th": "ผมปกรณ์เกียรติ์ วนมา นักศึกษาชั้นปีที่ 3 สาขาวิทยาการและเทคโนโลยีดิจิทัล คณะ ICT มหาวิทยาลัยมหิดล สนใจงานด้าน Full-Stack Developer (Web & Mobile) และ Software Development มีประสบการณ์ทำเว็บไซต์ที่เปิดใช้งานจริง งานฝึกงานที่มหาวิทยาลัย รวมถึงโปรเจกต์ในรายวิชาต่างๆ สามารถลองดูผลงานและเดโม่ด้านล่างได้เลยครับ"
+    },
+    "heroName": {
+      "en": "Folk Pakornkiat",
+      "th": "ผม โฟล์ค"
+    },
+    "nickname": {
+      "en": "Folk",
+      "th": "โฟล์ค"
+    },
+    "aboutTags": [
+      "FULL-STACK",
+      "WEB & MOBILE",
+      "DEVOPS & QA",
+      "IOT"
+    ],
+    "education": {
+      "desc": {
+        "en": "Third-year undergraduate studying software engineering, relational databases, mobile applications, DevOps pipelines, and software quality assurance through coursework and team projects.",
+        "th": "นักศึกษาชั้นปีที่ 3 ศึกษาการพัฒนาซอฟต์แวร์ ฐานข้อมูลเชิงสัมพันธ์ แอปพลิเคชันมือถือ DevOps และการทดสอบซอฟต์แวร์ผ่านรายวิชาและโปรเจกต์กลุ่ม"
+      },
+      "period": {
+        "en": "2023 - Present",
+        "th": "2566 - ปัจจุบัน"
+      },
+      "school": {
+        "en": "Mahidol University",
+        "th": "มหาวิทยาลัยมหิดล"
+      },
+      "faculty": {
+        "en": "Faculty of ICT · B.Sc. in Digital Science and Technology",
+        "th": "คณะ ICT · สาขาวิทยาการและเทคโนโลยีดิจิทัล (วท.บ.)"
+      }
+    },
+    "aboutTitle": {
+      "en": "Learning by building real things",
+      "th": "เรียนรู้จากการลงมือทำจริง"
+    },
+    "heroGreeting": {
+      "en": "Hi, I'm",
+      "th": "สวัสดีครับ"
+    },
+    "heroHighlights": [
+      "Full-Stack Web & Mobile",
+      "React / Node.js / Spring Boot",
+      "QA / DevOps / IoT"
+    ]
+  },
+  "skills": [
+    {
+      "id": "languages",
+      "icon": "ri-code-s-slash-line",
+      "title": {
+        "th": "ภาษาโปรแกรม",
+        "en": "Programming Languages"
+      },
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Dart",
+        "Python",
+        "Java"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "frontend-mobile",
+      "icon": "ri-layout-4-line",
+      "title": {
+        "th": "หน้าบ้านและแอปมือถือ",
+        "en": "Frontend & Mobile"
+      },
+      "items": [
+        "React",
+        "Flutter",
+        "Responsive Design",
+        "HTML5",
+        "CSS3"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "backend-api",
+      "icon": "ri-server-line",
+      "title": {
+        "th": "หลังบ้านและ API",
+        "en": "Backend & APIs"
+      },
+      "items": [
+        "Spring Boot",
+        "Node.js",
+        "REST APIs",
+        "Postman"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "database-cloud",
+      "icon": "ri-database-2-line",
+      "title": {
+        "th": "ฐานข้อมูลและคลาวด์",
+        "en": "Database & Cloud"
+      },
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "Firebase",
+        "Supabase"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "devops",
+      "icon": "ri-git-branch-line",
+      "title": {
+        "th": "DevOps และ Deployment",
+        "en": "DevOps & Deployment"
+      },
+      "items": [
+        "Docker",
+        "Git",
+        "GitHub Actions (CI/CD)",
+        "Netlify",
+        "Vercel"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "qa-testing",
+      "icon": "ri-shield-check-line",
+      "title": {
+        "th": "การทดสอบซอฟต์แวร์ (QA)",
+        "en": "QA & Testing"
+      },
+      "items": [
+        "JUnit 5",
+        "Playwright",
+        "Unit Testing",
+        "E2E Testing",
+        "Automated Testing"
+      ],
+      "sortOrder": 6
+    },
+    {
+      "id": "design-collab",
+      "icon": "ri-pen-nib-line",
+      "title": {
+        "th": "ออกแบบและการทำงานเป็นทีม",
+        "en": "Design & Collaboration"
+      },
+      "items": [
+        "Figma",
+        "GitHub",
+        "Teamwork"
+      ],
+      "sortOrder": 7
+    }
+  ],
+  "projects": [
+    {
+      "id": "nt-service",
+      "groupType": "personal",
+      "kind": "Personal",
+      "isSpotlight": true,
+      "icon": "ri-car-line",
+      "previewType": "browser",
+      "previewStyle": "amber",
+      "previewHeadline": "KEEP YOUR CAR RUNNING",
+      "previewSubline": "",
+      "addressUrl": "ntservice.netlify.app",
+      "category": {
+        "th": "งานจริง & ธุรกิจครอบครัว",
+        "en": "Live Business Website"
+      },
+      "title": {
+        "th": "NT Service Auto Repair Garage Website",
+        "en": "NT Service Auto Repair Garage Website"
+      },
+      "desc": {
+        "th": "เว็บไซต์สำหรับอู่ซ่อมรถยนต์ของครอบครัวที่เปิดให้บริการจริง ทำขึ้นเพื่อให้ลูกค้าดูรายการบริการ ราคาเบื้องต้น จองคิวซ่อมล่วงหน้า และเช็กสถานะคิวซ่อมผ่านเว็บไซต์ได้เอง ช่วยลดเวลาการตอบคำถามซ้ำทางโทรศัพท์",
+        "en": "Production website built for my family's auto repair garage. Customers can check service rates, book repair slots online, and look up their vehicle status by ticket ID without calling the front desk."
+      },
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript ES6+",
+        "Queue Tracker",
+        "Responsive UX"
+      ],
+      "features": {
+        "en": [
+          "Online appointment booking form with vehicle issue notes",
+          "Repair queue lookup using a booking reference number",
+          "Service price list, garage map, and direct contact links"
+        ],
+        "th": [
+          "ระบบจองคิวเข้ารับบริการล่วงหน้า พร้อมช่องระบุอาการรถ",
+          "ระบบตรวจสอบสถานะคิวซ่อมรถออนไลน์ผ่านเลขอ้างอิง",
+          "ตารางแพ็กเกจบริการ แผนที่อู่ และช่องทางติดต่อ"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Built and maintained a live site used daily by garage customers",
+          "Designed clear navigation and readable typography for users of different ages",
+          "Practiced client-side form validation and responsive layout testing"
+        ],
+        "th": [
+          "ได้ทำระบบที่ลูกค้าจริงใช้งานทุกวันในธุรกิจของครอบครัว",
+          "จัดหน้าตาและขนาดตัวอักษรให้คนหลายช่วงวัยอ่านและกดใช้งานง่าย",
+          "ฝึกเขียน Logic ตรวจสอบข้อมูลฟอร์มก่อนส่ง (Form Validation)"
+        ]
+      },
+      "links": {
+        "live": "https://ntservice.netlify.app/",
+        "figma": null,
+        "github": "https://github.com/pakornfolk/NT-service/tree/main",
+        "report": null
+      },
+      "sortOrder": 1
+    },
+    {
+      "id": "littlemagic-queue",
+      "groupType": "personal",
+      "kind": "Personal",
+      "isSpotlight": true,
+      "icon": "ri-gamepad-line",
+      "previewType": "browser",
+      "previewStyle": "rose",
+      "previewHeadline": "BOARD GAME QUEUE",
+      "previewSubline": "AUTO PRICING · LIVE DASHBOARD",
+      "addressUrl": "littlemagic.netlify.app",
+      "category": {
+        "th": "งานจริง & ผลงานส่วนตัว",
+        "en": "Live Client Project"
+      },
+      "title": {
+        "th": "Little Magic - ระบบจองคิวร้านบอร์ดเกม",
+        "en": "Little Magic - Board Game Cafe Queue & Booking"
+      },
+      "desc": {
+        "th": "เว็บจองคิวสำหรับร้านบอร์ดเกม Little Magic Cafe ที่เปิดใช้งานจริง รองรับทั้งการจองโต๊ะปกติ ห้อง Private และรอบเล่น D&D พร้อมคำนวณราคาอัตโนมัติ หน้าดูสถานะคิววันนี้แบบเรียลไทม์ เช็กหรือยกเลิกคิวเองได้ และมีหน้าแอดมินให้พนักงานจัดการคิว",
+        "en": "Live booking and queue web app built for Little Magic Board Game Cafe. Supports standard tables, private rooms, and D&D sessions with automatic hourly vs. day-pass price calculation, a live queue board, self-service booking lookup, and a staff admin page."
+      },
+      "tech": [
+        "HTML5",
+        "Modern CSS",
+        "JavaScript ES6+",
+        "Real-Time Queue Engine",
+        "Dynamic Pricing Algorithm",
+        "Netlify"
+      ],
+      "features": {
+        "en": [
+          "Booking flow for Board Games and D&D sessions (One-shot, Campaign, Module)",
+          "Auto-pricing calculator comparing hourly rates against full-day passes",
+          "Live daily queue board showing active bookings and private room availability",
+          "Self-service booking check and cancellation via booking code or phone number",
+          "Staff admin portal to confirm, update, and manage daily tables"
+        ],
+        "th": [
+          "จองคิวเล่นบอร์ดเกม และ D&D (เลือก One-shot / Campaign / Module) ล่วงหน้า",
+          "คำนวณราคาอัตโนมัติ เทียบเรตคิดตามชั่วโมงกับเหมาทั้งวันให้ลูกค้า",
+          "กระดานดูสถานะคิววันนี้และห้อง Private ว่างแบบเรียลไทม์",
+          "ตรวจสอบประวัติการจองและยกเลิกคิวเองด้วย Booking Code หรือเบอร์โทร",
+          "หน้า Admin Portal ให้พนักงานร้านกดยืนยันและจัดการคิวหน้าร้าน"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Handled multi-condition pricing logic based on headcount, duration, and room type",
+          "Designed a queue dashboard that staff can read quickly during busy hours",
+          "Reduced manual chat-based reservation back-and-forth for the shop"
+        ],
+        "th": [
+          "ฝึกวาง State และเงื่อนไขคำนวณราคาที่เปลี่ยนตามจำนวนคน ชั่วโมง และประเภทห้อง",
+          "ทำหน้า Dashboard ดูคิวที่อัปเดตสถานะได้ไวและดูง่ายเวลาใช้งานหน้าร้าน",
+          "ลดขั้นตอนที่ร้านต้องคอยรับจองผ่านแชททีละข้อความ"
+        ]
+      },
+      "links": {
+        "live": "https://littlemagic.netlify.app/",
+        "figma": null,
+        "github": "https://github.com/pakornfolk",
+        "report": null
+      },
+      "sortOrder": 2
+    },
+    {
+      "id": "internship-who",
+      "groupType": "internship",
+      "kind": "Internship",
+      "isSpotlight": true,
+      "icon": "ri-earth-line",
+      "previewType": "browser",
+      "previewStyle": "emerald",
+      "previewHeadline": "WHO COLLABORATING",
+      "previewSubline": "MAHIDOL UNIVERSITY · NURSING",
+      "addressUrl": "ns.mahidol.ac.th/division/who",
+      "category": {
+        "th": "ผลงานฝึกงานจริง",
+        "en": "Internship Production Website"
+      },
+      "title": {
+        "th": "WHO Collaborating Centre Website (ม.มหิดล)",
+        "en": "WHO Collaborating Centre Website (Mahidol University)"
+      },
+      "desc": {
+        "th": "งานปรับปรุงเว็บไซต์ระหว่างฝึกงานที่คณะพยาบาลศาสตร์ มหาวิทยาลัยมหิดล รับผิดชอบจัดโครงสร้างข้อมูลและปรับหน้าตาเว็บไซต์ศูนย์ความร่วมมือกับองค์การอนามัยโลก (WHO CC) ภาคภาษาอังกฤษ ให้ดูเป็นระเบียบ อ่านงานวิจัยและความร่วมมือนานาชาติได้ง่ายขึ้น",
+        "en": "Developed during my internship at the Faculty of Nursing, Mahidol University. Reorganized the content structure and updated the English portal for the WHO Collaborating Centre so visitors can browse research projects and international collaborations more easily."
+      },
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Bilingual CMS",
+        "Information Architecture"
+      ],
+      "features": {
+        "en": [
+          "Organized nursing research publications and collaboration pages",
+          "Updated responsive layout to work cleanly across desktop and mobile",
+          "Cleaned up navigation and external links to WHO reference materials"
+        ],
+        "th": [
+          "จัดหมวดหมู่ข้อมูลงานวิจัยและความร่วมมือทางวิชาการให้ค้นหาง่าย",
+          "ปรับหน้าเว็บให้แสดงผลพอดีทั้งบนมือถือและหน้าจอคอมพิวเตอร์",
+          "จัดระเบียบลิงก์เอกสารและข้อมูลที่เชื่อมกับองค์การอนามัยโลก"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Worked directly on a live institutional university website",
+          "Practiced structuring dense academic information into clear sections",
+          "Gathered feedback and requirements from faculty coordinators"
+        ],
+        "th": [
+          "ได้สัมผัสการทำงานบนเว็บไซต์จริงของหน่วยงานมหาวิทยาลัย",
+          "ฝึกจัดลำดับข้อมูลวิชาการที่มีรายละเอียดเยอะให้อ่านสบายตา",
+          "ฝึกคุยเก็บความต้องการและปรับแก้ตามความเห็นของอาจารย์และเจ้าหน้าที่"
+        ]
+      },
+      "links": {
+        "live": "https://ns.mahidol.ac.th/division/who/who-index.html",
+        "figma": null,
+        "github": null,
+        "report": null
+      },
+      "sortOrder": 3
+    },
+    {
+      "id": "frontend-decoded",
+      "groupType": "personal",
+      "kind": "Personal",
+      "isSpotlight": true,
+      "icon": "ri-terminal-box-line",
+      "previewType": "browser",
+      "previewStyle": "sky",
+      "previewHeadline": "CODE. PREVIEW. LEARN.",
+      "previewSubline": "INTERACTIVE HTML · CSS · JS",
+      "addressUrl": "pakornfolk.github.io/Frontend-Decoded",
+      "category": {
+        "th": "โปรเจกต์ส่วนตัว",
+        "en": "Personal Project"
+      },
+      "title": {
+        "th": "Frontend Decoded Interactive Learning Platform",
+        "en": "Frontend Decoded Interactive Learning Platform"
+      },
+      "desc": {
+        "th": "เว็บสำหรับทบทวนและแชร์พื้นฐาน Frontend Development ที่สร้างขึ้นเอง รวบรวมเรื่องหลักของ HTML, CSS และ JavaScript พร้อมหน้าทดลองโค้ด (Interactive Playground) ให้แก้ค่าแล้วเห็นผลบนหน้าจอทันที",
+        "en": "A personal learning site built to practice and explain Frontend Development fundamentals. Covers HTML, CSS, and JavaScript topics alongside an interactive playground where visitors can tweak code and see results immediately."
+      },
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript ES6+",
+        "Interactive Playground",
+        "Claude AI"
+      ],
+      "features": {
+        "en": [
+          "Interactive live sandbox for experimenting with CSS and JavaScript",
+          "Topic guides covering Flexbox, CSS Grid, and DOM manipulation",
+          "Responsive layout for reading and testing on desktop or mobile"
+        ],
+        "th": [
+          "Interactive Live Playground สำหรับลองแก้โค้ด CSS และ JS แล้วดูผลทันที",
+          "สรุปเนื้อหาเรื่อง Flexbox, CSS Grid และการจัดการ DOM",
+          "ปรับเลย์เอาต์ให้เปิดอ่านและทดลองเล่นได้ทั้งมือถือและคอมพิวเตอร์"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Reinforced core Vanilla JavaScript and modern CSS layout mechanics",
+          "Practiced splitting stylesheets and scripts into maintainable sections",
+          "Used AI pair-programming to speed up prototyping and code review"
+        ],
+        "th": [
+          "ทบทวนการทำงานของ Vanilla JavaScript และมาตรฐาน CSS สมัยใหม่",
+          "ฝึกแยกไฟล์สไตล์และโค้ดให้เป็นส่วนๆ เพื่อแก้ง่าย",
+          "ลองใช้ AI เป็นตัวช่วยวางโครงและตรวจโค้ดระหว่างทำโปรเจกต์"
+        ]
+      },
+      "links": {
+        "live": "https://pakornfolk.github.io/Frontend-Decoded/",
+        "figma": null,
+        "github": "https://github.com/pakornfolk/Frontend-Decoded/tree/main",
+        "report": null
+      },
+      "sortOrder": 4
+    },
+    {
+      "id": "internship-mn",
+      "groupType": "internship",
+      "kind": "Internship",
+      "isSpotlight": false,
+      "icon": "ri-stethoscope-line",
+      "previewType": "browser",
+      "previewStyle": "cyan",
+      "previewHeadline": "MEDICAL NURSING",
+      "previewSubline": "DEPARTMENT PORTAL · TH / EN",
+      "addressUrl": "ns.mahidol.ac.th/department/mn_th",
+      "category": {
+        "th": "ผลงานฝึกงานจริง",
+        "en": "Internship Production Website"
+      },
+      "title": {
+        "th": "Department of Medical Nursing Website (ม.มหิดล)",
+        "en": "Department of Medical Nursing Website (Mahidol University)"
+      },
+      "desc": {
+        "th": "ดูแลและปรับปรุงเว็บไซต์ภาควิชาการพยาบาลอายุรศาสตร์ คณะพยาบาลศาสตร์ มหาวิทยาลัยมหิดล ทั้งหน้าภาษาไทยและภาษาอังกฤษ ปรับหน้าตาให้รองรับมือถือ จัดเรียงข้อมูลรายวิชา คณาจารย์ และข่าวสารภาควิชาให้ค้นหาสะดวกขึ้น",
+        "en": "Updated and maintained the Department of Medical Nursing website at Mahidol University in both Thai and English. Improved mobile responsiveness and reorganized faculty directories, course pages, and departmental news."
+      },
+      "tech": [
+        "HTML/CSS",
+        "JavaScript",
+        "UI/UX Redesign",
+        "Mobile Optimization",
+        "Mahidol CMS"
+      ],
+      "features": {
+        "en": [
+          "Cleaned up navigation menus and page layout across screen sizes",
+          "Structured staff profiles, course information, and department updates",
+          "Maintained matching Thai and English versions of the site"
+        ],
+        "th": [
+          "ปรับเมนูนำทางและเลย์เอาต์ให้อ่านง่ายบนทุกขนาดหน้าจอ",
+          "จัดระเบียบข้อมูลคณาจารย์ รายวิชา และกิจกรรมของภาควิชา",
+          "ดูแลเนื้อหาให้สอดคล้องกันทั้งเวอร์ชันภาษาไทยและอังกฤษ"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Maintained a production portal used by faculty members and nursing students",
+          "Fixed cross-browser layout issues and mobile responsiveness bugs"
+        ],
+        "th": [
+          "ได้ดูแลเว็บไซต์ที่มีนักศึกษาและอาจารย์เข้ามาใช้งานจริง",
+          "ฝึกแก้ปัญหาหน้าเว็บเพี้ยนบนเบราว์เซอร์และหน้าจอขนาดต่างๆ"
+        ]
+      },
+      "links": {
+        "live": "https://ns.mahidol.ac.th/department/mn_th/",
+        "figma": null,
+        "github": null,
+        "report": null
+      },
+      "sortOrder": 5
+    },
+    {
+      "id": "internship-sn",
+      "groupType": "internship",
+      "kind": "Internship",
+      "isSpotlight": false,
+      "icon": "ri-heart-pulse-line",
+      "previewType": "browser",
+      "previewStyle": "indigo",
+      "previewHeadline": "SURGICAL NURSING",
+      "previewSubline": "DEPARTMENT PORTAL · TH / EN",
+      "addressUrl": "ns.mahidol.ac.th/department/sn_th",
+      "category": {
+        "th": "ผลงานฝึกงานจริง",
+        "en": "Internship Production Website"
+      },
+      "title": {
+        "th": "Department of Surgical Nursing Website (ม.มหิดล)",
+        "en": "Department of Surgical Nursing Website (Mahidol University)"
+      },
+      "desc": {
+        "th": "ปรับปรุงเว็บไซต์ภาควิชาการพยาบาลศัลยศาสตร์ คณะพยาบาลศาสตร์ มหาวิทยาลัยมหิดล จัดวางหน้าตาใหม่ให้อ่านง่าย โหลดไว และเข้าถึงประกาศอบรม สัมมนา รวมถึงข้อมูลวิชาการได้สะดวกทั้งภาษาไทยและภาษาอังกฤษ",
+        "en": "Redesigned pages for the Department of Surgical Nursing at Mahidol University. Improved visual layout, loading speed, and content clarity for training workshops, academic news, and bilingual pages."
+      },
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Information Architecture",
+        "Content Strategy"
+      ],
+      "features": {
+        "en": [
+          "Grouped training announcements and continuing education schedules clearly",
+          "Kept page markup lightweight, fast-loading, and mobile-friendly",
+          "Published official Thai and English departmental updates"
+        ],
+        "th": [
+          "จัดหมวดหมู่ข่าวอบรมและข้อมูลการศึกษาต่อเนื่องให้หาง่าย",
+          "โครงสร้างหน้าเว็บสะอาดตา โหลดไว และใช้งานบนมือถือได้สะดวก",
+          "อัปเดตและจัดหน้าข้อมูลทั้งภาษาไทยและอังกฤษ"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Organized multi-page site assets and content hierarchies cleanly",
+          "Delivered production updates on schedule for faculty staff"
+        ],
+        "th": [
+          "ฝึกจัดระเบียบไฟล์และเนื้อหาของเว็บไซต์ที่มีหลายหน้าให้ไม่ซ้ำซ้อน",
+          "ส่งมอบงานปรับปรุงหน้าเว็บได้ตรงเวลาตามรอบงานของคณะ"
+        ]
+      },
+      "links": {
+        "live": "https://ns.mahidol.ac.th/department/sn_th/",
+        "figma": null,
+        "github": null,
+        "report": null
+      },
+      "sortOrder": 6
+    },
+    {
+      "id": "mobile-damaged-report",
+      "groupType": "university",
+      "kind": "University",
+      "isSpotlight": false,
+      "icon": "ri-smartphone-line",
+      "previewType": "mobile",
+      "previewStyle": "sky",
+      "previewHeadline": "CAMPUS CARE APP",
+      "previewSubline": "FLUTTER · SELF-HOSTED API",
+      "addressUrl": "figma.com · campus-incident-app",
+      "category": {
+        "th": "โปรเจกต์คู่ในมหาวิทยาลัย",
+        "en": "University Duo Project"
+      },
+      "title": {
+        "th": "Campus Facility Incident Reporting Mobile App",
+        "en": "Campus Facility Incident Reporting Mobile App"
+      },
+      "desc": {
+        "th": "แอปพลิเคชันมือถือสำหรับแจ้งซ่อมและรายงานจุดชำรุดในมหาวิทยาลัย (โปรเจกต์คู่) ผมดูแลหลักในฝั่ง Backend โดยเขียน Self-hosted RESTful API พร้อมช่วยทำหน้าจอ Flutter และออกแบบ Prototype บน Figma",
+        "en": "A two-person university project for reporting damaged campus facilities. I led the backend side by building a self-hosted RESTful API, and collaborated on Flutter screens and interactive Figma prototypes."
+      },
+      "tech": [
+        "Flutter",
+        "Dart",
+        "Self-Hosted API",
+        "RESTful API",
+        "Figma",
+        "Mobile UX"
+      ],
+      "features": {
+        "en": [
+          "Incident report form with photo attachment and campus location tagging",
+          "Flutter client connected to a self-hosted RESTful API with error handling",
+          "Interactive Figma prototype covering all user flows"
+        ],
+        "th": [
+          "ส่งฟอร์มแจ้งซ่อมพร้อมแนบรูปถ่ายและระบุตำแหน่งจุดที่พบปัญหา",
+          "เชื่อมต่อแอป Flutter กับ Self-hosted RESTful API สำหรับบันทึกและดึงข้อมูล",
+          "Prototype บน Figma ครบทุกหน้าจอหลักตั้งแต่แจ้งเหตุจนถึงติดตามสถานะ"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Practiced designing concise mobile flows with minimal steps",
+          "Learned how Flutter manages asynchronous REST API requests and state",
+          "Coordinated API contracts and feature split in a two-person team"
+        ],
+        "th": [
+          "ได้ฝึกออกแบบหน้าจอแอปมือถือให้ขั้นตอนน้อยและกดง่าย",
+          "เข้าใจการรับส่งข้อมูลแบบ Asynchronous ระหว่าง Flutter กับ REST API",
+          "ฝึกตกลงรูปแบบ API และแบ่งงานกันทำแบบคู่"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": "https://www.figma.com/proto/pFXz5XlqaoMcoaNqJ3oRGx/Phase1-Project-Mobile?node-id=138-539&p=f&t=x5J5MuDrP9H9I2Vt-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=138%3A377&show-proto-sidebar=1",
+        "github": "https://github.com/pakornfolk/Mobileapp_/tree/master",
+        "report": null
+      },
+      "sortOrder": 7
+    },
+    {
+      "id": "university-group-backend",
+      "groupType": "university",
+      "kind": "University",
+      "isSpotlight": false,
+      "icon": "ri-database-2-line",
+      "previewType": "api",
+      "previewStyle": "violet",
+      "previewHeadline": "COURSE API & DB",
+      "previewSubline": "NODE.JS · MYSQL · POSTMAN",
+      "addressUrl": "github.com/MUICT-Class/681-projectphase2",
+      "category": {
+        "th": "โปรเจกต์กลุ่มในมหาวิทยาลัย",
+        "en": "University Group Project"
+      },
+      "title": {
+        "th": "Enterprise Course Management & Web Architecture",
+        "en": "University Course Web Architecture & Backend"
+      },
+      "desc": {
+        "th": "โปรเจกต์กลุ่มในคณะ ICT มหาวิทยาลัยมหิดล รับผิดชอบตำแหน่ง Backend Developer ออกแบบฐานข้อมูลเชิงสัมพันธ์ MySQL พัฒนา RESTful API ด้วย Node.js ทดสอบเส้น API ทั้งหมดผ่าน Postman และเชื่อมต่อข้อมูลกับทีม Frontend",
+        "en": "Group course project at Mahidol University ICT. Worked as Backend Developer: designed normalized MySQL tables, built Node.js RESTful API endpoints, tested CRUD cases with Postman, and integrated them with the frontend team."
+      },
+      "tech": [
+        "Node.js",
+        "MySQL",
+        "Postman",
+        "RESTful API",
+        "Git/GitHub",
+        "Teamwork"
+      ],
+      "features": {
+        "en": [
+          "Relational MySQL schema designed to maintain data consistency",
+          "Full CRUD API test collections verified in Postman",
+          "Collaborative Git and GitHub workflow with team code reviews"
+        ],
+        "th": [
+          "ออกแบบตารางฐานข้อมูล MySQL แบบมี Foreign Key และลดข้อมูลซ้ำซ้อน",
+          "เขียน RESTful API และทดสอบ Request/Response ด้วย Postman ครบเคส CRUD",
+          "ทำงานร่วมกับทีมผ่าน Git และ GitHub เพื่อรวมโค้ดและแก้บั๊ก"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Connected frontend interfaces cleanly to a MySQL backend",
+          "Improved debugging skills when tracing API and query errors",
+          "Practiced team coordination and task handoffs under course deadlines"
+        ],
+        "th": [
+          "เข้าใจการเชื่อมหน้าบ้านเข้ากับฐานข้อมูลจริงผ่าน Backend API",
+          "ได้ฝึกไล่เช็ก Error และแก้บั๊กเวลาข้อมูลจากหลายส่วนวิ่งชนกัน",
+          "ฝึกสื่อสารและแบ่งหน้าที่ในโปรเจกต์กลุ่มที่มีเดดไลน์จริง"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": "https://github.com/MUICT-Class/681-projectphase2-681_section1_group1",
+        "report": "https://drive.google.com/file/d/1hD2aBZ3dwOM8R5Wmkm-1WxsIYR_97NZn/view?usp=sharing"
+      },
+      "sortOrder": 8
+    },
+    {
+      "id": "qa-master",
+      "groupType": "university",
+      "kind": "QA",
+      "isSpotlight": false,
+      "icon": "ri-task-line",
+      "previewType": "api",
+      "previewStyle": "amber",
+      "previewHeadline": "ACoC TEST SUITE",
+      "previewSubline": "ITDS362 · MASTER BRANCH",
+      "addressUrl": "github.com/ICT-Mahidol/2026-ITDS362 (master)",
+      "category": {
+        "th": "โปรเจกต์กลุ่มมหาวิทยาลัย · QA",
+        "en": "University Group Project · QA"
+      },
+      "title": {
+        "th": "Software Quality Assurance - Master Branch",
+        "en": "Software Quality Assurance - Master Branch"
+      },
+      "desc": {
+        "th": "โปรเจกต์กลุ่มรายวิชา ITDS362 Software Quality Assurance ใน branch master โดยผมรับผิดชอบส่วน Acceptance Criteria of Completion (ACoC) Testing ตรวจเช็กว่าผลลัพธ์ของระบบตรงตามเกณฑ์ที่ทีมตั้งไว้ พร้อมสรุปผลและจุดที่ต้องแก้",
+        "en": "Group project for ITDS362 Software Quality Assurance on the master branch. I handled Acceptance Criteria of Completion (ACoC) testing, checking system behavior against agreed criteria, recording results, and reporting issues for review."
+      },
+      "tech": [
+        "Software QA",
+        "Testing",
+        "GitHub"
+      ],
+      "features": {
+        "en": [
+          "ITDS362 group project (master branch)",
+          "Performed ACoC testing against acceptance criteria",
+          "Documented test results and flagged defects to the team"
+        ],
+        "th": [
+          "งานกลุ่มในรายวิชา ITDS362 (Branch: master)",
+          "รับผิดชอบ ACoC Testing ตรวจสอบผลลัพธ์ตามเกณฑ์การยอมรับ",
+          "บันทึกผลการทดสอบและสรุปข้อสังเกตส่งต่อให้ทีมพัฒนา"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Turned acceptance criteria into concrete, checkable test scenarios",
+          "Communicated test outcomes clearly across the QA group"
+        ],
+        "th": [
+          "ฝึกแปลงเกณฑ์ความต้องการให้เป็นรายการทดสอบที่ตรวจวัดได้จริง",
+          "ฝึกเขียนรายงานผลการทดสอบให้ทีมเข้าใจตรงกัน"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": "https://github.com/ICT-Mahidol/2026-ITDS362-Sec1-9single/tree/master",
+        "report": null
+      },
+      "sortOrder": 9
+    },
+    {
+      "id": "qa-main",
+      "groupType": "university",
+      "kind": "QA",
+      "isSpotlight": false,
+      "icon": "ri-bug-line",
+      "previewType": "api",
+      "previewStyle": "cyan",
+      "previewHeadline": "API VERIFICATION",
+      "previewSubline": "ITDS362 · MAIN BRANCH",
+      "addressUrl": "github.com/ICT-Mahidol/2026-ITDS362 (main)",
+      "category": {
+        "th": "โปรเจกต์กลุ่มมหาวิทยาลัย · QA",
+        "en": "University Group Project · QA"
+      },
+      "title": {
+        "th": "Software Quality Assurance - Main Branch",
+        "en": "Software Quality Assurance - Main Branch"
+      },
+      "desc": {
+        "th": "โปรเจกต์กลุ่มรายวิชา ITDS362 Software Quality Assurance ใน branch main โดยผมดูแลส่วน API Testing ทดลองยิง Request และตรวจค่า Response เพื่อหาข้อผิดพลาดและยืนยันว่าการรับส่งข้อมูลทำงานถูกต้อง",
+        "en": "Group project for ITDS362 Software Quality Assurance on the main branch. I focused on API testing, sending requests and inspecting status codes and payloads to catch bugs and verify expected responses."
+      },
+      "tech": [
+        "Software QA",
+        "Testing",
+        "GitHub"
+      ],
+      "features": {
+        "en": [
+          "ITDS362 group project (main branch)",
+          "Tested API endpoints by validating request payloads and responses",
+          "Verified status codes and reported mismatches to developers"
+        ],
+        "th": [
+          "งานกลุ่มในรายวิชา ITDS362 (Branch: main)",
+          "ทำ API Testing ตรวจสอบทั้ง Request Payload และ Response",
+          "เช็กความถูกต้องของ Status Code และแจ้งประเด็นที่พบให้ทีม"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Designed positive and negative API test cases",
+          "Collaborated with teammates to reproduce and resolve API bugs"
+        ],
+        "th": [
+          "ฝึกออกแบบกรณีทดสอบ API ทั้งเคสปกติและเคสข้อมูลผิดพลาด",
+          "เรียนรู้การทำงานร่วมกับทีม Dev เพื่อไล่ปิดบั๊กฝั่ง API"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": "https://github.com/ICT-Mahidol/2026-ITDS362-Sec1-9single/tree/main",
+        "report": null
+      },
+      "sortOrder": 10
+    },
+    {
+      "id": "apartment-devops",
+      "groupType": "university",
+      "kind": "DevOps",
+      "isSpotlight": false,
+      "icon": "ri-building-4-line",
+      "previewType": "browser",
+      "previewStyle": "emerald",
+      "previewHeadline": "APARTMENT OPS",
+      "previewSubline": "REACT · SPRING BOOT · DOCKER",
+      "addressUrl": "github.com/poontanlion/apartment-main",
+      "category": {
+        "th": "โปรเจกต์มหาวิทยาลัย · DevOps",
+        "en": "University Project · DevOps"
+      },
+      "title": {
+        "th": "Apartment Management System",
+        "en": "Apartment Management System"
+      },
+      "desc": {
+        "th": "โปรเจกต์กลุ่มพัฒนาระบบจัดการอพาร์ตเมนต์แบบ Full-Stack ใช้ React, Spring Boot และ PostgreSQL พร้อมทำระบบ Container และอัตโนมัติด้วย Docker และ GitHub Actions (CI/CD)",
+        "en": "University team project building a full-stack apartment management system using React, Spring Boot, and PostgreSQL, paired with Docker containers and GitHub Actions CI/CD workflows."
+      },
+      "tech": [
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "features": {
+        "en": [
+          "Full-stack web application for managing apartment units and tenants",
+          "Containerized setup with Docker and GitHub Actions CI/CD"
+        ],
+        "th": [
+          "ระบบจัดการข้อมูลห้องพักและผู้เช่าแบบ Full-Stack",
+          "ตั้งค่า Docker และ GitHub Actions CI/CD สำหรับ Build และ Deploy"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Connected React, Spring Boot, PostgreSQL, and CI/CD pipelines end to end"
+        ],
+        "th": [
+          "เข้าใจขั้นตอนเชื่อมการทำงานระหว่าง Frontend, Backend และสาย Deploy อัตโนมัติ"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": "https://github.com/poontanlion/apartment-main",
+        "report": null
+      },
+      "sortOrder": 11
+    },
+    {
+      "id": "smart-room-iot",
+      "groupType": "university",
+      "kind": "IoT",
+      "isSpotlight": false,
+      "icon": "ri-sensor-line",
+      "previewType": "iot",
+      "previewStyle": "cyan",
+      "previewHeadline": "SMART ROOM ALERT",
+      "previewSubline": "ESP32 · MQTT · TELEGRAM BOT",
+      "addressUrl": "ESP32 · Node-RED · PDF Report",
+      "category": {
+        "th": "โปรเจกต์คู่มหาวิทยาลัย · IoT",
+        "en": "University Duo Project · IoT"
+      },
+      "title": {
+        "th": "Smart Room Presence Alert with Touch Control",
+        "en": "Smart Room Presence Alert with Touch Control"
+      },
+      "desc": {
+        "th": "โปรเจกต์คู่พัฒนาระบบตรวจจับความเคลื่อนไหวในห้องด้วยบอร์ด ESP32 และ PIR Sensor เปิด/ปิดระบบเฝ้าระวังผ่าน Touch Sensor แล้วส่งค่าผ่าน MQTT ไปแสดงผลบน Node-RED Dashboard พร้อมแจ้งเตือนเข้า Telegram Bot",
+        "en": "University duo project building an ESP32 room presence monitor with a PIR motion sensor and touch-sensor arming. Publishes events over MQTT to Node-RED dashboards, ThingSpeak/Netpie, and Telegram alerts."
+      },
+      "tech": [
+        "ESP32",
+        "PIR Sensor",
+        "MQTT",
+        "Node-RED",
+        "ThingSpeak",
+        "Netpie",
+        "Telegram Bot"
+      ],
+      "features": {
+        "en": [
+          "Room motion detection via PIR sensor",
+          "Touch-controlled arming and disarming",
+          "Local LED/buzzer feedback plus instant Telegram Bot notifications"
+        ],
+        "th": [
+          "ตรวจจับความเคลื่อนไหวภายในห้องด้วย PIR Sensor",
+          "สลับสถานะ ARM/DISARM ได้ทันทีผ่าน Touch Sensor",
+          "แสดงผลผ่าน LED, เสียง Buzzer และส่งข้อความแจ้งเตือนเข้า Telegram"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Integrated ESP32 hardware sensors with MQTT brokers, Node-RED, and cloud alerts"
+        ],
+        "th": [
+          "เชื่อมต่อบอร์ดฮาร์ดแวร์ IoT เข้ากับ MQTT Broker, Dashboard และระบบแจ้งเตือนบนคลาวด์"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": null,
+        "report": "assets/docs/smart-room-iot.pdf"
+      },
+      "sortOrder": 12
+    }
+  ],
+  "internships": [
+    {
+      "id": "year-2",
+      "role": {
+        "en": "Web Administrator & IT Support",
+        "th": "Web Administrator & IT Support"
+      },
+      "badge": {
+        "en": "Completed",
+        "th": "เสร็จสิ้นแล้ว"
+      },
+      "title": {
+        "en": "Year 2 Internship",
+        "th": "ฝึกงานชั้นปีที่ 2"
+      },
+      "period": {
+        "en": "1 Jun - 31 Jul 2026 (2 Months)",
+        "th": "1 มิ.ย. - 31 ก.ค. 2569 (2 เดือน)"
+      },
+      "status": "completed",
+      "summary": {
+        "en": "Hands-on internship maintaining and improving live departmental websites alongside day-to-day IT and audiovisual support, focusing on clear layout, usability, and bilingual Thai/English content.",
+        "th": "ฝึกงานด้านการดูแลและปรับปรุงเว็บไซต์หน่วยงานจริงของคณะ ควบคู่กับงานสนับสนุนด้าน IT และโสตทัศนูปกรณ์ โดยเน้นการจัดวางข้อมูลให้เป็นระเบียบ ใช้งานสะดวก และรองรับทั้งภาษาไทยและภาษาอังกฤษ"
+      },
+      "websites": [
+        {
+          "url": "https://ns.mahidol.ac.th/division/who/who-index.html",
+          "code": "01",
+          "icon": "ri-earth-line",
+          "menu": "ABOUT · RESEARCH · PARTNERS",
+          "brand": "WHO CC",
+          "style": "emerald",
+          "title": {
+            "en": "WHO Collaborating Centre",
+            "th": "ศูนย์ความร่วมมือกับองค์การอนามัยโลก"
+          },
+          "domain": "ns.mahidol.ac.th/division/who",
+          "kicker": "MAHIDOL UNIVERSITY · NURSING",
+          "tagline": "GLOBAL COLLABORATION",
+          "headline": "HEALTH FOR ALL",
+          "description": {
+            "en": "Improved information layout and UX/UI for the WHO Collaborating Centre English website.",
+            "th": "ปรับปรุงการจัดวางข้อมูลและ UX/UI ของเว็บไซต์ศูนย์ความร่วมมือกับองค์การอนามัยโลก ภาคภาษาอังกฤษ"
+          }
+        },
+        {
+          "url": "https://ns.mahidol.ac.th/department/mn_th/",
+          "code": "02",
+          "icon": "ri-stethoscope-line",
+          "menu": "HOME · PROGRAMS · PEOPLE",
+          "brand": "MEDICAL NURSING",
+          "style": "cyan",
+          "title": {
+            "en": "Department of Medical Nursing",
+            "th": "ภาควิชาการพยาบาลอายุรศาสตร์"
+          },
+          "domain": "ns.mahidol.ac.th/department/mn_th",
+          "kicker": "FACULTY OF NURSING",
+          "tagline": "EDUCATION · RESEARCH",
+          "headline": "LEARNING & CARE",
+          "description": {
+            "en": "Updated the departmental site to be cleaner and easier to navigate in both Thai and English.",
+            "th": "ปรับปรุงหน้าตาเว็บไซต์ภาควิชาให้ดูทันสมัยและค้นหาข้อมูลสะดวกขึ้น ทั้งเวอร์ชันภาษาไทยและภาษาอังกฤษ"
+          }
+        },
+        {
+          "url": "https://ns.mahidol.ac.th/department/sn_th/",
+          "code": "03",
+          "icon": "ri-heart-pulse-line",
+          "menu": "HOME · NEWS · ACADEMICS",
+          "brand": "SURGICAL NURSING",
+          "style": "indigo",
+          "title": {
+            "en": "Department of Surgical Nursing",
+            "th": "ภาควิชาการพยาบาลศัลยศาสตร์"
+          },
+          "domain": "ns.mahidol.ac.th/department/sn_th",
+          "kicker": "MAHIDOL UNIVERSITY",
+          "tagline": "NURSING · TRAINING",
+          "headline": "KNOWLEDGE IN ACTION",
+          "description": {
+            "en": "Modernized layout and mobile support for surgical nursing news and academic pages in Thai and English.",
+            "th": "ปรับปรุงเว็บไซต์ภาควิชาให้เข้าถึงข่าวอบรมและข้อมูลวิชาการได้ง่าย รองรับทุกอุปกรณ์ทั้งภาษาไทยและอังกฤษ"
+          }
+        }
+      ],
+      "termLabel": {
+        "en": "Year 2 · Sem 3 · 2026",
+        "th": "ปี 2 เทอม 3 · 2569"
+      },
+      "highlights": [
+        {
+          "code": "01 / WEB",
+          "desc": {
+            "en": "Updated page layouts, navigation menus, and responsive behavior across institutional web pages.",
+            "th": "ปรับ Layout, Navigation และการแสดงผลหน้าเว็บหน่วยงานให้อ่านง่ายและรองรับการใช้งานบนมือถือมากขึ้น"
+          },
+          "icon": "ri-layout-masonry-line",
+          "title": {
+            "en": "Website Maintenance & UI",
+            "th": "ดูแลและปรับปรุงเว็บไซต์"
+          }
+        },
+        {
+          "code": "02 / BILINGUAL",
+          "desc": {
+            "en": "Organized academic content, news, and faculty directories consistently in Thai and English.",
+            "th": "จัดโครงสร้างเนื้อหาวิชาการ ข่าวประชาสัมพันธ์ และข้อมูลภาควิชาทั้งเวอร์ชันภาษาไทยและภาษาอังกฤษ"
+          },
+          "icon": "ri-translate-2",
+          "title": {
+            "en": "Bilingual Content Structure",
+            "th": "จัดการข้อมูลสองภาษา"
+          }
+        },
+        {
+          "code": "03 / SUPPORT",
+          "desc": {
+            "en": "Assisted faculty and staff with classroom multimedia setups, AV gear, and day-to-day technical support.",
+            "th": "ช่วยดูแลอุปกรณ์มัลติมีเดีย ระบบห้องเรียน และช่วยแก้ปัญหาเทคนิคเฉพาะหน้าให้บุคลากรภายในคณะ"
+          },
+          "icon": "ri-customer-service-2-line",
+          "title": {
+            "en": "IT & Audiovisual Support",
+            "th": "สนับสนุนงาน IT และโสตฯ"
+          }
+        }
+      ],
+      "yearNumber": 2,
+      "organization": {
+        "en": "Faculty of Nursing, Mahidol University",
+        "th": "คณะพยาบาลศาสตร์ มหาวิทยาลัยมหิดล"
+      },
+      "roadmapNotes": []
+    },
+    {
+      "id": "year-3",
+      "role": {
+        "en": "Target Role: Full-Stack / Software Developer",
+        "th": "สายงานเป้าหมาย: Full-Stack / Software Developer"
+      },
+      "badge": {
+        "en": "Coming Soon · Upcoming",
+        "th": "Coming Soon · เตรียมตัวฝึกงาน"
+      },
+      "title": {
+        "en": "Year 3 Internship",
+        "th": "ฝึกงานชั้นปีที่ 3"
+      },
+      "period": {
+        "en": "Year 3 · In Preparation",
+        "th": "ชั้นปีที่ 3 · กำลังเตรียมความพร้อม"
+      },
+      "status": "coming_soon",
+      "summary": {
+        "en": "This space is reserved for my Year 3 internship. Once completed, I will add the host company, assigned software projects, architecture notes, and key takeaways here.",
+        "th": "พื้นที่นี้เตรียมไว้สำหรับบันทึกประสบการณ์ฝึกงานช่วงปี 3 เมื่อเริ่มฝึกงานจริงแล้ว จะนำข้อมูลบริษัท โปรเจกต์ที่รับผิดชอบ สถาปัตยกรรมระบบ และสิ่งที่ได้เรียนรู้มาอัปเดตไว้ที่นี่ครับ"
+      },
+      "websites": [],
+      "termLabel": {
+        "en": "Year 3 · Pending",
+        "th": "ปี 3 · รออัปเดตข้อมูล"
+      },
+      "highlights": [],
+      "yearNumber": 3,
+      "organization": {
+        "en": "Host organization to be updated",
+        "th": "รอประกาศสถานที่ฝึกงาน"
+      },
+      "roadmapNotes": [
+        {
+          "code": "01 / TARGET ROLE",
+          "desc": {
+            "en": "Full-Stack Developer, Backend Engineer, or Web/Mobile Software Developer working on production systems.",
+            "th": "Full-Stack Developer, Backend Engineer หรือ Mobile/Web Software Developer ที่ได้ทำงานกับระบบจริง"
+          },
+          "icon": "ri-compass-3-line",
+          "title": {
+            "en": "Target Positions",
+            "th": "ตำแหน่งที่สนใจ"
+          }
+        },
+        {
+          "code": "02 / CORE STACK",
+          "desc": {
+            "en": "React, Node.js, Spring Boot, Flutter, MySQL/PostgreSQL, Docker, and API/E2E testing workflows.",
+            "th": "React, Node.js, Spring Boot, Flutter, MySQL/PostgreSQL, Docker และพื้นฐานการทดสอบ API/E2E"
+          },
+          "icon": "ri-stack-line",
+          "title": {
+            "en": "Prepared Tech Stack",
+            "th": "ทักษะที่เตรียมพร้อม"
+          }
+        },
+        {
+          "code": "03 / ARCHIVE PLAN",
+          "desc": {
+            "en": "Company overview, role responsibilities, live demos or architecture previews, and key reflections.",
+            "th": "รายละเอียดองค์กร ขอบเขตงานที่ได้รับมอบหมาย เดโม่ผลงานจริง และบันทึกบทเรียนตลอดช่วงฝึกงาน"
+          },
+          "icon": "ri-file-list-3-line",
+          "title": {
+            "en": "What Will Be Added",
+            "th": "สิ่งที่จะเพิ่มหลังฝึกงาน"
+          }
+        }
+      ]
+    },
+    {
+      "id": "year-4",
+      "role": {
+        "en": "Target Role: Software Engineer / Full-Stack Co-op",
+        "th": "สายงานเป้าหมาย: Software Engineer / Full-Stack Co-op"
+      },
+      "badge": {
+        "en": "Coming Soon · Co-op Plan",
+        "th": "Coming Soon · สหกิจศึกษา"
+      },
+      "title": {
+        "en": "Year 4 Internship",
+        "th": "ฝึกงานชั้นปีที่ 4"
+      },
+      "period": {
+        "en": "Year 4 · Co-op / Senior Internship",
+        "th": "ชั้นปีที่ 4 · แผนสหกิจศึกษา"
+      },
+      "status": "coming_soon",
+      "summary": {
+        "en": "Reserved for my senior-year internship or cooperative education chapter, documenting production contributions, team workflows, and final engineering outcomes.",
+        "th": "พื้นที่สำหรับบันทึกประสบการณ์ฝึกงานหรือสหกิจศึกษาปีสุดท้ายก่อนจบการศึกษา เพื่อรวบรวมผลงานชิ้นสำคัญและการทำงานร่วมกับทีมวิศวกรรมซอฟต์แวร์แบบเต็มรูปแบบ"
+      },
+      "websites": [],
+      "termLabel": {
+        "en": "Year 4 · Pending",
+        "th": "ปี 4 · รออัปเดตข้อมูล"
+      },
+      "highlights": [],
+      "yearNumber": 4,
+      "organization": {
+        "en": "Co-op organization to be updated",
+        "th": "รอประกาศสถานที่ฝึกงาน / สหกิจศึกษา"
+      },
+      "roadmapNotes": [
+        {
+          "code": "01 / CO-OP FOCUS",
+          "desc": {
+            "en": "Contribute end-to-end features in production, from API and schema design through CI/CD deployment.",
+            "th": "ร่วมพัฒนาฟีเจอร์ในระบบ Production จริงตั้งแต่การออกแบบ API ฐานข้อมูล ไปจนถึงการ Deploy และ Monitoring"
+          },
+          "icon": "ri-rocket-2-line",
+          "title": {
+            "en": "Senior Year Goal",
+            "th": "เป้าหมายช่วงปี 4"
+          }
+        },
+        {
+          "code": "02 / ENGINEERING",
+          "desc": {
+            "en": "Focused on Agile team collaboration, thorough code reviews, automated tests, and clear documentation.",
+            "th": "เน้นการทำงานแบบ Agile/Scrum, Code Review, Automated Testing และเอกสารระบบที่อ่านต่อได้"
+          },
+          "icon": "ri-git-pull-request-line",
+          "title": {
+            "en": "Engineering Practices",
+            "th": "มาตรฐานการทำงาน"
+          }
+        },
+        {
+          "code": "03 / MILESTONE",
+          "desc": {
+            "en": "Ready to switch from Coming Soon to a full showcase page via the portfolio admin dashboard.",
+            "th": "เมื่อมีข้อมูลฝึกงานปี 4 สามารถเปลี่ยนสถานะและเพิ่มรายละเอียดจากหน้าจัดการระบบได้ทันที"
+          },
+          "icon": "ri-bookmark-3-line",
+          "title": {
+            "en": "Ready to Update Anytime",
+            "th": "พร้อมอัปเดตผ่าน Admin"
+          }
+        }
+      ]
+    }
+  ]
+}

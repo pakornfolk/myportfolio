@@ -1,0 +1,457 @@
+(() => {
+  const {
+    getLang,
+    escapeHTML,
+    pick,
+    resolveAssetUrl,
+    loadPortfolioData,
+    showToast,
+    setupReveals,
+    setupSpotlightCards,
+    initSharedControls
+  } = window.FolioCore;
+
+  const UI_COPY = {
+    th: {
+      navWork: 'ผลงาน',
+      navAbout: 'เกี่ยวกับ',
+      navSkills: 'ทักษะ',
+      navJourney: 'การฝึกงาน',
+      navContact: 'ติดต่อ',
+      viewWork: 'ดูผลงาน',
+      chatLine: 'พูดคุยผ่าน LINE',
+      statProjects: 'โปรเจกต์ทั้งหมด',
+      statLive: 'เว็บที่เปิดใช้งานจริง',
+      statYear: 'คณะ ICT ม.มหิดล',
+      workKicker: '01 / SELECTED WORK',
+      workTitle: 'ผลงานที่ลงมือทำ',
+      workSubtitle: 'รวมงานเว็บไซต์จริง งานฝึกงาน และโปรเจกต์มหาวิทยาลัย กดดูรายละเอียดหรือเปิดเดโม่แต่ละชิ้นได้ครับ',
+      filterAll: 'ทั้งหมด',
+      filterSpotlight: 'แนะนำ',
+      filterPersonal: 'ส่วนตัว / งานจริง',
+      filterUniversity: 'มหาวิทยาลัย',
+      filterInternship: 'ฝึกงาน',
+      detailsBtn: 'รายละเอียด',
+      liveDemo: 'เปิดเว็บจริง',
+      sourceCode: 'GitHub',
+      figmaProto: 'Figma',
+      pdfReport: 'รายงาน PDF',
+      featuresTitle: 'ขอบเขตงานและสิ่งที่ทำ',
+      learningsTitle: 'สิ่งที่ได้เรียนรู้',
+      aboutKicker: '02 / ABOUT & EDUCATION',
+      eduLabel: 'การศึกษา',
+      skillsKicker: '03 / TECH STACK',
+      skillsTitle: 'เครื่องมือและเทคโนโลยีที่ใช้',
+      skillsSubtitle: 'เทคโนโลยีที่ได้ใช้จริงทั้งจากงานลูกค้า การฝึกงาน และโปรเจกต์ในรายวิชา',
+      journeyKicker: '04 / INTERNSHIP JOURNEY',
+      journeyTitle: 'เส้นทางการฝึกงาน',
+      journeySubtitle: 'บันทึกประสบการณ์ฝึกงานที่ผ่านมา และพื้นที่เตรียมไว้สำหรับปี 3 และปี 4',
+      viewInternship: 'ดูรายละเอียดฝึกงาน',
+      viewRoadmap: 'ดูหน้าเตรียมความพร้อม',
+      contactKicker: '05 / CONTACT',
+      contactTitle: 'พูดคุยหรือติดต่อร่วมงาน',
+      contactDesc: 'หากสนใจดูโปรเจกต์เพิ่มเติมหรือสอบถามเรื่องฝึกงานและงานพัฒนาเว็บ สามารถทักมาได้ทุกช่องทางครับ',
+      copyEmail: 'คัดลอกอีเมลแล้ว',
+      backTop: 'กลับขึ้นด้านบน',
+      adminLink: 'จัดการข้อมูล (Admin)',
+      gitfor:' Github สำหรับเว็บไซต์นี้'
+    },
+    en: {
+      navWork: 'Projects',
+      navAbout: 'About',
+      navSkills: 'Skills',
+      navJourney: 'Internships',
+      navContact: 'Contact',
+      viewWork: 'Explore Projects',
+      chatLine: 'Chat on LINE',
+      statProjects: 'Total Projects',
+      statLive: 'Live Production Sites',
+      statYear: 'ICT Mahidol University',
+      workKicker: '01 / SELECTED WORK',
+      workTitle: 'Projects & Live Demos',
+      workSubtitle: 'A collection of live client sites, internship portals, and university projects. Open any card for details or live links.',
+      filterAll: 'All',
+      filterSpotlight: 'Featured',
+      filterPersonal: 'Personal / Live',
+      filterUniversity: 'University',
+      filterInternship: 'Internship',
+      detailsBtn: 'Details',
+      liveDemo: 'Live Demo',
+      sourceCode: 'GitHub',
+      figmaProto: 'Figma',
+      pdfReport: 'PDF Report',
+      featuresTitle: 'What Was Built',
+      learningsTitle: 'Key Takeaways',
+      aboutKicker: '02 / ABOUT & EDUCATION',
+      eduLabel: 'Education',
+      skillsKicker: '03 / TECH STACK',
+      skillsTitle: 'Tools & Technologies',
+      skillsSubtitle: 'Technologies used across live websites, internship tasks, and university coursework.',
+      journeyKicker: '04 / INTERNSHIP JOURNEY',
+      journeyTitle: 'Internship Roadmap',
+      journeySubtitle: 'Completed experience alongside dedicated Coming Soon spaces for Year 3 and Year 4.',
+      viewInternship: 'View Internship Page',
+      viewRoadmap: 'View Roadmap',
+      contactKicker: '05 / CONTACT',
+      contactTitle: 'Let us connect',
+      contactDesc: 'Feel free to reach out about internships, full-stack web projects, or collaboration opportunities.',
+      copyEmail: 'Email copied to clipboard',
+      backTop: 'Back to top',
+      adminLink: 'Manage (Admin)',
+      gitfor:'Github for this website'
+    }
+  };
+
+  let state = {
+    portfolio: null,
+    filter: 'all'
+  };
+
+  function t(key) {
+    const lang = getLang();
+    return UI_COPY[lang]?.[key] || UI_COPY.en[key] || key;
+  }
+
+  function applyStaticCopy() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key) el.textContent = t(key);
+    });
+  }
+
+  function renderHeroAndAbout() {
+    const lang = getLang();
+    const { profile, projects } = state.portfolio;
+
+    document.getElementById('heroBadge').textContent = pick(profile.badge, lang);
+    document.getElementById('heroGreeting').textContent = pick(profile.heroGreeting, lang);
+    document.getElementById('heroName').textContent = pick(profile.heroName, lang);
+    document.getElementById('heroDesc').textContent = pick(profile.heroDesc, lang);
+
+    const avatar = document.getElementById('heroAvatar');
+    if (avatar) {
+      avatar.src = resolveAssetUrl(profile.avatar || 'assets/images/profile.jpg');
+    }
+
+    const lineBtn = document.getElementById('heroLineBtn');
+    if (lineBtn && profile.contacts?.lineUrl) {
+      lineBtn.href = profile.contacts.lineUrl;
+    }
+
+    const highlightsEl = document.getElementById('heroHighlights');
+    highlightsEl.innerHTML = (profile.heroHighlights || [])
+      .map((item) => `<span><i class="ri-terminal-line" aria-hidden="true"></i>${escapeHTML(item)}</span>`)
+      .join('');
+
+    const liveCount = projects.filter((p) => Boolean(p.links?.live)).length;
+    document.getElementById('statProjectsVal').textContent = String(projects.length);
+    document.getElementById('statLiveVal').textContent = `${liveCount}+`;
+    document.getElementById('statYearVal').textContent = lang === 'th' ? 'ปี 3' : 'Year 3';
+
+    document.getElementById('aboutTitle').textContent = pick(profile.aboutTitle, lang);
+    document.getElementById('aboutP1').textContent = pick(profile.aboutP1, lang);
+    document.getElementById('aboutP2').textContent = pick(profile.aboutP2, lang);
+    document.getElementById('aboutTags').innerHTML = (profile.aboutTags || [])
+      .map((tag) => `<span class="chip">${escapeHTML(tag)}</span>`)
+      .join('');
+
+    const edu = profile.education || {};
+    document.getElementById('eduPeriod').textContent = pick(edu.period, lang);
+    document.getElementById('eduSchool').textContent = pick(edu.school, lang);
+    document.getElementById('eduFaculty').textContent = pick(edu.faculty, lang);
+    document.getElementById('eduDesc').textContent = pick(edu.desc, lang);
+
+    const contacts = profile.contacts || {};
+    document.getElementById('contactLineTile').href = contacts.lineUrl || '#';
+    document.getElementById('contactLineVal').textContent = contacts.lineId ? `ID: ${contacts.lineId}` : 'LINE';
+    document.getElementById('contactGithubTile').href = contacts.githubUrl || '#';
+    document.getElementById('contactInstagramTile').href = contacts.instagramUrl || '#';
+    document.getElementById('contactEmailVal').textContent = contacts.email || '';
+  }
+
+  function renderFilters() {
+    const projects = state.portfolio.projects;
+    const filters = [
+      { id: 'all', label: t('filterAll'), count: projects.length },
+      { id: 'spotlight', label: t('filterSpotlight'), count: projects.filter((p) => p.isSpotlight).length },
+      { id: 'personal', label: t('filterPersonal'), count: projects.filter((p) => p.groupType === 'personal').length },
+      { id: 'university', label: t('filterUniversity'), count: projects.filter((p) => p.groupType === 'university').length },
+      { id: 'internship', label: t('filterInternship'), count: projects.filter((p) => p.groupType === 'internship').length }
+    ];
+
+    const bar = document.getElementById('filterBar');
+    bar.innerHTML = filters
+      .map(
+        (f) => `
+        <button type="button" class="filter-btn ${state.filter === f.id ? 'active' : ''}" data-filter="${f.id}" aria-pressed="${state.filter === f.id}">
+          ${escapeHTML(f.label)}
+          <span>${String(f.count).padStart(2, '0')}</span>
+        </button>`
+      )
+      .join('');
+
+    bar.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        renderFilters();
+        renderProjects();
+      });
+    });
+  }
+
+  function buildDemoPreview(project) {
+    const type = project.previewType || 'browser';
+    const style = project.previewStyle || 'sky';
+    const icon = project.icon || 'ri-window-line';
+    const headline = project.previewHeadline || pick(project.title, getLang());
+    const subline = project.previewSubline || (project.tech || []).slice(0, 3).join(' · ');
+    const address = project.addressUrl || project.kind || 'project-demo';
+
+    const typeBadges = {
+      browser: 'WEB',
+      mobile: 'APP',
+      api: 'API / QA',
+      iot: 'IOT'
+    };
+
+    const extraMarkup =
+      type === 'mobile'
+        ? `<div class="demo-phone-shell" aria-hidden="true"><span></span><span></span><span></span><span></span></div>`
+        : type === 'api' || type === 'iot'
+        ? `<div class="demo-mini-bars">${(project.tech || [])
+            .slice(0, 3)
+            .map((tech) => `<span>${escapeHTML(tech)}</span>`)
+            .join('')}</div>`
+        : '';
+
+    return `
+      <div class="demo-frame type-${escapeHTML(type)} style-${escapeHTML(style)}">
+        <div class="demo-topbar">
+          <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="demo-address">${escapeHTML(address)}</span>
+          <span class="demo-type-tag">${typeBadges[type] || 'DEMO'}</span>
+        </div>
+        <div class="demo-canvas">
+          <div class="demo-canvas-head">
+            <span class="demo-icon-badge"><i class="${escapeHTML(icon)}" aria-hidden="true"></i></span>
+            <span class="demo-subline">${escapeHTML(subline)}</span>
+          </div>
+          <div class="demo-headline">${escapeHTML(headline)}</div>
+          ${extraMarkup}
+          <i class="${escapeHTML(icon)} demo-watermark" aria-hidden="true"></i>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderProjects() {
+    const lang = getLang();
+    const all = state.portfolio.projects;
+    const filtered = all.filter((p) => {
+      if (state.filter === 'all') return true;
+      if (state.filter === 'spotlight') return Boolean(p.isSpotlight);
+      return p.groupType === state.filter;
+    });
+
+    document.getElementById('projectCounter').textContent = `${String(filtered.length).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
+
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = filtered
+      .map((p, idx) => {
+        const links = p.links || {};
+        const primaryAction = links.live
+          ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.live))}" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line" aria-hidden="true"></i>${escapeHTML(t('liveDemo'))}</a>`
+          : links.figma
+          ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.figma))}" target="_blank" rel="noopener noreferrer"><i class="ri-palette-line" aria-hidden="true"></i>${escapeHTML(t('figmaProto'))}</a>`
+          : links.report
+          ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.report))}" target="_blank" rel="noopener noreferrer"><i class="ri-file-pdf-2-line" aria-hidden="true"></i>${escapeHTML(t('pdfReport'))}</a>`
+          : '';
+
+        const githubAction = links.github
+          ? `<a class="card-action-btn" href="${escapeHTML(links.github)}" target="_blank" rel="noopener noreferrer"><i class="ri-github-fill" aria-hidden="true"></i>${escapeHTML(t('sourceCode'))}</a>`
+          : '';
+
+        return `
+          <article class="spotlight-card reveal visible" style="--delay:${Math.min(idx * 45, 240)}ms">
+            ${buildDemoPreview(p)}
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span>${escapeHTML(pick(p.category, lang))}</span>
+                ${p.isSpotlight ? `<span class="spotlight-badge"><i class="ri-star-fill" aria-hidden="true"></i>Featured</span>` : ''}
+              </div>
+              <h3 class="project-title">${escapeHTML(pick(p.title, lang))}</h3>
+              <p class="project-desc">${escapeHTML(pick(p.desc, lang))}</p>
+              <div class="chips">
+                ${(p.tech || []).slice(0, 5).map((item) => `<span class="chip">${escapeHTML(item)}</span>`).join('')}
+              </div>
+              <div class="project-actions">
+                <button type="button" class="card-action-btn" data-open-project="${escapeHTML(p.id)}">
+                  <i class="ri-eye-line" aria-hidden="true"></i>
+                  ${escapeHTML(t('detailsBtn'))}
+                </button>
+                <div class="project-link-group">
+                  ${primaryAction}
+                  ${githubAction}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-open-project]').forEach((btn) => {
+      btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
+    });
+    setupSpotlightCards(grid);
+  }
+
+  function openProjectModal(projectId) {
+    const lang = getLang();
+    const project = state.portfolio.projects.find((p) => p.id === projectId);
+    if (!project) return;
+
+    const links = project.links || {};
+    const features = pick(project.features, lang);
+    const learnings = pick(project.learnings, lang);
+
+    const linkButtons = [
+      ['live', 'liveDemo', 'ri-external-link-line', 'btn-primary'],
+      ['github', 'sourceCode', 'ri-github-fill', 'btn-secondary'],
+      ['figma', 'figmaProto', 'ri-palette-line', 'btn-secondary'],
+      ['report', 'pdfReport', 'ri-file-pdf-2-line', 'btn-secondary']
+    ]
+      .filter(([key]) => Boolean(links[key]))
+      .map(
+        ([key, labelKey, iconClass, btnClass]) =>
+          `<a class="btn ${btnClass}" href="${escapeHTML(resolveAssetUrl(links[key]))}" target="_blank" rel="noopener noreferrer"><i class="${iconClass}" aria-hidden="true"></i>${escapeHTML(t(labelKey))}</a>`
+      )
+      .join('');
+
+    const dialogBody = document.getElementById('dialogBody');
+    dialogBody.innerHTML = `
+      <div class="dialog-head">
+        <span class="status-pill is-accent">${escapeHTML(pick(project.category, lang))}</span>
+        <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="Close">
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <h2>${escapeHTML(pick(project.title, lang))}</h2>
+      <p class="dialog-desc">${escapeHTML(pick(project.desc, lang))}</p>
+      <div class="chips">${(project.tech || []).map((x) => `<span class="chip">${escapeHTML(x)}</span>`).join('')}</div>
+      ${
+        Array.isArray(features) && features.length
+          ? `<h3 class="dialog-section-title"><i class="ri-checkbox-circle-line" aria-hidden="true"></i>${escapeHTML(t('featuresTitle'))}</h3><ul class="dialog-list">${features.map((f) => `<li>${escapeHTML(f)}</li>`).join('')}</ul>`
+          : ''
+      }
+      ${
+        Array.isArray(learnings) && learnings.length
+          ? `<h3 class="dialog-section-title"><i class="ri-lightbulb-line" aria-hidden="true"></i>${escapeHTML(t('learningsTitle'))}</h3><ul class="dialog-list">${learnings.map((l) => `<li>${escapeHTML(l)}</li>`).join('')}</ul>`
+          : ''
+      }
+      ${linkButtons ? `<div class="dialog-links">${linkButtons}</div>` : ''}
+    `;
+
+    const dialog = document.getElementById('projectDialog');
+    document.getElementById('dialogCloseBtn').addEventListener('click', () => dialog.close());
+    dialog.showModal();
+  }
+
+  function renderSkills() {
+    const lang = getLang();
+    const grid = document.getElementById('skillsGrid');
+    grid.innerHTML = state.portfolio.skills
+      .map(
+        (group, idx) => `
+        <article class="skill-card reveal visible" style="--delay:${Math.min(idx * 40, 200)}ms">
+          <div class="skill-card-head">
+            <span class="skill-icon"><i class="${escapeHTML(group.icon || 'ri-code-s-slash-line')}" aria-hidden="true"></i></span>
+            <h3>${escapeHTML(pick(group.title, lang))}</h3>
+          </div>
+          <div class="skill-tags">
+            ${(group.items || []).map((item) => `<span>${escapeHTML(item)}</span>`).join('')}
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function renderInternships() {
+    const lang = getLang();
+    const grid = document.getElementById('journeyGrid');
+    const urls = {
+      'year-2': 'internship/index.html',
+      'year-3': 'internship/year-3/index.html',
+      'year-4': 'internship/year-4/index.html'
+    };
+
+    grid.innerHTML = state.portfolio.internships
+      .map((item) => {
+        const isDone = item.status === 'completed';
+        const href = urls[item.id] || 'internship/index.html';
+        return `
+          <a class="journey-card ${isDone ? '' : 'is-coming-soon'}" href="${href}">
+            <div class="journey-card-top">
+              <span class="journey-year">YEAR ${item.yearNumber}</span>
+              <span class="status-pill ${isDone ? 'is-done' : 'is-soon'}">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                ${escapeHTML(pick(item.badge, lang))}
+              </span>
+            </div>
+            <h3>${escapeHTML(pick(item.title, lang))}</h3>
+            <p class="journey-org">${escapeHTML(pick(item.organization, lang))}</p>
+            <p class="journey-summary">${escapeHTML(pick(item.summary, lang))}</p>
+            <span class="journey-cta">
+              ${escapeHTML(isDone ? t('viewInternship') : t('viewRoadmap'))}
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </span>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    applyStaticCopy();
+    renderHeroAndAbout();
+    renderFilters();
+    renderProjects();
+    renderSkills();
+    renderInternships();
+  }
+
+  function setupInteractions() {
+    const dialog = document.getElementById('projectDialog');
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    const emailBtn = document.getElementById('contactEmailTile');
+    emailBtn.addEventListener('click', async () => {
+      const email = state.portfolio?.profile?.contacts?.email;
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast(`${t('copyEmail')}: ${email}`);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
+  async function init() {
+    initSharedControls(() => renderAll());
+    setupReveals();
+    try {
+      state.portfolio = await loadPortfolioData();
+      renderAll();
+      setupInteractions();
+    } catch (err) {
+      document.getElementById('projectsGrid').innerHTML =
+        `<p role="alert">${escapeHTML(err.message)}</p>`;
+    }
+  }
+
+  init();
+})();

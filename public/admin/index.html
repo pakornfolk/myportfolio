@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Admin | Pakornkiat Vonma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link href="../css/tokens.css" rel="stylesheet" />
+  <link href="../css/base.css" rel="stylesheet" />
+  <link href="../css/admin.css" rel="stylesheet" />
+</head>
+<body data-root="..">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Admin navigation">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">P.</span>
+        <span class="brand-text">
+          <strong>PAKORNKIAT</strong>
+          <small>ADMIN CMS</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="../index.html" style="padding:8px 14px">
+          <i class="ri-external-link-line" aria-hidden="true"></i>
+          View Live Site
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="ri-sun-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container admin-shell" id="adminApp"></main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../js/supabase-config.js"></script>
+  <script defer src="../js/supabase-client.js"></script>
+  <script defer src="../js/core.js"></script>
+  <script defer src="../js/admin.js"></script>
+</body>
+</html>

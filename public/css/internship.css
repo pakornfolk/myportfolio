@@ -1,0 +1,284 @@
+.intern-hero {
+  padding-block: 64px 48px;
+}
+
+.intern-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.intern-hero h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.intern-hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.intern-lead {
+  max-width: 680px;
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 26px;
+}
+
+.intern-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.intern-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.intern-meta-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.intern-meta-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.intern-meta-card strong {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Highlights / Roadmap Grid */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pillar-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+}
+
+.pillar-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 21px;
+  margin: 18px 0 14px;
+}
+
+.pillar-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Live Websites Showcase */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.site-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.site-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+}
+
+.site-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.site-card-body h3 {
+  font-size: 18px;
+  margin: 8px 0 8px;
+}
+
+.site-card-body p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.site-card-body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Coming Soon Blueprint Banner */
+.coming-blueprint {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-strong);
+  background:
+    radial-gradient(500px 260px at 88% 12%, var(--amber-soft), transparent 72%),
+    var(--bg-surface);
+  padding: 36px;
+  overflow: hidden;
+}
+
+.coming-blueprint-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.coming-year-badge {
+  width: 120px;
+  height: 120px;
+  border-radius: 26px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.coming-year-badge small {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.coming-year-badge strong {
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.coming-progress-track {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.coming-step {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coming-step.is-active {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+/* Chapter Switcher */
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chapter-link-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chapter-link-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.chapter-link-card.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 960px) {
+  .intern-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillars-grid,
+  .sites-grid,
+  .chapters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coming-blueprint-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coming-progress-track {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .intern-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coming-blueprint {
+    padding: 24px 20px;
+  }
+}

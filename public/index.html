@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pakornkiat Vonma (Folk) - Full-Stack Developer Portfolio. Web, mobile, DevOps, QA, and IoT projects." />
+  <title>Pakornkiat Vonma | Portfolio &amp; Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="css/tokens.css" rel="stylesheet" />
+  <link href="css/base.css" rel="stylesheet" />
+  <link href="css/home.css" rel="stylesheet" />
+</head>
+<body data-root=".">
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark">P.</span>
+        <span class="brand-text">
+          <strong>PAKORNKIAT</strong>
+          <small>PORTFOLIO</small>
+        </span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#projects" data-i18n="navWork">ผลงาน</a>
+        <a href="#about" data-i18n="navAbout">เกี่ยวกับ</a>
+        <a href="#skills" data-i18n="navSkills">ทักษะ</a>
+        <a href="#journey" data-i18n="navJourney">การฝึกงาน</a>
+        <a href="#contact" data-i18n="navContact">ติดต่อ</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="ri-sun-line" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="icon-btn mobile-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <i class="ri-menu-3-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-grid">
+        <div class="reveal visible">
+          <span class="status-pill is-accent">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="heroBadge">นักศึกษาชั้นปีที่ 3 คณะ ICT มหาวิทยาลัยมหิดล</span>
+          </span>
+
+          <h1 class="hero-title">
+            <span id="heroGreeting">สวัสดีครับ</span>
+            <em id="heroName">ผม โฟล์ค</em>
+          </h1>
+
+          <p class="hero-desc" id="heroDesc"></p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <i class="ri-layout-grid-line" aria-hidden="true"></i>
+              <span data-i18n="viewWork">ดูผลงาน</span>
+            </a>
+            <a class="btn btn-secondary" id="heroLineBtn" href="https://line.me/ti/p/~folk.za7" target="_blank" rel="noopener noreferrer">
+              <i class="ri-chat-3-line" aria-hidden="true"></i>
+              <span data-i18n="chatLine">พูดคุยผ่าน LINE</span>
+            </a>
+            <div class="hero-socials">
+              <a class="icon-btn" href="https://github.com/pakornfolk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="ri-github-fill" aria-hidden="true"></i>
+              </a>
+              <a class="icon-btn" href="mailto:pakornfolk10@gmail.com" aria-label="Email">
+                <i class="ri-mail-line" aria-hidden="true"></i>
+              </a>
+              <a class="icon-btn" href="https://www.instagram.com/10_.pakxrnvm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="ri-instagram-line" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-highlights" id="heroHighlights"></div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="statProjectsVal">12</strong>
+              <span data-i18n="statProjects">โปรเจกต์ทั้งหมด</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statLiveVal">6+</strong>
+              <span data-i18n="statLive">เว็บที่เปิดใช้งานจริง</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statYearVal">ปี 3</strong>
+              <span data-i18n="statYear">คณะ ICT ม.มหิดล</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal visible" style="--delay:120ms">
+          <div class="portrait-card">
+            <img id="heroAvatar" src="assets/images/profile.jpg" alt="Pakornkiat Vonma portrait" />
+            <div class="portrait-caption">
+              <span>PAKORNKIAT VONMA</span>
+              <span>MUICT · DST</span>
+            </div>
+          </div>
+          <div class="portrait-float">
+            <span class="portrait-float-icon"><i class="ri-code-box-line" aria-hidden="true"></i></span>
+            <div>
+              <strong>Full-Stack Developer</strong>
+              <small>WEB · MOBILE · DEVOPS</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-kicker" data-i18n="workKicker">01 / SELECTED WORK</span>
+          <h2 class="section-title" data-i18n="workTitle">ผลงานที่ลงมือทำ</h2>
+          <p class="section-subtitle" data-i18n="workSubtitle"></p>
+        </div>
+        <span class="section-counter" id="projectCounter">12 / 12</span>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar" aria-label="Project category filters"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section class="section section-muted" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="aboutKicker">02 / ABOUT &amp; EDUCATION</span>
+            <h2 class="section-title" id="aboutTitle">เรียนรู้จากการลงมือทำจริง</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p id="aboutP1"></p>
+            <p id="aboutP2"></p>
+            <div class="chips" id="aboutTags"></div>
+          </div>
+
+          <article class="edu-card reveal" style="--delay:100ms">
+            <span class="edu-period" id="eduPeriod">2566 - ปัจจุบัน</span>
+            <h3 id="eduSchool">มหาวิทยาลัยมหิดล</h3>
+            <div class="edu-faculty" id="eduFaculty"></div>
+            <p id="eduDesc"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-kicker" data-i18n="skillsKicker">03 / TECH STACK</span>
+          <h2 class="section-title" data-i18n="skillsTitle">เครื่องมือและเทคโนโลยีที่ใช้</h2>
+          <p class="section-subtitle" data-i18n="skillsSubtitle"></p>
+        </div>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section class="section section-muted" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="journeyKicker">04 / INTERNSHIP JOURNEY</span>
+            <h2 class="section-title" data-i18n="journeyTitle">เส้นทางการฝึกงาน</h2>
+            <p class="section-subtitle" data-i18n="journeySubtitle"></p>
+          </div>
+        </div>
+        <div class="journey-grid" id="journeyGrid"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="contact-card reveal">
+        <div>
+          <span class="section-kicker" data-i18n="contactKicker">05 / CONTACT</span>
+          <h2 data-i18n="contactTitle">พูดคุยหรือติดต่อร่วมงาน</h2>
+          <p data-i18n="contactDesc"></p>
+          <a class="btn btn-primary" href="https://line.me/ti/p/~folk.za7" target="_blank" rel="noopener noreferrer">
+            <i class="ri-chat-3-line" aria-hidden="true"></i>
+            <span data-i18n="chatLine">พูดคุยผ่าน LINE</span>
+          </a>
+        </div>
+
+        <div class="contact-channels">
+          <a class="channel-tile" id="contactLineTile" href="https://line.me/ti/p/~folk.za7" target="_blank" rel="noopener noreferrer">
+            <i class="ri-chat-smile-2-line" aria-hidden="true"></i>
+            <div>
+              <strong>LINE</strong>
+              <small id="contactLineVal">ID: folk.za7</small>
+            </div>
+          </a>
+
+          <button type="button" class="channel-tile" id="contactEmailTile">
+            <i class="ri-mail-send-line" aria-hidden="true"></i>
+            <div>
+              <strong>Email</strong>
+              <small id="contactEmailVal">pakornfolk10@gmail.com</small>
+            </div>
+          </button>
+
+          <a class="channel-tile" id="contactGithubTile" href="https://github.com/pakornfolk" target="_blank" rel="noopener noreferrer">
+            <i class="ri-github-fill" aria-hidden="true"></i>
+            <div>
+              <strong>GitHub</strong>
+              <small>github.com/pakornfolk</small>
+            </div>
+          </a>
+
+          <a class="channel-tile" id="contactInstagramTile" href="https://www.instagram.com/10_.pakxrnvm/" target="_blank" rel="noopener noreferrer">
+            <i class="ri-instagram-line" aria-hidden="true"></i>
+            <div>
+              <strong>Instagram</strong>
+              <small>@10_.pakxrnvm</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 PAKORNKIAT VONMA</span>
+      <div class="footer-links">
+        <a href="admin/index.html">
+          <i class="ri-settings-3-line" aria-hidden="true"></i>
+          <span data-i18n="adminLink">จัดการข้อมูล (Admin)</span>
+        </a>
+        <a href="https://github.com/pakornfolk/myportfolio.git">
+          <i class="ri-github-fill" aria-hidden="true"></i>
+          <span data-i18n="gitfor">github for this website</span>
+        </a>
+
+        <a href="#home">
+          <span data-i18n="backTop">กลับขึ้นด้านบน</span>
+          <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="projectDialog">
+    <div class="dialog-inner" id="dialogBody"></div>
+  </dialog>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/supabase-config.js"></script>
+  <script defer src="js/supabase-client.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>
