@@ -66,14 +66,16 @@
     return COPY[lang]?.[key] || COPY.en[key] || key;
   }
 
+  function getChapterRoute(root, id) {
+    if (id === 'year-2') return `${root}/internship/index.html`;
+    if (id === 'year-3') return `${root}/internship/year-3/index.html`;
+    if (id === 'year-4') return `${root}/internship/year-4/index.html`;
+    return `${root}/internship/index.html?id=${encodeURIComponent(id)}`;
+  }
+
   function renderChapterSwitcher(activeId) {
     const lang = getLang();
     const root = document.body.dataset.root || '..';
-    const routes = {
-      'year-2': `${root}/internship/index.html`,
-      'year-3': `${root}/internship/year-3/index.html`,
-      'year-4': `${root}/internship/year-4/index.html`
-    };
 
     return `
       <section class="section">
@@ -90,7 +92,7 @@
                 const isCurrent = item.id === activeId;
                 const isDone = item.status === 'completed';
                 return `
-                  <a class="chapter-link-card ${isCurrent ? 'is-current' : ''}" href="${routes[item.id] || '#'}">
+                  <a class="chapter-link-card ${isCurrent ? 'is-current' : ''}" href="${getChapterRoute(root, item.id)}">
                     <div class="journey-card-top">
                       <span class="journey-year">YEAR ${item.yearNumber}</span>
                       <span class="status-pill ${isDone ? 'is-done' : 'is-soon'}">${escapeHTML(pick(item.badge, lang))}</span>
@@ -107,9 +109,69 @@
     `;
   }
 
+  function renderWebsitesSection(chapter) {
+    const lang = getLang();
+    const sites = chapter.websites || [];
+    if (!sites.length) return '';
+
+    const orgLabel = pick(chapter.organization, lang) || 'INTERNSHIP';
+    return `
+      <section class="section section-muted" id="websites">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">${escapeHTML(t('sitesKicker'))}</span>
+              <h2 class="section-title">${escapeHTML(t('sitesTitle'))}</h2>
+              <p class="section-subtitle">${escapeHTML(t('sitesSub'))}</p>
+            </div>
+          </div>
+          <div class="sites-grid">
+            ${sites
+              .map(
+                (site) => `
+              <article class="site-card">
+                <div class="demo-frame style-${escapeHTML(site.style || 'sky')}">
+                  <div class="demo-topbar">
+                    <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="demo-address">${escapeHTML(site.domain || site.url || '')}</span>
+                  </div>
+                  <div class="demo-canvas">
+                    <div class="demo-canvas-head">
+                      <span class="demo-icon-badge"><i class="${escapeHTML(site.icon || 'ri-global-line')}" aria-hidden="true"></i></span>
+                      <span class="demo-subline">${escapeHTML(site.tagline || '')}</span>
+                    </div>
+                    <div class="demo-headline">${escapeHTML(site.headline || site.brand || pick(site.title, lang))}</div>
+                    <i class="${escapeHTML(site.icon || 'ri-global-line')} demo-watermark" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="site-card-body">
+                  <span class="pillar-code">${escapeHTML(site.code || '01')} / ${escapeHTML(site.kicker || orgLabel)}</span>
+                  <h3>${escapeHTML(pick(site.title, lang))}</h3>
+                  <p>${escapeHTML(pick(site.description, lang))}</p>
+                  ${
+                    site.url
+                      ? `<a class="btn btn-primary" href="${escapeHTML(site.url)}" target="_blank" rel="noopener noreferrer">
+                          <i class="ri-external-link-line" aria-hidden="true"></i>
+                          ${escapeHTML(t('visitSite'))}
+                        </a>`
+                      : ''
+                  }
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderCompleted(chapter) {
     const lang = getLang();
     const root = document.body.dataset.root || '..';
+    const highlights = chapter.highlights || [];
+    const websites = chapter.websites || [];
 
     return `
       <section class="intern-hero">
@@ -124,10 +186,14 @@
           <h1>${escapeHTML(pick(chapter.title, lang))} · <em>${escapeHTML(pick(chapter.organization, lang))}</em></h1>
           <p class="intern-lead">${escapeHTML(pick(chapter.summary, lang))}</p>
           <div class="intern-actions">
-            <a class="btn btn-primary" href="#websites">
-              <i class="ri-global-line" aria-hidden="true"></i>
-              ${escapeHTML(t('viewSites'))}
-            </a>
+            ${
+              websites.length
+                ? `<a class="btn btn-primary" href="#websites">
+                    <i class="ri-global-line" aria-hidden="true"></i>
+                    ${escapeHTML(t('viewSites'))}
+                  </a>`
+                : ''
+            }
             <a class="btn btn-secondary" href="${root}/index.html#projects">
               <i class="ri-folder-3-line" aria-hidden="true"></i>
               ${escapeHTML(t('allProjects'))}
@@ -142,76 +208,37 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">${escapeHTML(t('highlightsKicker'))}</span>
-              <h2 class="section-title">${escapeHTML(t('highlightsTitle'))}</h2>
-              <p class="section-subtitle">${escapeHTML(t('highlightsSub'))}</p>
-            </div>
-          </div>
-          <div class="pillars-grid">
-            ${(chapter.highlights || [])
-              .map(
-                (h) => `
-              <article class="pillar-card">
-                <span class="pillar-code">${escapeHTML(h.code)}</span>
-                <div class="pillar-icon"><i class="${escapeHTML(h.icon || 'ri-check-double-line')}" aria-hidden="true"></i></div>
-                <h3>${escapeHTML(pick(h.title, lang))}</h3>
-                <p>${escapeHTML(pick(h.desc, lang))}</p>
-              </article>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
+      ${
+        highlights.length
+          ? `<section class="section">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <span class="section-kicker">${escapeHTML(t('highlightsKicker'))}</span>
+                    <h2 class="section-title">${escapeHTML(t('highlightsTitle'))}</h2>
+                    <p class="section-subtitle">${escapeHTML(t('highlightsSub'))}</p>
+                  </div>
+                </div>
+                <div class="pillars-grid">
+                  ${highlights
+                    .map(
+                      (h) => `
+                    <article class="pillar-card">
+                      <span class="pillar-code">${escapeHTML(h.code || '')}</span>
+                      <div class="pillar-icon"><i class="${escapeHTML(h.icon || 'ri-check-double-line')}" aria-hidden="true"></i></div>
+                      <h3>${escapeHTML(pick(h.title, lang))}</h3>
+                      <p>${escapeHTML(pick(h.desc, lang))}</p>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </section>`
+          : ''
+      }
 
-      <section class="section section-muted" id="websites">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">${escapeHTML(t('sitesKicker'))}</span>
-              <h2 class="section-title">${escapeHTML(t('sitesTitle'))}</h2>
-              <p class="section-subtitle">${escapeHTML(t('sitesSub'))}</p>
-            </div>
-          </div>
-          <div class="sites-grid">
-            ${(chapter.websites || [])
-              .map(
-                (site) => `
-              <article class="site-card">
-                <div class="demo-frame style-${escapeHTML(site.style || 'sky')}">
-                  <div class="demo-topbar">
-                    <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="demo-address">${escapeHTML(site.domain)}</span>
-                  </div>
-                  <div class="demo-canvas">
-                    <div class="demo-canvas-head">
-                      <span class="demo-icon-badge"><i class="${escapeHTML(site.icon || 'ri-global-line')}" aria-hidden="true"></i></span>
-                      <span class="demo-subline">${escapeHTML(site.tagline || '')}</span>
-                    </div>
-                    <div class="demo-headline">${escapeHTML(site.headline || site.brand)}</div>
-                    <i class="${escapeHTML(site.icon || 'ri-global-line')} demo-watermark" aria-hidden="true"></i>
-                  </div>
-                </div>
-                <div class="site-card-body">
-                  <span class="pillar-code">${escapeHTML(site.code)} / MAHIDOL UNIVERSITY</span>
-                  <h3>${escapeHTML(pick(site.title, lang))}</h3>
-                  <p>${escapeHTML(pick(site.description, lang))}</p>
-                  <a class="btn btn-primary" href="${escapeHTML(site.url)}" target="_blank" rel="noopener noreferrer">
-                    <i class="ri-external-link-line" aria-hidden="true"></i>
-                    ${escapeHTML(t('visitSite'))}
-                  </a>
-                </div>
-              </article>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
+      ${renderWebsitesSection(chapter)}
 
       ${renderChapterSwitcher(chapter.id)}
     `;
@@ -220,6 +247,7 @@
   function renderComingSoon(chapter) {
     const lang = getLang();
     const root = document.body.dataset.root || '../..';
+    const notes = chapter.roadmapNotes || [];
 
     return `
       <section class="intern-hero">
@@ -268,38 +296,45 @@
         </div>
       </section>
 
-      <section class="section section-muted">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">${escapeHTML(t('roadmapKicker'))}</span>
-              <h2 class="section-title">${escapeHTML(t('roadmapTitle'))}</h2>
-              <p class="section-subtitle">${escapeHTML(t('roadmapSub'))}</p>
-            </div>
-          </div>
-          <div class="pillars-grid">
-            ${(chapter.roadmapNotes || [])
-              .map(
-                (note) => `
-              <article class="pillar-card">
-                <span class="pillar-code">${escapeHTML(note.code)}</span>
-                <div class="pillar-icon"><i class="${escapeHTML(note.icon || 'ri-compass-3-line')}" aria-hidden="true"></i></div>
-                <h3>${escapeHTML(pick(note.title, lang))}</h3>
-                <p>${escapeHTML(pick(note.desc, lang))}</p>
-              </article>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
+      ${
+        notes.length
+          ? `<section class="section section-muted">
+              <div class="container">
+                <div class="section-header">
+                  <div>
+                    <span class="section-kicker">${escapeHTML(t('roadmapKicker'))}</span>
+                    <h2 class="section-title">${escapeHTML(t('roadmapTitle'))}</h2>
+                    <p class="section-subtitle">${escapeHTML(t('roadmapSub'))}</p>
+                  </div>
+                </div>
+                <div class="pillars-grid">
+                  ${notes
+                    .map(
+                      (note) => `
+                    <article class="pillar-card">
+                      <span class="pillar-code">${escapeHTML(note.code || '')}</span>
+                      <div class="pillar-icon"><i class="${escapeHTML(note.icon || 'ri-compass-3-line')}" aria-hidden="true"></i></div>
+                      <h3>${escapeHTML(pick(note.title, lang))}</h3>
+                      <p>${escapeHTML(pick(note.desc, lang))}</p>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </section>`
+          : ''
+      }
+
+      ${renderWebsitesSection(chapter)}
 
       ${renderChapterSwitcher(chapter.id)}
     `;
   }
 
   function renderPage() {
-    const chapterId = document.body.dataset.internship || 'year-2';
+    const queryId = new URLSearchParams(window.location.search).get('id');
+    const chapterId = queryId || document.body.dataset.internship || 'year-2';
     const chapter = portfolio.internships.find((i) => i.id === chapterId) || portfolio.internships[0];
     document.getElementById('backNavLabel').textContent = t('backPortfolio');
 

@@ -338,6 +338,74 @@ async function deleteSkillGroup(id) {
   return { mode: 'json', id };
 }
 
+function normalizeInternship(input, existingId = null) {
+  const yearNum = Number(input.yearNumber || 1);
+  const id = existingId || (input.id ? slugifyId(input.id, 'year') : `year-${yearNum}`);
+  return {
+    id,
+    yearNumber: yearNum,
+    status: input.status === 'completed' ? 'completed' : 'coming_soon',
+    badge: {
+      th: String(input.badge?.th || '').trim(),
+      en: String(input.badge?.en || '').trim()
+    },
+    title: {
+      th: String(input.title?.th || '').trim(),
+      en: String(input.title?.en || '').trim()
+    },
+    period: {
+      th: String(input.period?.th || '').trim(),
+      en: String(input.period?.en || '').trim()
+    },
+    termLabel: {
+      th: String(input.termLabel?.th || '').trim(),
+      en: String(input.termLabel?.en || '').trim()
+    },
+    organization: {
+      th: String(input.organization?.th || '').trim(),
+      en: String(input.organization?.en || '').trim()
+    },
+    role: {
+      th: String(input.role?.th || '').trim(),
+      en: String(input.role?.en || '').trim()
+    },
+    summary: {
+      th: String(input.summary?.th || '').trim(),
+      en: String(input.summary?.en || '').trim()
+    },
+    highlights: Array.isArray(input.highlights) ? input.highlights : [],
+    websites: Array.isArray(input.websites) ? input.websites : [],
+    roadmapNotes: Array.isArray(input.roadmapNotes) ? input.roadmapNotes : []
+  };
+}
+
+async function createInternship(input) {
+  const internship = normalizeInternship(input);
+  const dbReady = await checkDbConnection();
+  if (dbReady) {
+    const pool = getPool();
+    const [existing] = await pool.query('SELECT id FROM internships WHERE id = ?', [internship.id]);
+    if (existing.length) {
+      internship.id = `${internship.id}-${Date.now().toString().slice(-4)}`;
+    }
+    await pool.query(
+      'INSERT INTO internships (id, year_number, status, data) VALUES (?, ?, ?, ?)',
+      [internship.id, internship.yearNumber, internship.status, JSON.stringify(internship)]
+    );
+    await syncMirrorFile();
+    return { mode: 'mysql', internship };
+  }
+
+  const current = readJsonFile();
+  if (current.internships.some((item) => item.id === internship.id)) {
+    internship.id = `${internship.id}-${Date.now().toString().slice(-4)}`;
+  }
+  current.internships.push(internship);
+  current.internships.sort((a, b) => Number(a.yearNumber || 0) - Number(b.yearNumber || 0));
+  writeJsonFile(current);
+  return { mode: 'json', internship };
+}
+
 async function updateInternship(id, input) {
   const dbReady = await checkDbConnection();
   if (dbReady) {
@@ -345,13 +413,7 @@ async function updateInternship(id, input) {
     const [rows] = await pool.query('SELECT * FROM internships WHERE id = ?', [id]);
     if (!rows.length) return null;
     const existing = parseJson(rows[0].data, {});
-    const merged = {
-      ...existing,
-      ...input,
-      id,
-      yearNumber: Number(input.yearNumber || existing.yearNumber),
-      status: input.status === 'completed' ? 'completed' : 'coming_soon'
-    };
+    const merged = normalizeInternship({ ...existing, ...input }, id);
     await pool.query(
       'UPDATE internships SET year_number = ?, status = ?, data = ? WHERE id = ?',
       [merged.yearNumber, merged.status, JSON.stringify(merged), id]
@@ -364,16 +426,29 @@ async function updateInternship(id, input) {
   const idx = current.internships.findIndex((item) => item.id === id);
   if (idx === -1) return null;
   const existing = current.internships[idx];
-  const merged = {
-    ...existing,
-    ...input,
-    id,
-    yearNumber: Number(input.yearNumber || existing.yearNumber),
-    status: input.status === 'completed' ? 'completed' : 'coming_soon'
-  };
+  const merged = normalizeInternship({ ...existing, ...input }, id);
   current.internships[idx] = merged;
+  current.internships.sort((a, b) => Number(a.yearNumber || 0) - Number(b.yearNumber || 0));
   writeJsonFile(current);
   return { mode: 'json', internship: merged };
+}
+
+async function deleteInternship(id) {
+  const dbReady = await checkDbConnection();
+  if (dbReady) {
+    const pool = getPool();
+    const [result] = await pool.query('DELETE FROM internships WHERE id = ?', [id]);
+    if (result.affectedRows === 0) return null;
+    await syncMirrorFile();
+    return { mode: 'mysql', id };
+  }
+
+  const current = readJsonFile();
+  const idx = current.internships.findIndex((item) => item.id === id);
+  if (idx === -1) return null;
+  current.internships.splice(idx, 1);
+  writeJsonFile(current);
+  return { mode: 'json', id };
 }
 
 module.exports = {
@@ -385,5 +460,7 @@ module.exports = {
   createSkillGroup,
   updateSkillGroup,
   deleteSkillGroup,
-  updateInternship
+  createInternship,
+  updateInternship,
+  deleteInternship
 };

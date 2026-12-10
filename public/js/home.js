@@ -31,6 +31,12 @@
       filterPersonal: 'ส่วนตัว / งานจริง',
       filterUniversity: 'มหาวิทยาลัย',
       filterInternship: 'ฝึกงาน',
+      showingOf: 'แสดง {shown} จาก {total} โปรเจกต์',
+      showingFeaturedOf: 'แสดงผลงานแนะนำ {shown} ชิ้น จากทั้งหมด {total} โปรเจกต์',
+      showingAllDone: 'แสดงครบทั้ง {total} โปรเจกต์แล้ว',
+      loadMore: 'ดูเพิ่มเติม (+{count})',
+      viewAllCount: 'ดูผลงานทั้งหมด ({total})',
+      collapseBtn: 'ย่อกลับ',
       detailsBtn: 'รายละเอียด',
       liveDemo: 'เปิดเว็บจริง',
       sourceCode: 'GitHub',
@@ -75,6 +81,12 @@
       filterPersonal: 'Personal / Live',
       filterUniversity: 'University',
       filterInternship: 'Internship',
+      showingOf: 'Showing {shown} of {total} projects',
+      showingFeaturedOf: 'Showing {shown} featured out of {total} total projects',
+      showingAllDone: 'Showing all {total} projects',
+      loadMore: 'Load more (+{count})',
+      viewAllCount: 'View all projects ({total})',
+      collapseBtn: 'Show less',
       detailsBtn: 'Details',
       liveDemo: 'Live Demo',
       sourceCode: 'GitHub',
@@ -104,12 +116,21 @@
 
   let state = {
     portfolio: null,
-    filter: 'all'
+    filter: 'spotlight',
+    pageSize: 4,
+    visibleLimit: 4
   };
 
   function t(key) {
     const lang = getLang();
     return UI_COPY[lang]?.[key] || UI_COPY.en[key] || key;
+  }
+
+  function formatCopy(key, vars = {}) {
+    return Object.entries(vars).reduce(
+      (str, [k, v]) => str.replace(`{${k}}`, String(v)),
+      t(key)
+    );
   }
 
   function applyStaticCopy() {
@@ -133,10 +154,19 @@
       avatar.src = resolveAssetUrl(profile.avatar || 'assets/images/profile.jpg');
     }
 
+    const contacts = profile.contacts || {};
     const lineBtn = document.getElementById('heroLineBtn');
-    if (lineBtn && profile.contacts?.lineUrl) {
-      lineBtn.href = profile.contacts.lineUrl;
+    if (lineBtn && contacts.lineUrl) {
+      lineBtn.href = contacts.lineUrl;
     }
+    const heroGh = document.getElementById('heroGithubBtn');
+    const heroMail = document.getElementById('heroEmailBtn');
+    const heroIg = document.getElementById('heroInstagramBtn');
+    const portraitName = document.getElementById('portraitName');
+    if (heroGh && contacts.githubUrl) heroGh.href = contacts.githubUrl;
+    if (heroMail && contacts.email) heroMail.href = `mailto:${contacts.email}`;
+    if (heroIg && contacts.instagramUrl) heroIg.href = contacts.instagramUrl;
+    if (portraitName) portraitName.textContent = (pick(profile.fullName, 'en') || 'PAKORNKIAT VONMA').toUpperCase();
 
     const highlightsEl = document.getElementById('heroHighlights');
     highlightsEl.innerHTML = (profile.heroHighlights || [])
@@ -161,22 +191,33 @@
     document.getElementById('eduFaculty').textContent = pick(edu.faculty, lang);
     document.getElementById('eduDesc').textContent = pick(edu.desc, lang);
 
-    const contacts = profile.contacts || {};
+    const contactLineBtn = document.getElementById('contactLineBtn');
+    if (contactLineBtn && contacts.lineUrl) contactLineBtn.href = contacts.lineUrl;
     document.getElementById('contactLineTile').href = contacts.lineUrl || '#';
     document.getElementById('contactLineVal').textContent = contacts.lineId ? `ID: ${contacts.lineId}` : 'LINE';
     document.getElementById('contactGithubTile').href = contacts.githubUrl || '#';
     document.getElementById('contactInstagramTile').href = contacts.instagramUrl || '#';
     document.getElementById('contactEmailVal').textContent = contacts.email || '';
+
+    const ghVal = document.getElementById('contactGithubVal');
+    const igVal = document.getElementById('contactInstagramVal');
+    if (ghVal && contacts.githubUrl) {
+      ghVal.textContent = contacts.githubUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    }
+    if (igVal && contacts.instagramUrl) {
+      const handle = contacts.instagramUrl.replace(/\/$/, '').split('/').pop();
+      igVal.textContent = handle ? `@${handle}` : contacts.instagramUrl;
+    }
   }
 
   function renderFilters() {
     const projects = state.portfolio.projects;
     const filters = [
-      { id: 'all', label: t('filterAll'), count: projects.length },
       { id: 'spotlight', label: t('filterSpotlight'), count: projects.filter((p) => p.isSpotlight).length },
+      { id: 'all', label: t('filterAll'), count: projects.length },
       { id: 'personal', label: t('filterPersonal'), count: projects.filter((p) => p.groupType === 'personal').length },
-      { id: 'university', label: t('filterUniversity'), count: projects.filter((p) => p.groupType === 'university').length },
-      { id: 'internship', label: t('filterInternship'), count: projects.filter((p) => p.groupType === 'internship').length }
+      { id: 'internship', label: t('filterInternship'), count: projects.filter((p) => p.groupType === 'internship').length },
+      { id: 'university', label: t('filterUniversity'), count: projects.filter((p) => p.groupType === 'university').length }
     ];
 
     const bar = document.getElementById('filterBar');
@@ -193,6 +234,7 @@
     bar.querySelectorAll('.filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter;
+        state.visibleLimit = state.pageSize;
         renderFilters();
         renderProjects();
       });
@@ -244,19 +286,135 @@
     `;
   }
 
+  function renderProjectsPagination(visibleCount, filteredTotal, allTotal) {
+    const box = document.getElementById('projectsPagination');
+    if (!box) return;
+
+    const remaining = Math.max(0, filteredTotal - visibleCount);
+
+    if (remaining > 0) {
+      const nextStep = Math.min(state.pageSize, remaining);
+      const pct = Math.round((visibleCount / filteredTotal) * 100);
+      box.innerHTML = `
+        <div class="pagination-meta">
+          <span>${escapeHTML(formatCopy('showingOf', { shown: visibleCount, total: filteredTotal }))}</span>
+          <div class="pagination-progress" aria-hidden="true">
+            <span class="pagination-progress-fill" style="width:${pct}%"></span>
+          </div>
+        </div>
+        <div class="pagination-actions">
+          <button type="button" class="btn btn-primary" id="loadMoreProjectsBtn">
+            <i class="ri-add-circle-line" aria-hidden="true"></i>
+            ${escapeHTML(formatCopy('loadMore', { count: nextStep }))}
+          </button>
+          ${
+            remaining > state.pageSize
+              ? `<button type="button" class="btn btn-secondary" id="viewAllFilteredBtn">
+                  <i class="ri-layout-grid-line" aria-hidden="true"></i>
+                  ${escapeHTML(formatCopy('viewAllCount', { total: filteredTotal }))}
+                </button>`
+              : ''
+          }
+          ${
+            visibleCount > state.pageSize
+              ? `<button type="button" class="btn btn-ghost" id="collapseProjectsBtn">
+                  <i class="ri-arrow-up-s-line" aria-hidden="true"></i>
+                  ${escapeHTML(t('collapseBtn'))}
+                </button>`
+              : ''
+          }
+        </div>
+      `;
+
+      document.getElementById('loadMoreProjectsBtn')?.addEventListener('click', () => {
+        state.visibleLimit += state.pageSize;
+        renderProjects();
+      });
+      document.getElementById('viewAllFilteredBtn')?.addEventListener('click', () => {
+        state.visibleLimit = filteredTotal;
+        renderProjects();
+      });
+      document.getElementById('collapseProjectsBtn')?.addEventListener('click', () => {
+        state.visibleLimit = state.pageSize;
+        renderProjects();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    if (state.filter === 'spotlight' && allTotal > filteredTotal) {
+      const pct = Math.round((filteredTotal / allTotal) * 100);
+      box.innerHTML = `
+        <div class="pagination-meta">
+          <span>${escapeHTML(formatCopy('showingFeaturedOf', { shown: filteredTotal, total: allTotal }))}</span>
+          <div class="pagination-progress" aria-hidden="true">
+            <span class="pagination-progress-fill" style="width:${pct}%"></span>
+          </div>
+        </div>
+        <div class="pagination-actions">
+          <button type="button" class="btn btn-secondary" id="switchAllProjectsBtn">
+            <i class="ri-apps-2-line" aria-hidden="true"></i>
+            ${escapeHTML(formatCopy('viewAllCount', { total: allTotal }))}
+          </button>
+        </div>
+      `;
+      document.getElementById('switchAllProjectsBtn')?.addEventListener('click', () => {
+        state.filter = 'all';
+        state.visibleLimit = allTotal;
+        renderFilters();
+        renderProjects();
+      });
+      return;
+    }
+
+    if (filteredTotal > state.pageSize) {
+      box.innerHTML = `
+        <div class="pagination-meta">
+          <span>${escapeHTML(formatCopy('showingAllDone', { total: filteredTotal }))}</span>
+          <div class="pagination-progress" aria-hidden="true">
+            <span class="pagination-progress-fill" style="width:100%"></span>
+          </div>
+        </div>
+        <div class="pagination-actions">
+          <button type="button" class="btn btn-ghost" id="collapseProjectsBtn">
+            <i class="ri-arrow-up-s-line" aria-hidden="true"></i>
+            ${escapeHTML(t('collapseBtn'))}
+          </button>
+        </div>
+      `;
+      document.getElementById('collapseProjectsBtn')?.addEventListener('click', () => {
+        state.visibleLimit = state.pageSize;
+        renderProjects();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return;
+    }
+
+    box.innerHTML = '';
+  }
+
   function renderProjects() {
     const lang = getLang();
     const all = state.portfolio.projects;
-    const filtered = all.filter((p) => {
-      if (state.filter === 'all') return true;
-      if (state.filter === 'spotlight') return Boolean(p.isSpotlight);
-      return p.groupType === state.filter;
-    });
+    const filtered = all
+      .filter((p) => {
+        if (state.filter === 'all') return true;
+        if (state.filter === 'spotlight') return Boolean(p.isSpotlight);
+        return p.groupType === state.filter;
+      })
+      .sort((a, b) => {
+        if (state.filter !== 'spotlight') {
+          const spotDiff = Number(Boolean(b.isSpotlight)) - Number(Boolean(a.isSpotlight));
+          if (spotDiff !== 0) return spotDiff;
+        }
+        return Number(a.sortOrder || 0) - Number(b.sortOrder || 0);
+      });
 
-    document.getElementById('projectCounter').textContent = `${String(filtered.length).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
+    const visible = filtered.slice(0, state.visibleLimit);
+    document.getElementById('projectCounter').textContent = `${String(visible.length).padStart(2, '0')} / ${String(filtered.length).padStart(2, '0')}`;
 
     const grid = document.getElementById('projectsGrid');
-    grid.innerHTML = filtered
+    grid.innerHTML = visible
       .map((p, idx) => {
         const links = p.links || {};
         const primaryAction = links.live
@@ -272,7 +430,7 @@
           : '';
 
         return `
-          <article class="spotlight-card reveal visible" style="--delay:${Math.min(idx * 45, 240)}ms">
+          <article class="spotlight-card card-enter" style="--delay:${Math.min(idx * 40, 200)}ms">
             ${buildDemoPreview(p)}
             <div class="project-body">
               <div class="project-meta-row">
@@ -304,6 +462,7 @@
       btn.addEventListener('click', () => openProjectModal(btn.dataset.openProject));
     });
     setupSpotlightCards(grid);
+    renderProjectsPagination(visible.length, filtered.length, all.length);
   }
 
   function openProjectModal(projectId) {
@@ -389,7 +548,7 @@
     grid.innerHTML = state.portfolio.internships
       .map((item) => {
         const isDone = item.status === 'completed';
-        const href = urls[item.id] || 'internship/index.html';
+        const href = urls[item.id] || `internship/index.html?id=${encodeURIComponent(item.id)}`;
         return `
           <a class="journey-card ${isDone ? '' : 'is-coming-soon'}" href="${href}">
             <div class="journey-card-top">
@@ -445,6 +604,15 @@
     setupReveals();
     try {
       state.portfolio = await loadPortfolioData();
+      const settings = state.portfolio.profile?.projectSettings || {};
+      const pageSize = Math.max(2, Number(settings.pageSize || 4));
+      const hasFeatured = (state.portfolio.projects || []).some((p) => p.isSpotlight);
+      const preferred = settings.defaultFilter === 'all' ? 'all' : 'spotlight';
+
+      state.pageSize = pageSize;
+      state.visibleLimit = pageSize;
+      state.filter = preferred === 'spotlight' && !hasFeatured ? 'all' : preferred;
+
       renderAll();
       setupInteractions();
     } catch (err) {

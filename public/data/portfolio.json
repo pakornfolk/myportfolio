@@ -72,7 +72,11 @@
       "Full-Stack Web & Mobile",
       "React / Node.js / Spring Boot",
       "QA / DevOps / IoT"
-    ]
+    ],
+    "projectSettings": {
+      "defaultFilter": "spotlight",
+      "pageSize": 4
+    }
   },
   "skills": [
     {

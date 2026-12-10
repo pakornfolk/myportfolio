@@ -216,14 +216,47 @@
     return { mode: 'supabase', id };
   }
 
+  function normalizeInternshipData(input, fixedId = null) {
+    const yearNumber = Number(input.yearNumber || 1);
+    const id = fixedId || (input.id ? slugifyId(input.id, 'year') : `year-${yearNumber}`);
+    return {
+      id,
+      yearNumber,
+      status: input.status === 'completed' ? 'completed' : 'coming_soon',
+      badge: input.badge || { th: '', en: '' },
+      title: input.title || { th: '', en: '' },
+      period: input.period || { th: '', en: '' },
+      termLabel: input.termLabel || { th: '', en: '' },
+      organization: input.organization || { th: '', en: '' },
+      role: input.role || { th: '', en: '' },
+      summary: input.summary || { th: '', en: '' },
+      highlights: Array.isArray(input.highlights) ? input.highlights : [],
+      websites: Array.isArray(input.websites) ? input.websites : [],
+      roadmapNotes: Array.isArray(input.roadmapNotes) ? input.roadmapNotes : []
+    };
+  }
+
+  async function createInternship(input) {
+    const sb = getClient();
+    const payload = normalizeInternshipData(input);
+    const { data: existing } = await sb.from('internships').select('id').eq('id', payload.id).maybeSingle();
+    if (existing) {
+      payload.id = `${payload.id}-${Date.now().toString().slice(-4)}`;
+    }
+    const { error } = await sb.from('internships').insert({
+      id: payload.id,
+      year_number: payload.yearNumber,
+      status: payload.status,
+      data: payload,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', internship: payload };
+  }
+
   async function updateInternship(id, input) {
     const sb = getClient();
-    const merged = {
-      ...input,
-      id,
-      yearNumber: Number(input.yearNumber),
-      status: input.status === 'completed' ? 'completed' : 'coming_soon'
-    };
+    const merged = normalizeInternshipData(input, id);
     const { error } = await sb
       .from('internships')
       .update({
@@ -235,6 +268,13 @@
       .eq('id', id);
     if (error) throw new Error(error.message);
     return { mode: 'supabase', internship: merged };
+  }
+
+  async function deleteInternship(id) {
+    const sb = getClient();
+    const { error } = await sb.from('internships').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+    return { mode: 'supabase', id };
   }
 
   window.FolioSupabase = {
@@ -251,6 +291,8 @@
     createSkillGroup,
     updateSkillGroup,
     deleteSkillGroup,
-    updateInternship
+    createInternship,
+    updateInternship,
+    deleteInternship
   };
 })();

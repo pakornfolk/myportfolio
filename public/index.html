@@ -73,13 +73,13 @@
               <span data-i18n="chatLine">พูดคุยผ่าน LINE</span>
             </a>
             <div class="hero-socials">
-              <a class="icon-btn" href="https://github.com/pakornfolk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a class="icon-btn" id="heroGithubBtn" href="https://github.com/pakornfolk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="ri-github-fill" aria-hidden="true"></i>
               </a>
-              <a class="icon-btn" href="mailto:pakornfolk10@gmail.com" aria-label="Email">
+              <a class="icon-btn" id="heroEmailBtn" href="mailto:pakornfolk10@gmail.com" aria-label="Email">
                 <i class="ri-mail-line" aria-hidden="true"></i>
               </a>
-              <a class="icon-btn" href="https://www.instagram.com/10_.pakxrnvm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a class="icon-btn" id="heroInstagramBtn" href="https://www.instagram.com/10_.pakxrnvm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <i class="ri-instagram-line" aria-hidden="true"></i>
               </a>
             </div>
@@ -107,7 +107,7 @@
           <div class="portrait-card">
             <img id="heroAvatar" src="assets/images/profile.jpg" alt="Pakornkiat Vonma portrait" />
             <div class="portrait-caption">
-              <span>PAKORNKIAT VONMA</span>
+              <span id="portraitName">PAKORNKIAT VONMA</span>
               <span>MUICT · DST</span>
             </div>
           </div>
@@ -134,6 +134,7 @@
 
       <div class="filter-bar reveal" id="filterBar" aria-label="Project category filters"></div>
       <div class="projects-grid" id="projectsGrid"></div>
+      <div class="projects-pagination" id="projectsPagination"></div>
     </section>
 
     <section class="section section-muted" id="about">
@@ -153,7 +154,7 @@
           </div>
 
           <article class="edu-card reveal" style="--delay:100ms">
-            <span class="edu-period" id="eduPeriod">2566 - ปัจจุบัน</span>
+            <span class="edu-period" id="eduPeriod">2567 - ปัจจุบัน</span>
             <h3 id="eduSchool">มหาวิทยาลัยมหิดล</h3>
             <div class="edu-faculty" id="eduFaculty"></div>
             <p id="eduDesc"></p>
@@ -192,7 +193,7 @@
           <span class="section-kicker" data-i18n="contactKicker">05 / CONTACT</span>
           <h2 data-i18n="contactTitle">พูดคุยหรือติดต่อร่วมงาน</h2>
           <p data-i18n="contactDesc"></p>
-          <a class="btn btn-primary" href="https://line.me/ti/p/~folk.za7" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" id="contactLineBtn" href="https://line.me/ti/p/~folk.za7" target="_blank" rel="noopener noreferrer">
             <i class="ri-chat-3-line" aria-hidden="true"></i>
             <span data-i18n="chatLine">พูดคุยผ่าน LINE</span>
           </a>
@@ -219,7 +220,7 @@
             <i class="ri-github-fill" aria-hidden="true"></i>
             <div>
               <strong>GitHub</strong>
-              <small>github.com/pakornfolk</small>
+              <small id="contactGithubVal">github.com/pakornfolk</small>
             </div>
           </a>
 
@@ -227,7 +228,7 @@
             <i class="ri-instagram-line" aria-hidden="true"></i>
             <div>
               <strong>Instagram</strong>
-              <small>@10_.pakxrnvm</small>
+              <small id="contactInstagramVal">@10_.pakxrnvm</small>
             </div>
           </a>
         </div>

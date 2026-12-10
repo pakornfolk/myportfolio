@@ -29,11 +29,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   padding: 18px 22px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   border: 1px solid var(--border);
+}
+
+.admin-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .admin-tabs {
@@ -54,6 +61,12 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-tab:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
 }
 
 .admin-tab.active {
@@ -74,6 +87,36 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 22px;
+}
+
+.admin-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-panel-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.admin-search-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin-search-bar input,
+.admin-search-bar select {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-base);
+  font-size: 12.5px;
 }
 
 .admin-list {
@@ -118,6 +161,133 @@
   color: var(--text-muted);
 }
 
+/* Sub-tabs inside Internship editor */
+.sub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sub-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sub-tab span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.sub-tab:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.sub-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sub-item cards (Websites / Highlights / Roadmap) */
+.subitem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.subitem-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  transition: border-color 0.2s ease;
+}
+
+.subitem-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.subitem-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.subitem-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.subitem-meta {
+  min-width: 0;
+}
+
+.subitem-meta strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.subitem-meta small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subitem-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.subitem-actions .icon-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.subitem-editor-box {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+/* Forms & Previews */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -159,6 +329,64 @@
   border-color: var(--accent);
 }
 
+.icon-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-preview-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.chip-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.fieldset-block {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  margin-bottom: 18px;
+}
+
+.fieldset-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+
+.avatar-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-preview img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -168,6 +396,13 @@
   margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
 }
 
 .btn-danger {
@@ -190,9 +425,62 @@
   font-size: 13px;
 }
 
+.empty-hint {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 920px) {
   .admin-grid,
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .subitem-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .subitem-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-tabs,
+  .sub-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .admin-tabs::-webkit-scrollbar,
+  .sub-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-tab,
+  .sub-tab {
+    flex-shrink: 0;
+  }
+
+  .admin-panel {
+    padding: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
   }
 }

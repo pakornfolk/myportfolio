@@ -111,9 +111,31 @@ router.delete('/skills/:id', requireAdmin, async (req, res, next) => {
   }
 });
 
+router.post('/internships', requireAdmin, async (req, res, next) => {
+  try {
+    if (!req.body?.title?.th && !req.body?.title?.en) {
+      return res.status(400).json({ error: 'Internship title (TH or EN) is required.' });
+    }
+    const result = await store.createInternship(req.body);
+    res.status(201).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.put('/internships/:id', requireAdmin, async (req, res, next) => {
   try {
     const result = await store.updateInternship(req.params.id, req.body);
+    if (!result) return res.status(404).json({ error: 'Internship chapter not found.' });
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/internships/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const result = await store.deleteInternship(req.params.id);
     if (!result) return res.status(404).json({ error: 'Internship chapter not found.' });
     res.json(result);
   } catch (err) {
