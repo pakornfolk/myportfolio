@@ -42,6 +42,15 @@
   let editingRoadmapIdx = -1;
   let showRoadmapForm = false;
 
+  const IGNORE_TRACKING_KEY = 'folio_ignore_tracking';
+  let visitorSessions = [];
+  let visitorStatsSummary = { total: 0, active: 0 };
+  let visitorsLoading = false;
+  let visitorsLoaded = false;
+  let visitorsError = '';
+  let visitorRefFilter = 'all';
+  let hrTagDraft = 'resume';
+
   function isSupabaseMode() {
     return Boolean(window.FolioSupabase?.isConfigured());
   }
@@ -1100,6 +1109,350 @@
     `;
   }
 
+  // ==================== 5. VISITORS TAB ====================
+  function isDeviceIgnored() {
+    try {
+      return localStorage.getItem(IGNORE_TRACKING_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function toLocalDayKey(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatThaiDateTime(isoStr) {
+    const dt = new Date(isoStr);
+    if (Number.isNaN(dt.getTime())) return '-';
+    return new Intl.DateTimeFormat('th-TH', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(dt);
+  }
+
+  function sanitizeHrTag(raw) {
+    return String(raw || '')
+      .trim()
+      .replace(/[^\w.\-@/ก-๙]/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48);
+  }
+
+  function buildTaggedUrl(tag) {
+    const base = window.location.origin;
+    const clean = sanitizeHrTag(tag);
+    return clean ? `${base}/?ref=${encodeURIComponent(clean)}` : `${base}/`;
+  }
+
+  async function loadVisitorsData(force = false) {
+    if (visitorsLoading) return;
+    if (visitorsLoaded && !force) return;
+    visitorsLoading = true;
+    visitorsError = '';
+    if (activeTab === 'visitors') renderDashboard();
+
+    try {
+      if (isSupabaseMode()) {
+        const [stats, sessions] = await Promise.all([
+          window.FolioSupabase.getVisitStats(),
+          window.FolioSupabase.fetchVisitorSessions(500)
+        ]);
+        visitorStatsSummary = stats;
+        visitorSessions = sessions;
+      } else {
+        const res = await apiFetch('/api/visitors');
+        visitorStatsSummary = res.stats || { total: 0, active: 0 };
+        visitorSessions = Array.isArray(res.sessions) ? res.sessions : [];
+      }
+      visitorsLoaded = true;
+    } catch (err) {
+      visitorsError = err.message || 'ไม่สามารถโหลดข้อมูลผู้เข้าชมได้';
+    } finally {
+      visitorsLoading = false;
+      if (activeTab === 'visitors') renderDashboard();
+    }
+  }
+
+  function renderVisitorsTab() {
+    const ignored = isDeviceIgnored();
+    const now = Date.now();
+    const todayDate = new Date();
+    const todayKey = toLocalDayKey(todayDate);
+
+    const dayBuckets = [];
+    const dayCountMap = new Map();
+    for (let i = 13; i >= 0; i -= 1) {
+      const d = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() - i);
+      const key = toLocalDayKey(d);
+      const label = new Intl.DateTimeFormat('th-TH', { day: 'numeric', month: 'short' }).format(d);
+      dayBuckets.push({ key, shortLabel: String(d.getDate()), fullLabel: label, isToday: i === 0 });
+      dayCountMap.set(key, 0);
+    }
+
+    const sevenDayCutoff = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() - 6).getTime();
+    let todayCount = 0;
+    let last7DaysCount = 0;
+    let activeFromList = 0;
+
+    const projectClicks = new Map();
+    const refCounts = new Map();
+
+    visitorSessions.forEach((s) => {
+      const createdMs = new Date(s.created_at).getTime();
+      const lastSeenMs = new Date(s.last_seen_at).getTime();
+      if (!Number.isNaN(lastSeenMs) && now - lastSeenMs <= 2 * 60 * 1000) {
+        activeFromList += 1;
+      }
+      if (!Number.isNaN(createdMs)) {
+        const dKey = toLocalDayKey(new Date(createdMs));
+        if (dKey === todayKey) todayCount += 1;
+        if (createdMs >= sevenDayCutoff) last7DaysCount += 1;
+        if (dayCountMap.has(dKey)) {
+          dayCountMap.set(dKey, dayCountMap.get(dKey) + 1);
+        }
+      }
+
+      const ref = String(s.ref_tag || 'direct').trim() || 'direct';
+      refCounts.set(ref, (refCounts.get(ref) || 0) + 1);
+
+      const viewed = Array.isArray(s.projects_viewed) ? s.projects_viewed : [];
+      viewed.forEach((pid) => {
+        projectClicks.set(pid, (projectClicks.get(pid) || 0) + 1);
+      });
+    });
+
+    const activeNow = Math.max(Number(visitorStatsSummary.active || 0), activeFromList);
+    const totalVisits = Math.max(Number(visitorStatsSummary.total || 0), visitorSessions.length);
+    const maxDay = Math.max(1, ...Array.from(dayCountMap.values()));
+
+    const projectTitleMap = new Map(
+      (portfolio.projects || []).map((p) => [p.id, p.title?.th || p.title?.en || p.id])
+    );
+
+    const topProjects = Array.from(projectClicks.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6);
+    const maxProjClicks = topProjects.length ? topProjects[0][1] : 1;
+
+    const topRefs = Array.from(refCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8);
+
+    const filteredLogs = visitorSessions
+      .filter((s) => {
+        const ref = String(s.ref_tag || 'direct');
+        if (visitorRefFilter === 'all') return true;
+        if (visitorRefFilter === 'tagged') return ref !== 'direct';
+        return ref === visitorRefFilter;
+      })
+      .slice(0, 40);
+
+    const generatedUrl = buildTaggedUrl(hrTagDraft);
+
+    return `
+      <div class="visitors-toolbar">
+        <div class="visitors-toolbar-meta">
+          <span class="status-pill ${ignored ? 'is-done' : 'is-soon'}">
+            <i class="${ignored ? 'ri-shield-check-line' : 'ri-eye-line'}" aria-hidden="true"></i>
+            ${ignored ? 'ปิดการนับเครื่องนี้แล้ว' : 'เครื่องนี้ยังถูกนับเมื่อเปิดหน้าหลัก'}
+          </span>
+          <span>ไม่เก็บ IP หรือข้อมูลส่วนตัว · 1 session นับ 1 ครั้ง</span>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn ${ignored ? 'btn-ignore-active' : 'btn-secondary'}" id="toggleIgnoreDeviceBtn">
+            <i class="${ignored ? 'ri-checkbox-circle-line' : 'ri-user-unfollow-line'}" aria-hidden="true"></i>
+            ${ignored ? 'ไม่นับเครื่องนี้ (เปิดอยู่)' : 'ไม่นับเครื่องนี้'}
+          </button>
+          <button type="button" class="btn btn-secondary" id="refreshVisitorsBtn" ${visitorsLoading ? 'disabled' : ''}>
+            <i class="ri-refresh-line" aria-hidden="true"></i>
+            ${visitorsLoading ? 'กำลังโหลด...' : 'รีเฟรช'}
+          </button>
+        </div>
+      </div>
+
+      ${
+        visitorsError
+          ? `<div class="admin-panel" style="margin-bottom:18px;border-color:rgba(245,158,11,0.4)">
+              <strong style="color:var(--amber)">ยังเชื่อมต่อตารางผู้เข้าชมใน Supabase ไม่สำเร็จ</strong>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary)">
+                ตรวจสอบว่าได้นำไฟล์ <code>supabase/visitor_analytics.sql</code> ไป Run ใน Supabase SQL Editor แล้ว (${escapeHTML(visitorsError)})
+              </p>
+            </div>`
+          : ''
+      }
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">
+            ${activeNow > 0 ? '<span class="kpi-live-dot" aria-hidden="true"></span>' : ''}
+            กำลังดูตอนนี้
+          </span>
+          <strong class="kpi-value">${activeNow.toLocaleString('en-US')}</strong>
+          <span class="kpi-sub">Active ใน 2 นาทีล่าสุด</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="ri-sun-line" aria-hidden="true"></i>วันนี้</span>
+          <strong class="kpi-value">${todayCount.toLocaleString('en-US')}</strong>
+          <span class="kpi-sub">ผู้เข้าชมตั้งแต่เที่ยงคืน</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="ri-calendar-line" aria-hidden="true"></i>7 วันล่าสุด</span>
+          <strong class="kpi-value">${last7DaysCount.toLocaleString('en-US')}</strong>
+          <span class="kpi-sub">รอบสัปดาห์ล่าสุด</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label"><i class="ri-bar-chart-grouped-line" aria-hidden="true"></i>ทั้งหมด</span>
+          <strong class="kpi-value">${totalVisits.toLocaleString('en-US')}</strong>
+          <span class="kpi-sub">Unique sessions สะสม</span>
+        </div>
+      </div>
+
+      <section class="admin-panel chart-panel">
+        <div class="admin-panel-head" style="margin-bottom:4px">
+          <h2>ยอดเข้าชม 14 วันย้อนหลัง</h2>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">LAST 14 DAYS</span>
+        </div>
+        <div class="bar-chart" role="img" aria-label="14-day visitor bar chart">
+          ${dayBuckets
+            .map((day) => {
+              const count = dayCountMap.get(day.key) || 0;
+              const pct = count > 0 ? Math.max(10, Math.round((count / maxDay) * 100)) : 0;
+              return `
+                <div class="bar-col ${day.isToday ? 'is-today' : ''} ${count === 0 ? 'is-empty' : ''}" title="${escapeHTML(day.fullLabel)}: ${count} visits">
+                  <div class="bar-track">
+                    <span class="bar-count">${count > 0 ? count : ''}</span>
+                    <span class="bar-fill" style="height:${count > 0 ? `${pct}%` : '3px'}"></span>
+                  </div>
+                  <span class="bar-label">${escapeHTML(day.shortLabel)}</span>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+
+      <div class="analytics-split">
+        <section class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>โปรเจกต์ที่ถูกกดดูบ่อยที่สุด</h2>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">MODAL CLICKS</span>
+          </div>
+          ${
+            topProjects.length
+              ? `<div class="rank-list">
+                  ${topProjects
+                    .map(([pid, count]) => {
+                      const title = projectTitleMap.get(pid) || pid;
+                      const pct = Math.max(8, Math.round((count / maxProjClicks) * 100));
+                      return `
+                        <div class="rank-item">
+                          <div class="rank-row">
+                            <span class="rank-title">${escapeHTML(title)}</span>
+                            <span class="rank-num">${count} ครั้ง</span>
+                          </div>
+                          <div class="rank-bar"><span style="width:${pct}%"></span></div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>`
+              : '<div class="empty-hint" style="margin:0">ยังไม่มีสถิติการกดดูรายละเอียดโปรเจกต์</div>'
+          }
+        </section>
+
+        <section class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>สร้างลิงก์ติดแท็กไว้ส่อง HR (?ref=)</h2>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">REF TAGGER</span>
+          </div>
+          <div class="ref-builder-box">
+            <div class="ref-input-row">
+              <input id="hrRefInput" type="text" value="${escapeHTML(hrTagDraft)}" placeholder="เช่น resume, agoda, scb, line" />
+              <button type="button" class="btn btn-primary" id="copyHrLinkBtn">
+                <i class="ri-file-copy-line" aria-hidden="true"></i>คัดลอกลิงก์
+              </button>
+            </div>
+            <div class="ref-presets">
+              ${['resume', 'agoda', 'scb', 'linkedin', 'github']
+                .map(
+                  (preset) =>
+                    `<button type="button" class="ref-chip-btn ${hrTagDraft === preset ? 'active' : ''}" data-hr-preset="${preset}">?ref=${preset}</button>`
+                )
+                .join('')}
+            </div>
+            <div class="ref-preview-box" id="hrLinkPreview">${escapeHTML(generatedUrl)}</div>
+
+            ${
+              topRefs.length
+                ? `<div>
+                    <small style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:6px">แหล่งที่มาที่พบ (กดเพื่อกรองรายการด้านล่าง):</small>
+                    <div class="ref-presets">
+                      <button type="button" class="ref-chip-btn ${visitorRefFilter === 'all' ? 'active' : ''}" data-filter-ref="all">ทั้งหมด (${visitorSessions.length})</button>
+                      <button type="button" class="ref-chip-btn ${visitorRefFilter === 'tagged' ? 'active' : ''}" data-filter-ref="tagged">เฉพาะติดแท็ก</button>
+                      ${topRefs
+                        .map(
+                          ([ref, count]) =>
+                            `<button type="button" class="ref-chip-btn ${visitorRefFilter === ref ? 'active' : ''}" data-filter-ref="${escapeHTML(ref)}">${escapeHTML(ref)} (${count})</button>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        </section>
+      </div>
+
+      <section class="admin-panel">
+        <div class="admin-panel-head">
+          <h2>รายการเข้าชมล่าสุด (${filteredLogs.length})</h2>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">RECENT SESSIONS</span>
+        </div>
+        ${
+          filteredLogs.length
+            ? `<div class="visit-log-list">
+                ${filteredLogs
+                  .map((s) => {
+                    const viewed = Array.isArray(s.projects_viewed) ? s.projects_viewed : [];
+                    const ref = String(s.ref_tag || 'direct');
+                    const isOnline = !Number.isNaN(new Date(s.last_seen_at).getTime()) && now - new Date(s.last_seen_at).getTime() <= 2 * 60 * 1000;
+                    return `
+                      <div class="visit-log-item">
+                        <div class="visit-log-line">
+                          ${isOnline ? '<span class="kpi-live-dot" title="Online now" aria-hidden="true"></span>' : ''}
+                          <span>${escapeHTML(formatThaiDateTime(s.created_at))}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>${escapeHTML(s.device_type || 'Desktop')}</span>
+                          <span aria-hidden="true">·</span>
+                          <span class="visit-ref-badge ${ref === 'direct' ? 'is-direct' : ''}">มาจาก ${escapeHTML(ref)}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>${viewed.length ? `เปิด ${viewed.length} โปรเจกต์` : 'ดูหน้าหลัก'}</span>
+                        </div>
+                        ${
+                          viewed.length
+                            ? `<div class="visit-projects-row">
+                                ${viewed.map((pid) => `<span class="chip">${escapeHTML(projectTitleMap.get(pid) || pid)}</span>`).join('')}
+                              </div>`
+                            : ''
+                        }
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>`
+            : '<div class="empty-hint" style="margin:0">ยังไม่มีรายการเข้าชมในตัวกรองนี้</div>'
+        }
+      </section>
+    `;
+  }
+
   // ==================== DASHBOARD SHELL ====================
   function renderDashboard() {
     const root = document.getElementById('adminApp');
@@ -1110,6 +1463,8 @@
         ? renderInternshipsTab()
         : activeTab === 'skills'
         ? renderSkillsTab()
+        : activeTab === 'visitors'
+        ? renderVisitorsTab()
         : renderProfileTab();
 
     const totalInternSites = (portfolio.internships || []).reduce((n, i) => n + (i.websites || []).length, 0);
@@ -1136,6 +1491,7 @@
         <button type="button" class="admin-tab ${activeTab === 'internships' ? 'active' : ''}" data-tab="internships"><i class="ri-briefcase-4-line" aria-hidden="true"></i>ฝึกงาน &amp; เว็บไซต์ย่อย</button>
         <button type="button" class="admin-tab ${activeTab === 'skills' ? 'active' : ''}" data-tab="skills"><i class="ri-tools-line" aria-hidden="true"></i>ทักษะ (Skills)</button>
         <button type="button" class="admin-tab ${activeTab === 'profile' ? 'active' : ''}" data-tab="profile"><i class="ri-user-settings-line" aria-hidden="true"></i>ข้อมูลส่วนตัว &amp; การศึกษา</button>
+        <button type="button" class="admin-tab ${activeTab === 'visitors' ? 'active' : ''}" data-tab="visitors"><i class="ri-bar-chart-2-line" aria-hidden="true"></i>ผู้เข้าชม (Visitors)</button>
       </div>
 
       ${tabHtml}
@@ -1212,6 +1568,55 @@
     document.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
+        renderDashboard();
+        if (activeTab === 'visitors') {
+          loadVisitorsData(false);
+        }
+      });
+    });
+
+    // -------- Visitors Tab Events --------
+    document.getElementById('refreshVisitorsBtn')?.addEventListener('click', () => {
+      loadVisitorsData(true);
+    });
+
+    document.getElementById('toggleIgnoreDeviceBtn')?.addEventListener('click', () => {
+      const next = !isDeviceIgnored();
+      try {
+        localStorage.setItem(IGNORE_TRACKING_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage error
+      }
+      renderDashboard();
+      showToast(next ? 'เปิดโหมด "ไม่นับเครื่องนี้" แล้ว' : 'ปิดโหมดไม่นับเครื่องนี้แล้ว');
+    });
+
+    document.getElementById('hrRefInput')?.addEventListener('input', (e) => {
+      hrTagDraft = e.target.value;
+      const preview = document.getElementById('hrLinkPreview');
+      if (preview) preview.textContent = buildTaggedUrl(hrTagDraft);
+    });
+
+    document.querySelectorAll('[data-hr-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hrTagDraft = btn.dataset.hrPreset || 'resume';
+        renderDashboard();
+      });
+    });
+
+    document.getElementById('copyHrLinkBtn')?.addEventListener('click', async () => {
+      const url = buildTaggedUrl(hrTagDraft);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(`คัดลอกลิงก์แล้ว: ${url}`);
+      } catch {
+        showToast(url);
+      }
+    });
+
+    document.querySelectorAll('[data-filter-ref]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        visitorRefFilter = btn.dataset.filterRef || 'all';
         renderDashboard();
       });
     });

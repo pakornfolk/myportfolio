@@ -345,6 +345,7 @@
 
   async function init() {
     initSharedControls(() => renderPage());
+    window.FolioVisitor?.init();
     try {
       portfolio = await loadPortfolioData();
       renderPage();

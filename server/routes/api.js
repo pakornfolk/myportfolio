@@ -1,5 +1,6 @@
 const express = require('express');
 const store = require('../storage/portfolioStore');
+const visitorStore = require('../storage/visitorStore');
 const { checkDbConnection } = require('../config/db');
 const { createToken, requireAdmin } = require('../middleware/auth');
 
@@ -30,6 +31,22 @@ router.get('/portfolio', async (_req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+router.get('/visitors/stats', (_req, res) => {
+  res.json(visitorStore.getStats());
+});
+
+router.post('/visitors/track', (req, res) => {
+  const stats = visitorStore.trackVisit(req.body || {});
+  res.json(stats);
+});
+
+router.get('/visitors', requireAdmin, (_req, res) => {
+  res.json({
+    stats: visitorStore.getStats(),
+    sessions: visitorStore.listSessions(500)
+  });
 });
 
 router.put('/profile', requireAdmin, async (req, res, next) => {

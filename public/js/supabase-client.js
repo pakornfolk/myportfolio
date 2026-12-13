@@ -277,6 +277,71 @@
     return { mode: 'supabase', id };
   }
 
+  async function getVisitStats() {
+    const sb = getClient();
+    const { data, error } = await sb.rpc('get_visit_stats');
+    if (error) throw new Error(error.message);
+    return {
+      total: Number(data?.total || 0),
+      active: Number(data?.active || 0)
+    };
+  }
+
+  async function trackVisit({ sessionId, refTag = 'direct', deviceType = 'Desktop', entryPath = '/', projectId = null } = {}) {
+    const sb = getClient();
+    const { data, error } = await sb.rpc('track_visit', {
+      p_session_id: sessionId,
+      p_ref_tag: refTag,
+      p_device: deviceType,
+      p_path: entryPath,
+      p_project: projectId || null
+    });
+    if (error) throw new Error(error.message);
+    return {
+      total: Number(data?.total || 0),
+      active: Number(data?.active || 0)
+    };
+  }
+
+  async function fetchVisitorSessions(limit = 500) {
+    const sb = getClient();
+    const { data, error } = await sb
+      .from('visitor_sessions')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error) throw new Error(error.message);
+    return Array.isArray(data) ? data : [];
+  }
+
+  function joinVisitorPresence({ sessionId, trackSelf = true, onSync } = {}) {
+    const sb = getClient();
+    const channel = sb.channel('folio-live-viewers', {
+      config: { presence: { key: sessionId } }
+    });
+
+    const emitCount = () => {
+      const state = channel.presenceState();
+      const count = Object.keys(state || {}).length;
+      if (typeof onSync === 'function') onSync(count);
+    };
+
+    channel
+      .on('presence', { event: 'sync' }, emitCount)
+      .subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          if (trackSelf) {
+            await channel.track({ online_at: new Date().toISOString() }).catch(() => {});
+          }
+          emitCount();
+        }
+      });
+
+    return () => {
+      sb.removeChannel(channel).catch(() => {});
+    };
+  }
+
   window.FolioSupabase = {
     isConfigured,
     getClient,
@@ -293,6 +358,10 @@
     deleteSkillGroup,
     createInternship,
     updateInternship,
-    deleteInternship
+    deleteInternship,
+    getVisitStats,
+    trackVisit,
+    fetchVisitorSessions,
+    joinVisitorPresence
   };
 })();

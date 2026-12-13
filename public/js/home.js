@@ -60,7 +60,9 @@
       copyEmail: 'คัดลอกอีเมลแล้ว',
       backTop: 'กลับขึ้นด้านบน',
       adminLink: 'จัดการข้อมูล (Admin)',
-      gitfor:' Github สำหรับเว็บไซต์นี้'
+      gitfor: 'Github สำหรับเว็บไซต์นี้',
+      viewingNow: 'กำลังดู {count} คน',
+      totalVisits: 'เข้าชม {count} ครั้ง'
     },
     en: {
       navWork: 'Projects',
@@ -110,7 +112,10 @@
       copyEmail: 'Email copied to clipboard',
       backTop: 'Back to top',
       adminLink: 'Manage (Admin)',
-      gitfor:'Github for this website'
+      gitfor: 'Github for this website',
+      viewingNow: '{count} viewing now',
+      totalVisitsSingular: '{count} visit',
+      totalVisits: '{count} visits'
     }
   };
 
@@ -118,7 +123,15 @@
     portfolio: null,
     filter: 'spotlight',
     pageSize: 4,
-    visibleLimit: 4
+    visibleLimit: 4,
+    visitor: {
+      ready: false,
+      viewingNow: 0,
+      targetTotal: 0,
+      displayedTotal: 0,
+      animatedOnce: false,
+      rafId: 0
+    }
   };
 
   function t(key) {
@@ -470,6 +483,8 @@
     const project = state.portfolio.projects.find((p) => p.id === projectId);
     if (!project) return;
 
+    window.FolioVisitor?.trackProjectView(projectId);
+
     const links = project.links || {};
     const features = pick(project.features, lang);
     const learnings = pick(project.learnings, lang);
@@ -571,6 +586,95 @@
       .join('');
   }
 
+  function renderVisitorBadge() {
+    const badge = document.getElementById('heroVisitorBadge');
+    if (!badge || !state.visitor.ready) return;
+
+    const lang = getLang();
+    const dot = document.getElementById('visitorLiveDot');
+    const liveEl = document.getElementById('visitorLiveText');
+    const sepEl = document.getElementById('visitorSep');
+    const totalEl = document.getElementById('visitorTotalText');
+
+    const viewingNow = Math.max(0, Number(state.visitor.viewingNow || 0));
+    const shownTotal = Math.max(0, Math.round(state.visitor.displayedTotal));
+    const formattedTotal = shownTotal.toLocaleString('en-US');
+
+    if (viewingNow > 0) {
+      dot.hidden = false;
+      liveEl.hidden = false;
+      sepEl.hidden = false;
+      liveEl.textContent = formatCopy('viewingNow', { count: viewingNow.toLocaleString('en-US') });
+    } else {
+      dot.hidden = true;
+      liveEl.hidden = true;
+      sepEl.hidden = true;
+    }
+
+    const totalKey = lang === 'en' && shownTotal === 1 ? 'totalVisitsSingular' : 'totalVisits';
+    totalEl.textContent = formatCopy(totalKey, { count: formattedTotal });
+    badge.hidden = false;
+  }
+
+  function animateVisitorTotal(target) {
+    const v = state.visitor;
+    v.targetTotal = Math.max(0, Number(target || 0));
+
+    if (v.rafId) {
+      cancelAnimationFrame(v.rafId);
+      v.rafId = 0;
+    }
+
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || v.animatedOnce || v.targetTotal === 0) {
+      v.displayedTotal = v.targetTotal;
+      v.animatedOnce = true;
+      renderVisitorBadge();
+      return;
+    }
+
+    v.animatedOnce = true;
+    const startVal = 0;
+    const duration = 950;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      v.displayedTotal = Math.round(startVal + (v.targetTotal - startVal) * eased);
+      renderVisitorBadge();
+      if (progress < 1) {
+        v.rafId = requestAnimationFrame(step);
+      } else {
+        v.displayedTotal = v.targetTotal;
+        v.rafId = 0;
+        renderVisitorBadge();
+      }
+    };
+
+    v.rafId = requestAnimationFrame(step);
+  }
+
+  function setupVisitorBadge() {
+    if (!window.FolioVisitor) return;
+    window.FolioVisitor.init({
+      onUpdate: (stats) => {
+        if (!stats.ready) return;
+        state.visitor.ready = true;
+        state.visitor.viewingNow = stats.viewingNow;
+        if (!state.visitor.animatedOnce) {
+          animateVisitorTotal(stats.total);
+        } else {
+          state.visitor.targetTotal = stats.total;
+          if (!state.visitor.rafId) {
+            state.visitor.displayedTotal = stats.total;
+          }
+          renderVisitorBadge();
+        }
+      }
+    });
+  }
+
   function renderAll() {
     applyStaticCopy();
     renderHeroAndAbout();
@@ -578,6 +682,7 @@
     renderProjects();
     renderSkills();
     renderInternships();
+    renderVisitorBadge();
   }
 
   function setupInteractions() {
@@ -602,6 +707,7 @@
   async function init() {
     initSharedControls(() => renderAll());
     setupReveals();
+    setupVisitorBadge();
     try {
       state.portfolio = await loadPortfolioData();
       const settings = state.portfolio.profile?.projectSettings || {};
