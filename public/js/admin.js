@@ -50,6 +50,7 @@
   let visitorsError = '';
   let visitorRefFilter = 'all';
   let hrTagDraft = 'resume';
+  let showArchivedVisitorLogs = false;
 
   function isSupabaseMode() {
     return Boolean(window.FolioSupabase?.isConfigured());
@@ -1216,6 +1217,24 @@
     let last7DaysCount = 0;
     let activeFromList = 0;
 
+    const clearedAtIso = portfolio?.profile?.visitorLogClearedAt || '';
+    const clearedAtParsed = clearedAtIso ? new Date(clearedAtIso).getTime() : 0;
+    const clearedAtMs = Number.isNaN(clearedAtParsed) ? 0 : clearedAtParsed;
+
+    const hiddenCount = clearedAtMs > 0
+      ? visitorSessions.filter((s) => {
+          const t = new Date(s.created_at).getTime();
+          return !Number.isNaN(t) && t <= clearedAtMs;
+        }).length
+      : 0;
+
+    const visibleSessions = clearedAtMs > 0 && !showArchivedVisitorLogs
+      ? visitorSessions.filter((s) => {
+          const createdMs = new Date(s.created_at).getTime();
+          return Number.isNaN(createdMs) || createdMs > clearedAtMs;
+        })
+      : visitorSessions;
+
     const projectClicks = new Map();
     const refCounts = new Map();
 
@@ -1234,14 +1253,20 @@
         }
       }
 
-      const ref = String(s.ref_tag || 'direct').trim() || 'direct';
-      refCounts.set(ref, (refCounts.get(ref) || 0) + 1);
-
       const viewed = Array.isArray(s.projects_viewed) ? s.projects_viewed : [];
       viewed.forEach((pid) => {
         projectClicks.set(pid, (projectClicks.get(pid) || 0) + 1);
       });
     });
+
+    visibleSessions.forEach((s) => {
+      const ref = String(s.ref_tag || 'direct').trim() || 'direct';
+      refCounts.set(ref, (refCounts.get(ref) || 0) + 1);
+    });
+
+    if (visitorRefFilter !== 'all' && visitorRefFilter !== 'tagged' && !refCounts.has(visitorRefFilter)) {
+      visitorRefFilter = 'all';
+    }
 
     const activeNow = Math.max(Number(visitorStatsSummary.active || 0), activeFromList);
     const totalVisits = Math.max(Number(visitorStatsSummary.total || 0), visitorSessions.length);
@@ -1260,7 +1285,7 @@
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8);
 
-    const filteredLogs = visitorSessions
+    const filteredLogs = visibleSessions
       .filter((s) => {
         const ref = String(s.ref_tag || 'direct');
         if (visitorRefFilter === 'all') return true;
@@ -1409,7 +1434,7 @@
                 ? `<div>
                     <small style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:6px">แหล่งที่มาที่พบ (กดเพื่อกรองรายการด้านล่าง):</small>
                     <div class="ref-presets">
-                      <button type="button" class="ref-chip-btn ${visitorRefFilter === 'all' ? 'active' : ''}" data-filter-ref="all">ทั้งหมด (${visitorSessions.length})</button>
+                      <button type="button" class="ref-chip-btn ${visitorRefFilter === 'all' ? 'active' : ''}" data-filter-ref="all">ทั้งหมด (${visibleSessions.length})</button>
                       <button type="button" class="ref-chip-btn ${visitorRefFilter === 'tagged' ? 'active' : ''}" data-filter-ref="tagged">เฉพาะติดแท็ก</button>
                       ${topRefs
                         .map(
@@ -1427,8 +1452,28 @@
 
       <section class="admin-panel">
         <div class="admin-panel-head">
-          <h2>รายการเข้าชมล่าสุด (${filteredLogs.length})</h2>
-          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">RECENT SESSIONS</span>
+          <div>
+            <h2>รายการเข้าชมล่าสุด (${filteredLogs.length})</h2>
+            ${
+              clearedAtMs > 0 && !showArchivedVisitorLogs
+                ? `<small style="font-size:11.5px;color:var(--text-muted)">เคลียร์รายการล่าสุดเมื่อ ${escapeHTML(formatThaiDateTime(clearedAtIso))} · ยอดเข้าชมรวมทั้งหมดยังอยู่ครบ</small>`
+                : ''
+            }
+          </div>
+          <div class="btn-group">
+            ${
+              hiddenCount > 0
+                ? `<button type="button" class="btn btn-secondary" id="toggleArchivedLogsBtn" style="padding:7px 12px;font-size:12px">
+                    <i class="${showArchivedVisitorLogs ? 'ri-eye-off-line' : 'ri-history-line'}" aria-hidden="true"></i>
+                    ${showArchivedVisitorLogs ? 'ซ่อนประวัติเก่า' : `ดูประวัติเก่า (+${hiddenCount})`}
+                  </button>`
+                : ''
+            }
+            <button type="button" class="btn btn-ghost" id="clearVisitorLogsBtn" style="padding:7px 12px;font-size:12px" ${filteredLogs.length === 0 && !showArchivedVisitorLogs ? 'disabled' : ''}>
+              <i class="ri-delete-bin-6-line" aria-hidden="true"></i>
+              เคลียร์ประวัติรายการ
+            </button>
+          </div>
         </div>
         ${
           filteredLogs.length
@@ -1634,6 +1679,34 @@
         visitorRefFilter = btn.dataset.filterRef || 'all';
         renderDashboard();
       });
+    });
+
+    document.getElementById('toggleArchivedLogsBtn')?.addEventListener('click', () => {
+      showArchivedVisitorLogs = !showArchivedVisitorLogs;
+      renderDashboard();
+    });
+
+    document.getElementById('clearVisitorLogsBtn')?.addEventListener('click', async () => {
+      if (!confirm('เคลียร์ประวัติในแผงรายการเข้าชมล่าสุด? (ยอดเข้าชมรวมและการ์ดสรุปจะยังคงอยู่ครบ)')) return;
+      const clearedAt = new Date().toISOString();
+      const updated = {
+        ...portfolio.profile,
+        visitorLogClearedAt: clearedAt
+      };
+      try {
+        if (isSupabaseMode()) {
+          await window.FolioSupabase.saveProfile(updated);
+        } else {
+          await apiFetch('/api/profile', { method: 'PUT', body: JSON.stringify(updated) });
+        }
+        portfolio.profile = updated;
+        visitorRefFilter = 'all';
+        showArchivedVisitorLogs = false;
+        renderDashboard();
+        showToast('เคลียร์รายการเข้าชมล่าสุดแล้ว (ยอดรวมทั้งหมดยังอยู่ครบ)');
+      } catch (err) {
+        showToast(err.message);
+      }
     });
 
     document.getElementById('logoutBtn')?.addEventListener('click', async () => {
