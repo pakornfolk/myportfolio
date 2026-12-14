@@ -11,6 +11,34 @@
     initSharedControls
   } = window.FolioCore;
 
+  const DEFAULT_CONTACT_ORDER = ['line', 'email', 'github', 'instagram', 'tiktok', 'phone'];
+
+  function formatTelHref(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw) return '#';
+    const hasPlus = raw.startsWith('+');
+    const digits = raw.replace(/\D/g, '');
+    if (!digits) return '#';
+    if (!hasPlus && digits.startsWith('0') && (digits.length === 9 || digits.length === 10)) {
+      return `tel:+66${digits.slice(1)}`;
+    }
+    return `tel:${hasPlus ? '+' : ''}${digits}`;
+  }
+
+  function normalizeContactOrder(order) {
+    const list = Array.isArray(order) ? order : [];
+    const unique = [];
+    list.forEach((key) => {
+      if (DEFAULT_CONTACT_ORDER.includes(key) && !unique.includes(key)) {
+        unique.push(key);
+      }
+    });
+    DEFAULT_CONTACT_ORDER.forEach((key) => {
+      if (!unique.includes(key)) unique.push(key);
+    });
+    return unique;
+  }
+
   const UI_COPY = {
     th: {
       navWork: 'ผลงาน',
@@ -222,20 +250,81 @@
 
     const contactLineBtn = document.getElementById('contactLineBtn');
     if (contactLineBtn && contacts.lineUrl) contactLineBtn.href = contacts.lineUrl;
-    document.getElementById('contactLineTile').href = contacts.lineUrl || '#';
-    document.getElementById('contactLineVal').textContent = contacts.lineId ? `ID: ${contacts.lineId}` : 'LINE';
-    document.getElementById('contactGithubTile').href = contacts.githubUrl || '#';
-    document.getElementById('contactInstagramTile').href = contacts.instagramUrl || '#';
-    document.getElementById('contactEmailVal').textContent = contacts.email || '';
 
+    const lineTile = document.getElementById('contactLineTile');
+    const lineVal = document.getElementById('contactLineVal');
+    if (lineTile) {
+      if ('lineUrl' in contacts) lineTile.hidden = !contacts.lineUrl;
+      if (contacts.lineUrl) lineTile.href = contacts.lineUrl;
+    }
+    if (lineVal) {
+      lineVal.textContent = contacts.lineId ? `ID: ${contacts.lineId}` : 'LINE';
+    }
+
+    const emailTile = document.getElementById('contactEmailTile');
+    const emailVal = document.getElementById('contactEmailVal');
+    if (emailTile && 'email' in contacts) {
+      emailTile.hidden = !contacts.email;
+    }
+    if (emailVal) emailVal.textContent = contacts.email || '';
+
+    const ghTile = document.getElementById('contactGithubTile');
     const ghVal = document.getElementById('contactGithubVal');
-    const igVal = document.getElementById('contactInstagramVal');
+    if (ghTile) {
+      if ('githubUrl' in contacts) ghTile.hidden = !contacts.githubUrl;
+      if (contacts.githubUrl) ghTile.href = contacts.githubUrl;
+    }
     if (ghVal && contacts.githubUrl) {
       ghVal.textContent = contacts.githubUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    }
+
+    const igTile = document.getElementById('contactInstagramTile');
+    const igVal = document.getElementById('contactInstagramVal');
+    if (igTile) {
+      if ('instagramUrl' in contacts) igTile.hidden = !contacts.instagramUrl;
+      if (contacts.instagramUrl) igTile.href = contacts.instagramUrl;
     }
     if (igVal && contacts.instagramUrl) {
       const handle = contacts.instagramUrl.replace(/\/$/, '').split('/').pop();
       igVal.textContent = handle ? `@${handle}` : contacts.instagramUrl;
+    }
+
+    const tiktokTile = document.getElementById('contactTiktokTile');
+    const tiktokVal = document.getElementById('contactTiktokVal');
+    if (tiktokTile && 'tiktokUrl' in contacts) {
+      tiktokTile.hidden = !contacts.tiktokUrl;
+      if (contacts.tiktokUrl) {
+        tiktokTile.href = contacts.tiktokUrl;
+        if (tiktokVal) {
+          const fallbackHandle = contacts.tiktokUrl.split('?')[0].replace(/\/$/, '').split('/').pop();
+          tiktokVal.textContent = contacts.tiktokLabel || fallbackHandle || contacts.tiktokUrl;
+        }
+      }
+    }
+
+    const telTile = document.getElementById('contactTelTile');
+    const telVal = document.getElementById('contactTelVal');
+    if (telTile && 'phone' in contacts) {
+      telTile.hidden = !contacts.phone;
+      if (contacts.phone) {
+        telTile.href = formatTelHref(contacts.phone);
+        if (telVal) telVal.textContent = contacts.phone;
+      }
+    }
+
+    const channelsBox = document.querySelector('.contact-channels');
+    if (channelsBox) {
+      const tileMap = {
+        line: lineTile,
+        email: emailTile,
+        github: ghTile,
+        instagram: igTile,
+        tiktok: tiktokTile,
+        phone: telTile
+      };
+      normalizeContactOrder(contacts.order).forEach((key) => {
+        if (tileMap[key]) channelsBox.appendChild(tileMap[key]);
+      });
     }
   }
 

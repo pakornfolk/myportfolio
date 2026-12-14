@@ -3,6 +3,30 @@
   const TOKEN_KEY = 'folio_admin_token';
 
   const STYLES = ['sky', 'amber', 'rose', 'emerald', 'cyan', 'indigo', 'violet'];
+  const DEFAULT_CONTACT_ORDER = ['line', 'email', 'github', 'instagram', 'tiktok', 'phone'];
+  const CONTACT_CHANNEL_META = {
+    line: { label: 'LINE', icon: 'ri-chat-smile-2-line' },
+    email: { label: 'Email', icon: 'ri-mail-send-line' },
+    github: { label: 'GitHub', icon: 'ri-github-fill' },
+    instagram: { label: 'Instagram', icon: 'ri-instagram-line' },
+    tiktok: { label: 'TikTok', icon: 'ri-tiktok-line' },
+    phone: { label: 'Tel (เบอร์โทร)', icon: 'ri-phone-line' }
+  };
+
+  function normalizeContactOrder(order) {
+    const list = Array.isArray(order) ? order : [];
+    const unique = [];
+    list.forEach((key) => {
+      if (DEFAULT_CONTACT_ORDER.includes(key) && !unique.includes(key)) {
+        unique.push(key);
+      }
+    });
+    DEFAULT_CONTACT_ORDER.forEach((key) => {
+      if (!unique.includes(key)) unique.push(key);
+    });
+    return unique;
+  }
+
   const EMPTY_PROJECT = {
     id: '',
     groupType: 'personal',
@@ -1074,7 +1098,7 @@
           <div class="fieldset-title"><i class="ri-links-line" aria-hidden="true"></i>ช่องทางการติดต่อ (Contact Links)</div>
           <div class="form-grid">
             <div class="form-field">
-              <label>Email</label>
+              <label>Email (เว้นว่างเพื่อซ่อน)</label>
               <input name="email" value="${escapeHTML(c.email || '')}" />
             </div>
             <div class="form-field">
@@ -1082,16 +1106,60 @@
               <input name="lineId" value="${escapeHTML(c.lineId || '')}" />
             </div>
             <div class="form-field">
-              <label>LINE URL</label>
+              <label>LINE URL (เว้นว่างเพื่อซ่อน)</label>
               <input name="lineUrl" value="${escapeHTML(c.lineUrl || '')}" />
             </div>
             <div class="form-field">
-              <label>GitHub URL</label>
+              <label>GitHub URL (เว้นว่างเพื่อซ่อน)</label>
               <input name="githubUrl" value="${escapeHTML(c.githubUrl || '')}" />
             </div>
             <div class="form-field">
-              <label>Instagram URL</label>
+              <label>Instagram URL (เว้นว่างเพื่อซ่อน)</label>
               <input name="instagramUrl" value="${escapeHTML(c.instagramUrl || '')}" />
+            </div>
+            <div class="form-field">
+              <label>เบอร์โทร / Tel (เว้นว่างเพื่อซ่อน)</label>
+              <input name="phone" value="${escapeHTML('phone' in c ? (c.phone || '') : '091-836-7373')}" placeholder="เช่น 091-836-7373" />
+            </div>
+            <div class="form-field">
+              <label>TikTok URL (เว้นว่างเพื่อซ่อน)</label>
+              <input name="tiktokUrl" value="${escapeHTML('tiktokUrl' in c ? (c.tiktokUrl || '') : 'https://www.tiktok.com/@pakornn_fk')}" placeholder="https://www.tiktok.com/@..." />
+            </div>
+            <div class="form-field">
+              <label>ชื่อที่แสดงบน TikTok</label>
+              <input name="tiktokLabel" value="${escapeHTML('tiktokLabel' in c ? (c.tiktokLabel || '') : '@pakornn_fk')}" placeholder="เช่น @pakornn_fk" />
+            </div>
+          </div>
+
+          <div class="contact-order-wrap">
+            <div class="contact-order-head">
+              <strong>ลำดับการแสดงผลช่องทางการติดต่อ</strong>
+              <small>กดลูกศร ↑ ↓ เพื่อจัดอันดับอันไหนอยู่ก่อน-หลัง แล้วกดบันทึกด้านล่าง</small>
+            </div>
+            <input type="hidden" name="contactOrder" id="contactOrderInput" value="${escapeHTML(normalizeContactOrder(c.order).join(','))}" />
+            <div class="contact-order-list" id="contactOrderList">
+              ${normalizeContactOrder(c.order)
+                .map((key, idx, arr) => {
+                  const meta = CONTACT_CHANNEL_META[key] || { label: key, icon: 'ri-link' };
+                  return `
+                    <div class="contact-order-item" data-contact-key="${escapeHTML(key)}">
+                      <div class="contact-order-info">
+                        <span class="contact-order-rank">#${idx + 1}</span>
+                        <i class="${escapeHTML(meta.icon)}" aria-hidden="true"></i>
+                        <span>${escapeHTML(meta.label)}</span>
+                      </div>
+                      <div class="contact-order-actions">
+                        <button type="button" class="icon-btn" data-contact-move="-1" aria-label="เลื่อนขึ้น" ${idx === 0 ? 'disabled' : ''}>
+                          <i class="ri-arrow-up-s-line" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="icon-btn" data-contact-move="1" aria-label="เลื่อนลง" ${idx === arr.length - 1 ? 'disabled' : ''}>
+                          <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
             </div>
           </div>
         </div>
@@ -2182,6 +2250,39 @@
     });
 
     // -------- Profile Events --------
+    const contactOrderListEl = document.getElementById('contactOrderList');
+    const contactOrderInputEl = document.getElementById('contactOrderInput');
+    if (contactOrderListEl && contactOrderInputEl) {
+      const syncContactOrderDom = () => {
+        const items = Array.from(contactOrderListEl.querySelectorAll('.contact-order-item'));
+        const keys = items.map((el, idx) => {
+          const rankEl = el.querySelector('.contact-order-rank');
+          if (rankEl) rankEl.textContent = `#${idx + 1}`;
+          const upBtn = el.querySelector('[data-contact-move="-1"]');
+          const downBtn = el.querySelector('[data-contact-move="1"]');
+          if (upBtn) upBtn.disabled = idx === 0;
+          if (downBtn) downBtn.disabled = idx === items.length - 1;
+          return el.dataset.contactKey;
+        });
+        contactOrderInputEl.value = keys.join(',');
+      };
+
+      contactOrderListEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-contact-move]');
+        if (!btn) return;
+        const item = btn.closest('.contact-order-item');
+        if (!item) return;
+        const dir = Number(btn.dataset.contactMove);
+        if (dir < 0 && item.previousElementSibling) {
+          contactOrderListEl.insertBefore(item, item.previousElementSibling);
+          syncContactOrderDom();
+        } else if (dir > 0 && item.nextElementSibling) {
+          contactOrderListEl.insertBefore(item.nextElementSibling, item);
+          syncContactOrderDom();
+        }
+      });
+    }
+
     document.getElementById('profileForm')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const fd = new FormData(event.target);
@@ -2210,7 +2311,11 @@
           lineId: String(fd.get('lineId') || '').trim(),
           lineUrl: String(fd.get('lineUrl') || '').trim(),
           githubUrl: String(fd.get('githubUrl') || '').trim(),
-          instagramUrl: String(fd.get('instagramUrl') || '').trim()
+          instagramUrl: String(fd.get('instagramUrl') || '').trim(),
+          tiktokUrl: String(fd.get('tiktokUrl') || '').trim(),
+          tiktokLabel: String(fd.get('tiktokLabel') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          order: normalizeContactOrder(splitCsv(fd.get('contactOrder')))
         },
         projectSettings: {
           defaultFilter: fd.get('projectDefaultFilter') === 'all' ? 'all' : 'spotlight',

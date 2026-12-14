@@ -18,7 +18,18 @@
       "lineId": "folk.za7",
       "lineUrl": "https://line.me/ti/p/~folk.za7",
       "githubUrl": "https://github.com/pakornfolk",
-      "instagramUrl": "https://www.instagram.com/10_.pakxrnvm/"
+      "instagramUrl": "https://www.instagram.com/10_.pakxrnvm/",
+      "tiktokUrl": "https://www.tiktok.com/@pakornn_fk",
+      "tiktokLabel": "@pakornn_fk",
+      "phone": "091-836-7373",
+      "order": [
+        "line",
+        "email",
+        "github",
+        "instagram",
+        "tiktok",
+        "phone"
+      ]
     },
     "fullName": {
       "en": "Pakornkiat Vonma",

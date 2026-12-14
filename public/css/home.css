@@ -1004,6 +1004,10 @@
   transform: translateY(-2px);
 }
 
+.channel-tile[hidden] {
+  display: none;
+}
+
 .channel-tile i {
   font-size: 20px;
   color: var(--accent);

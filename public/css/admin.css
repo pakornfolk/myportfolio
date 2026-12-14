@@ -820,3 +820,93 @@
     flex-direction: column;
   }
 }
+
+/* Contact Channel Ordering in Profile Form */
+.contact-order-wrap {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.contact-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.contact-order-head strong {
+  font-size: 13px;
+}
+
+.contact-order-head small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.contact-order-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.contact-order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.contact-order-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.contact-order-info i {
+  color: var(--accent);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.contact-order-rank {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 22px;
+}
+
+.contact-order-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.contact-order-actions .icon-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 7px;
+  font-size: 13px;
+}
+
+.contact-order-actions .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .contact-order-list {
+    grid-template-columns: 1fr;
+  }
+}
