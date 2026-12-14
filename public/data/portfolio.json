@@ -320,6 +320,75 @@
       "sortOrder": 2
     },
     {
+      "id": "mindbloom-ai-for-all",
+      "groupType": "competition",
+      "kind": "Competition",
+      "isSpotlight": true,
+      "icon": "ri-trophy-line",
+      "previewType": "competition",
+      "previewStyle": "violet",
+      "previewHeadline": "MINDBLOOM",
+      "previewSubline": "AI FOR ALL · HEALTH & AGING",
+      "addressUrl": "TU-RAC × ThaksaAI (AWS) · AI FOR ALL 2026",
+      "category": {
+        "th": "การแข่งขัน · AI FOR ALL Thailand",
+        "en": "Competition · AI FOR ALL Thailand"
+      },
+      "title": {
+        "th": "MindBloom — แอปคัดกรองความเสี่ยงสมองเสื่อมด้วย AI และคณิตศาสตร์ประกันภัย",
+        "en": "MindBloom — AI & Actuarial Dementia Risk Screening App"
+      },
+      "desc": {
+        "th": "ผลงานเข้าร่วมโครงการ AI FOR ALL Thailand Innovation Sprint (TU-RAC ม.ธรรมศาสตร์ × ThaksaAI / AWS) กลุ่ม Health & Aging Society ร่วมกับทีม PAVIDA (5 คน: คณิตศาสตร์ประกันภัย 1 คน + วิทยาการและเทคโนโลยีดิจิทัล 4 คน) ออกแบบแนวคิดและต้นแบบแอปคัดกรองความเสี่ยงภาวะสมองเสื่อมเบื้องต้นสำหรับผู้สูงอายุไทย 60+ ด้วยจุดเด่น Dual-Signal Approach ผสานเกมฝึกสมอง AI 3 เกม (ไม่เกิน 4 นาที) เข้ากับโมเดลความเสี่ยงคณิตศาสตร์ประกันภัยและแดชบอร์ดแจ้งเตือนครอบครัว",
+        "en": "Competition entry for the AI FOR ALL Thailand Innovation Sprint (TU-RAC Thammasat University × ThaksaAI / AWS) under the Health & Aging Society pillar with Team PAVIDA (5 students: 1 Actuarial Science + 4 Digital Science & Technology). Designed a mobile screening concept and POC architecture to address late dementia detection (>60% diagnosed mid-to-late stage) for Thai seniors 60+ using a Dual-Signal Approach combining 3 daily AI-adaptive brain games (≤4 min) with an actuarial weighted risk scoring engine and a Family Caregiver Dashboard."
+      },
+      "tech": [
+        "Flutter",
+        "Python FastAPI",
+        "PostgreSQL",
+        "Firebase",
+        "Actuarial Risk Model",
+        "AI Cognitive Games",
+        "PDPA"
+      ],
+      "features": {
+        "en": [
+          "Problem Tackled: Over 20% of Thailand is aged 60+ (~10% at dementia risk), yet >60% are diagnosed too late because clinical tests (MMSE/MoCA) are inaccessible at home and no Thai elderly-friendly consumer app exists.",
+          "Dual-Signal Innovation (AI + Actuarial): Combines 3 Thai brain games (≤4 min total: Memory, Sequence, Reaction Time with adaptive difficulty) with a weighted actuarial risk scoring model factoring age, gender, family history, comorbidities, and score trends.",
+          "3-Tier Risk Output & Family Dashboard: Classifies preliminary risk into Low (0–30%), Medium (31–60%), and High (61–100%) with Thai guidance, automated family alerts (3 consecutive drops, High risk, or 7 days inactive), PDPA domestic data design, and clear screening-only disclaimers.",
+          "POC Architecture & Validation: Designed a Greenfield POC stack (Flutter, Python FastAPI, PostgreSQL + Firebase, Python actuarial engine, APAC cloud) that passed all 10 assumption checks and Product Lead review (Conditional GO) for submission."
+        ],
+        "th": [
+          "ปัญหาที่แก้: ผู้สูงอายุไทยกว่า 20% เข้าสู่สังคมสูงวัย (~10% เสี่ยงสมองเสื่อม) แต่กว่า 60% ตรวจพบช้าเพราะแบบทดสอบโรงพยาบาล (MMSE/MoCA) เข้าถึงยากนอกคลินิก และยังไม่มีแอปภาษาไทยสำหรับผู้สูงอายุโดยเฉพาะ",
+          "นวัตกรรม Dual-Signal (AI + Actuarial): ผสานคะแนนเกมสมองภาษาไทย 3 เกม (~3–4 นาที: จำภาพ Memory, เรียงลำดับ Sequence, ตอบเร็ว Reaction Time พร้อมปรับความยากอัตโนมัติ) เข้ากับสูตรความเสี่ยงคณิตศาสตร์ประกันภัย (อายุ เพศ ประวัติครอบครัว โรคประจำตัว และแนวโน้มคะแนน)",
+          "แสดงผล 3 ระดับและแดชบอร์ดครอบครัว: แบ่งความเสี่ยง ต่ำ (0–30%) / ปานกลาง (31–60%) / สูง (61–100%) พร้อมคำแนะนำภาษาไทย แจ้งเตือนลูกหลานอัตโนมัติเมื่อคะแนนลด 3 ครั้งติดกันหรือขาดการเล่น 7 วัน รองรับ PDPA และระบุชัดเจนว่าเป็นการคัดกรองเบื้องต้น",
+          "สถาปัตยกรรม POC ที่ออกแบบ: Cross-platform Mobile ด้วย Flutter, Backend API ด้วย Python FastAPI, ฐานข้อมูล PostgreSQL + Firebase, โมดูล Actuarial Engine (Python) และคลาวด์โซนเอเชียแปซิฟิก ผ่านเกณฑ์ Product Lead Review (Conditional GO) พร้อมส่งประกวด"
+        ]
+      },
+      "learnings": {
+        "en": [
+          "Collaborated across disciplines (Actuarial Science + ICT/DST) to translate an aging-society healthcare gap into a feasible POC architecture.",
+          "Practiced end-to-end product discovery: global competitive analysis (BrainCheck, Linus Health, CogniFit), POC timeline/budget sizing, PDPA compliance, and Thai FDA SaMD regulatory boundaries.",
+          "Applied elderly-first UX principles (≥18pt typography, ≥48px tap targets, culturally familiar Thai icons, voice guidance) to turn cognitive screening into an approachable daily habit."
+        ],
+        "th": [
+          "ทำงานร่วมกับทีมข้ามสาขา (คณิตศาสตร์ประกันภัย + ICT/DST) แปลงปัญหาสังคมสูงวัยให้เป็นสถาปัตยกรรมซอฟต์แวร์ที่เป็นไปได้จริง",
+          "ฝึกทำ Product Discovery ครบวงจร ทั้งวิเคราะห์คู่แข่งระดับโลก (BrainCheck, Linus Health, CogniFit) ประเมินงบประมาณและระยะเวลา POC รวมถึงกรอบกฎหมาย PDPA และ อย. SaMD",
+          "ออกแบบ UX/UI สำหรับผู้สูงอายุไทยโดยเฉพาะ (ตัวอักษร ≥18pt ปุ่มกด ≥48px ใช้ภาพสัญลักษณ์ไทยและเสียงแนะนำ) เพื่อลดความกังวลและสร้างนิสัยการใช้งานต่อเนื่อง"
+        ]
+      },
+      "links": {
+        "live": null,
+        "figma": null,
+        "github": null,
+        "report": null,
+        "slides": "assets/competitions/MindBloom_Summary%20Presentation.html",
+        "certificate": "assets/competitions/c1.png",
+        "doc": "assets/competitions/MindBloom_Content.md"
+      },
+      "sortOrder": 3
+    },
+    {
       "id": "internship-who",
       "groupType": "internship",
       "kind": "Internship",
@@ -379,7 +448,7 @@
         "github": null,
         "report": null
       },
-      "sortOrder": 3
+      "sortOrder": 4
     },
     {
       "id": "frontend-decoded",
@@ -441,7 +510,7 @@
         "github": "https://github.com/pakornfolk/Frontend-Decoded/tree/main",
         "report": null
       },
-      "sortOrder": 4
+      "sortOrder": 5
     },
     {
       "id": "internship-mn",
@@ -501,7 +570,7 @@
         "github": null,
         "report": null
       },
-      "sortOrder": 5
+      "sortOrder": 6
     },
     {
       "id": "internship-sn",
@@ -561,7 +630,7 @@
         "github": null,
         "report": null
       },
-      "sortOrder": 6
+      "sortOrder": 7
     },
     {
       "id": "mobile-damaged-report",
@@ -624,7 +693,7 @@
         "github": "https://github.com/pakornfolk/Mobileapp_/tree/master",
         "report": null
       },
-      "sortOrder": 7
+      "sortOrder": 8
     },
     {
       "id": "university-group-backend",
@@ -687,7 +756,7 @@
         "github": "https://github.com/MUICT-Class/681-projectphase2-681_section1_group1",
         "report": "https://drive.google.com/file/d/1hD2aBZ3dwOM8R5Wmkm-1WxsIYR_97NZn/view?usp=sharing"
       },
-      "sortOrder": 8
+      "sortOrder": 9
     },
     {
       "id": "qa-master",
@@ -745,7 +814,7 @@
         "github": "https://github.com/ICT-Mahidol/2026-ITDS362-Sec1-9single/tree/master",
         "report": null
       },
-      "sortOrder": 9
+      "sortOrder": 10
     },
     {
       "id": "qa-main",
@@ -803,7 +872,7 @@
         "github": "https://github.com/ICT-Mahidol/2026-ITDS362-Sec1-9single/tree/main",
         "report": null
       },
-      "sortOrder": 10
+      "sortOrder": 11
     },
     {
       "id": "apartment-devops",
@@ -859,7 +928,7 @@
         "github": "https://github.com/poontanlion/apartment-main",
         "report": null
       },
-      "sortOrder": 11
+      "sortOrder": 12
     },
     {
       "id": "smart-room-iot",
@@ -919,7 +988,7 @@
         "github": null,
         "report": "assets/docs/smart-room-iot.pdf"
       },
-      "sortOrder": 12
+      "sortOrder": 13
     }
   ],
   "internships": [

@@ -20,7 +20,7 @@
     tech: [],
     features: { th: [], en: [] },
     learnings: { th: [], en: [] },
-    links: { live: '', github: '', figma: '', report: '' },
+    links: { live: '', github: '', figma: '', report: '', slides: '', certificate: '', doc: '' },
     sortOrder: 0
   };
 
@@ -212,6 +212,7 @@
             <select id="projectFilterSelect" aria-label="Filter projects">
               <option value="all" ${projectFilter === 'all' ? 'selected' : ''}>ทั้งหมด</option>
               <option value="personal" ${projectFilter === 'personal' ? 'selected' : ''}>Personal</option>
+              <option value="competition" ${projectFilter === 'competition' ? 'selected' : ''}>Competition</option>
               <option value="university" ${projectFilter === 'university' ? 'selected' : ''}>University</option>
               <option value="internship" ${projectFilter === 'internship' ? 'selected' : ''}>Internship</option>
             </select>
@@ -257,6 +258,7 @@
               <label>หมวดหมู่หลัก (Group)</label>
               <select name="groupType">
                 <option value="personal" ${editing.groupType === 'personal' ? 'selected' : ''}>Personal / Live</option>
+                <option value="competition" ${editing.groupType === 'competition' ? 'selected' : ''}>Competition (การแข่งขัน)</option>
                 <option value="university" ${editing.groupType === 'university' ? 'selected' : ''}>University</option>
                 <option value="internship" ${editing.groupType === 'internship' ? 'selected' : ''}>Internship</option>
               </select>
@@ -300,6 +302,7 @@
                 <option value="mobile" ${editing.previewType === 'mobile' ? 'selected' : ''}>Mobile App</option>
                 <option value="api" ${editing.previewType === 'api' ? 'selected' : ''}>API / QA Console</option>
                 <option value="iot" ${editing.previewType === 'iot' ? 'selected' : ''}>IoT Hardware</option>
+                <option value="competition" ${editing.previewType === 'competition' ? 'selected' : ''}>Competition / Certificate Showcase</option>
               </select>
             </div>
             <div class="form-field">
@@ -359,6 +362,18 @@
             <div class="form-field">
               <label>PDF Report URL / Path</label>
               <input name="report" value="${escapeHTML(editing.links?.report || '')}" />
+            </div>
+            <div class="form-field">
+              <label>Slides URL / Path (สไลด์นำเสนอ)</label>
+              <input name="slides" value="${escapeHTML(editing.links?.slides || '')}" placeholder="assets/competitions/..." />
+            </div>
+            <div class="form-field">
+              <label>Certificate Image URL / Path (รูปเกียรติบัตร)</label>
+              <input name="certificate" value="${escapeHTML(editing.links?.certificate || '')}" placeholder="assets/competitions/c1.png" />
+            </div>
+            <div class="form-field full">
+              <label>Document URL / Path (.md / เอกสาร)</label>
+              <input name="doc" value="${escapeHTML(editing.links?.doc || '')}" placeholder="assets/competitions/MindBloom_Content.md" />
             </div>
             <div class="form-field full">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
@@ -1709,7 +1724,10 @@
           live: fd.get('live') || null,
           github: fd.get('github') || null,
           figma: fd.get('figma') || null,
-          report: fd.get('report') || null
+          report: fd.get('report') || null,
+          slides: fd.get('slides') || null,
+          certificate: fd.get('certificate') || null,
+          doc: fd.get('doc') || null
         },
         sortOrder: Number(fd.get('sortOrder') || 0)
       };

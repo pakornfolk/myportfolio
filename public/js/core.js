@@ -64,7 +64,7 @@
       return relPath;
     }
     const root = getRoot().replace(/\/+$/, '');
-    const clean = relPath.replace(/^\/+/, '');
+    const clean = relPath.replace(/^\/+/, '').replace(/ /g, '%20');
     return `${root}/${clean}`;
   }
 

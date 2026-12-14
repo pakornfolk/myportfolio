@@ -59,11 +59,11 @@
     const id = fixedId || (input.id ? slugifyId(input.id, 'project') : slugifyId(input.title?.en || input.title?.th, 'project'));
     return {
       id,
-      group_type: ['personal', 'university', 'internship'].includes(input.groupType) ? input.groupType : 'personal',
+      group_type: ['personal', 'university', 'internship', 'competition'].includes(input.groupType) ? input.groupType : 'personal',
       kind: input.kind || 'Personal',
       is_spotlight: Boolean(input.isSpotlight),
       icon: input.icon || 'ri-window-line',
-      preview_type: ['browser', 'mobile', 'api', 'iot'].includes(input.previewType) ? input.previewType : 'browser',
+      preview_type: ['browser', 'mobile', 'api', 'iot', 'competition'].includes(input.previewType) ? input.previewType : 'browser',
       preview_style: ['sky', 'amber', 'rose', 'emerald', 'cyan', 'indigo', 'violet'].includes(input.previewStyle) ? input.previewStyle : 'sky',
       preview_headline: String(input.previewHeadline || '').trim(),
       preview_subline: String(input.previewSubline || '').trim(),
@@ -81,7 +81,10 @@
         live: input.links?.live || null,
         github: input.links?.github || null,
         figma: input.links?.figma || null,
-        report: input.links?.report || null
+        report: input.links?.report || null,
+        slides: input.links?.slides || null,
+        certificate: input.links?.certificate || null,
+        doc: input.links?.doc || null
       },
       sort_order: Number(input.sortOrder || 0),
       updated_at: new Date().toISOString()

@@ -29,6 +29,7 @@
       filterAll: 'ทั้งหมด',
       filterSpotlight: 'แนะนำ',
       filterPersonal: 'ส่วนตัว / งานจริง',
+      filterCompetition: 'การแข่งขัน',
       filterUniversity: 'มหาวิทยาลัย',
       filterInternship: 'ฝึกงาน',
       showingOf: 'แสดง {shown} จาก {total} โปรเจกต์',
@@ -39,6 +40,11 @@
       collapseBtn: 'ย่อกลับ',
       detailsBtn: 'รายละเอียด',
       liveDemo: 'เปิดเว็บจริง',
+      slidesDeck: 'สไลด์นำเสนอ',
+      certificateBtn: 'เกียรติบัตร',
+      docSummary: 'เอกสารสรุป',
+      certificateSectionTitle: 'วุฒิบัตร / เกียรติบัตรการเข้าร่วม',
+      openFullImage: 'เปิดภาพขนาดเต็ม',
       sourceCode: 'GitHub',
       figmaProto: 'Figma',
       pdfReport: 'รายงาน PDF',
@@ -81,6 +87,7 @@
       filterAll: 'All',
       filterSpotlight: 'Featured',
       filterPersonal: 'Personal / Live',
+      filterCompetition: 'Competitions',
       filterUniversity: 'University',
       filterInternship: 'Internship',
       showingOf: 'Showing {shown} of {total} projects',
@@ -91,6 +98,11 @@
       collapseBtn: 'Show less',
       detailsBtn: 'Details',
       liveDemo: 'Live Demo',
+      slidesDeck: 'Pitch Slides',
+      certificateBtn: 'Certificate',
+      docSummary: 'Full Doc',
+      certificateSectionTitle: 'Certificate & Recognition',
+      openFullImage: 'Open full size',
       sourceCode: 'GitHub',
       figmaProto: 'Figma',
       pdfReport: 'PDF Report',
@@ -229,6 +241,7 @@
       { id: 'spotlight', label: t('filterSpotlight'), count: projects.filter((p) => p.isSpotlight).length },
       { id: 'all', label: t('filterAll'), count: projects.length },
       { id: 'personal', label: t('filterPersonal'), count: projects.filter((p) => p.groupType === 'personal').length },
+      { id: 'competition', label: t('filterCompetition'), count: projects.filter((p) => p.groupType === 'competition').length },
       { id: 'internship', label: t('filterInternship'), count: projects.filter((p) => p.groupType === 'internship').length },
       { id: 'university', label: t('filterUniversity'), count: projects.filter((p) => p.groupType === 'university').length }
     ];
@@ -266,12 +279,20 @@
       browser: 'WEB',
       mobile: 'APP',
       api: 'API / QA',
-      iot: 'IOT'
+      iot: 'IOT',
+      competition: 'COMPETITION'
     };
 
+    const certUrl = project.links?.certificate ? resolveAssetUrl(project.links.certificate) : '';
     const extraMarkup =
       type === 'mobile'
         ? `<div class="demo-phone-shell" aria-hidden="true"><span></span><span></span><span></span><span></span></div>`
+        : type === 'competition'
+        ? `${certUrl ? `<div class="demo-cert-frame" aria-hidden="true"><img src="${escapeHTML(certUrl)}" alt="" loading="lazy" /></div>` : ''}
+           <div class="demo-mini-bars">${(project.tech || [])
+             .slice(0, 3)
+             .map((tech) => `<span>${escapeHTML(tech)}</span>`)
+             .join('')}</div>`
         : type === 'api' || type === 'iot'
         ? `<div class="demo-mini-bars">${(project.tech || [])
             .slice(0, 3)
@@ -432,10 +453,16 @@
         const links = p.links || {};
         const primaryAction = links.live
           ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.live))}" target="_blank" rel="noopener noreferrer"><i class="ri-external-link-line" aria-hidden="true"></i>${escapeHTML(t('liveDemo'))}</a>`
+          : links.slides
+          ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.slides))}" target="_blank" rel="noopener noreferrer"><i class="ri-slideshow-3-line" aria-hidden="true"></i>${escapeHTML(t('slidesDeck'))}</a>`
           : links.figma
           ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.figma))}" target="_blank" rel="noopener noreferrer"><i class="ri-palette-line" aria-hidden="true"></i>${escapeHTML(t('figmaProto'))}</a>`
           : links.report
           ? `<a class="card-action-btn is-primary" href="${escapeHTML(resolveAssetUrl(links.report))}" target="_blank" rel="noopener noreferrer"><i class="ri-file-pdf-2-line" aria-hidden="true"></i>${escapeHTML(t('pdfReport'))}</a>`
+          : '';
+
+        const certAction = links.certificate
+          ? `<a class="card-action-btn" href="${escapeHTML(resolveAssetUrl(links.certificate))}" target="_blank" rel="noopener noreferrer"><i class="ri-award-line" aria-hidden="true"></i>${escapeHTML(t('certificateBtn'))}</a>`
           : '';
 
         const githubAction = links.github
@@ -462,6 +489,7 @@
                 </button>
                 <div class="project-link-group">
                   ${primaryAction}
+                  ${certAction}
                   ${githubAction}
                 </div>
               </div>
@@ -478,6 +506,17 @@
     renderProjectsPagination(visible.length, filtered.length, all.length);
   }
 
+  function formatBulletItem(text) {
+    const raw = String(text ?? '');
+    const colonIdx = raw.indexOf(':');
+    if (colonIdx > 0 && colonIdx <= 40 && !raw.slice(0, colonIdx).includes('http')) {
+      const prefix = escapeHTML(raw.slice(0, colonIdx + 1));
+      const rest = escapeHTML(raw.slice(colonIdx + 1));
+      return `<strong>${prefix}</strong>${rest}`;
+    }
+    return escapeHTML(raw);
+  }
+
   function openProjectModal(projectId) {
     const lang = getLang();
     const project = state.portfolio.projects.find((p) => p.id === projectId);
@@ -491,9 +530,12 @@
 
     const linkButtons = [
       ['live', 'liveDemo', 'ri-external-link-line', 'btn-primary'],
+      ['slides', 'slidesDeck', 'ri-slideshow-3-line', links.live ? 'btn-secondary' : 'btn-primary'],
+      ['certificate', 'certificateBtn', 'ri-award-line', 'btn-secondary'],
       ['github', 'sourceCode', 'ri-github-fill', 'btn-secondary'],
       ['figma', 'figmaProto', 'ri-palette-line', 'btn-secondary'],
-      ['report', 'pdfReport', 'ri-file-pdf-2-line', 'btn-secondary']
+      ['report', 'pdfReport', 'ri-file-pdf-2-line', 'btn-secondary'],
+      ['doc', 'docSummary', 'ri-file-text-line', 'btn-secondary']
     ]
       .filter(([key]) => Boolean(links[key]))
       .map(
@@ -501,6 +543,22 @@
           `<a class="btn ${btnClass}" href="${escapeHTML(resolveAssetUrl(links[key]))}" target="_blank" rel="noopener noreferrer"><i class="${iconClass}" aria-hidden="true"></i>${escapeHTML(t(labelKey))}</a>`
       )
       .join('');
+
+    const certShowcase = links.certificate
+      ? `
+        <div class="dialog-cert-showcase">
+          <div class="dialog-cert-head">
+            <h3 class="dialog-section-title" style="margin:0"><i class="ri-award-line" aria-hidden="true"></i>${escapeHTML(t('certificateSectionTitle'))}</h3>
+            <a class="dialog-cert-zoom" href="${escapeHTML(resolveAssetUrl(links.certificate))}" target="_blank" rel="noopener noreferrer">
+              <i class="ri-fullscreen-line" aria-hidden="true"></i>${escapeHTML(t('openFullImage'))}
+            </a>
+          </div>
+          <a class="dialog-cert-frame" href="${escapeHTML(resolveAssetUrl(links.certificate))}" target="_blank" rel="noopener noreferrer">
+            <img src="${escapeHTML(resolveAssetUrl(links.certificate))}" alt="${escapeHTML(pick(project.title, lang))} — ${escapeHTML(t('certificateBtn'))}" loading="lazy" />
+          </a>
+        </div>
+      `
+      : '';
 
     const dialogBody = document.getElementById('dialogBody');
     dialogBody.innerHTML = `
@@ -513,14 +571,15 @@
       <h2>${escapeHTML(pick(project.title, lang))}</h2>
       <p class="dialog-desc">${escapeHTML(pick(project.desc, lang))}</p>
       <div class="chips">${(project.tech || []).map((x) => `<span class="chip">${escapeHTML(x)}</span>`).join('')}</div>
+      ${certShowcase}
       ${
         Array.isArray(features) && features.length
-          ? `<h3 class="dialog-section-title"><i class="ri-checkbox-circle-line" aria-hidden="true"></i>${escapeHTML(t('featuresTitle'))}</h3><ul class="dialog-list">${features.map((f) => `<li>${escapeHTML(f)}</li>`).join('')}</ul>`
+          ? `<h3 class="dialog-section-title"><i class="ri-checkbox-circle-line" aria-hidden="true"></i>${escapeHTML(t('featuresTitle'))}</h3><ul class="dialog-list">${features.map((f) => `<li>${formatBulletItem(f)}</li>`).join('')}</ul>`
           : ''
       }
       ${
         Array.isArray(learnings) && learnings.length
-          ? `<h3 class="dialog-section-title"><i class="ri-lightbulb-line" aria-hidden="true"></i>${escapeHTML(t('learningsTitle'))}</h3><ul class="dialog-list">${learnings.map((l) => `<li>${escapeHTML(l)}</li>`).join('')}</ul>`
+          ? `<h3 class="dialog-section-title"><i class="ri-lightbulb-line" aria-hidden="true"></i>${escapeHTML(t('learningsTitle'))}</h3><ul class="dialog-list">${learnings.map((l) => `<li>${formatBulletItem(l)}</li>`).join('')}</ul>`
           : ''
       }
       ${linkButtons ? `<div class="dialog-links">${linkButtons}</div>` : ''}

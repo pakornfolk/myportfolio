@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindBloom — Summary Presentation</title>
+<style>
+  :root {
+    --purple: #6c5ce7;
+    --purple-light: #a29bfe;
+    --purple-bg: #f0edff;
+    --green: #00b894;
+    --green-bg: #d4edda;
+    --green-text: #155724;
+    --yellow: #fdcb6e;
+    --yellow-bg: #fff3cd;
+    --yellow-text: #856404;
+    --red: #e17055;
+    --red-bg: #f8d7da;
+    --red-text: #721c24;
+    --dark: #1a1a2e;
+    --gray: #636e72;
+    --light: #f9f9f9;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--light); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #2d3436; line-height: 1.5; padding: 0 14px 36px; }
+
+  /* Sticky top bar back to portfolio */
+  .pres-topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    max-width: 960px;
+    margin: 12px auto 20px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(26, 26, 46, 0.92);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    font-size: 13px;
+  }
+  .pres-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+  }
+  .pres-back-link:hover { background: rgba(255,255,255,0.22); }
+  .pres-meta { font-size: 12px; color: rgba(255,255,255,0.75); }
+
+  /* Slide system */
+  .slide { max-width: 960px; margin: 0 auto 32px; background: var(--white); border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); overflow: hidden; }
+  .slide-header { padding: 28px 36px 0; }
+  .slide-body { padding: 12px 36px 32px; }
+  .slide-num { font-size: 11px; font-weight: 600; color: var(--purple-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .slide-title { font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+  .slide-subtitle { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
+  hr.divider { border: none; height: 2px; background: linear-gradient(90deg, var(--purple), var(--purple-light), transparent); margin-bottom: 20px; }
+
+  /* Cover slide */
+  .cover { background: linear-gradient(135deg, var(--dark) 0%, #2d2b55 50%, var(--purple) 100%); color: white; text-align: center; padding: 48px 36px; }
+  .cover-emoji { font-size: 56px; margin-bottom: 8px; }
+  .cover-title { font-size: 36px; font-weight: 800; margin-bottom: 4px; }
+  .cover-tagline { font-size: 16px; color: var(--purple-light); margin-bottom: 20px; }
+  .cover-line { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+  .cover-badge { display: inline-block; background: var(--green); color: white; padding: 6px 18px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-top: 16px; }
+
+  /* Cards */
+  .cards { display: grid; gap: 12px; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cards-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .card { background: var(--purple-bg); border-radius: 12px; padding: 16px; }
+  .card-icon { font-size: 24px; margin-bottom: 6px; }
+  .card-label { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .card-value { font-size: 22px; font-weight: 700; color: var(--dark); font-family: monospace; }
+  .card-note { font-size: 11px; color: var(--gray); margin-top: 4px; }
+  .card-green { background: var(--green-bg); }
+  .card-yellow { background: var(--yellow-bg); }
+  .card-red { background: var(--red-bg); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th { text-align: left; color: var(--gray); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid #ddd; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+  td { padding: 8px 10px; color: #2d3436; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+  .badge-red { background: var(--red-bg); color: var(--red-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple); }
+
+  /* Lists */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 6px 0; font-size: 13px; border-bottom: 1px solid #f0f0f0; }
+  .checklist li:last-child { border-bottom: none; }
+
+  /* Flow */
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  .flow-node { padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 500; text-align: center; min-width: 80px; }
+  .flow-arrow { color: #ccc; font-size: 16px; font-weight: bold; }
+  .fn-blue { background: #dbeafe; border: 1px solid #93c5fd; color: #1e40af; }
+  .fn-green { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; }
+  .fn-yellow { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }
+  .fn-pink { background: #fce7f3; border: 1px solid #f9a8d4; color: #9d174d; }
+  .fn-purple { background: var(--purple-bg); border: 1px solid var(--purple-light); color: var(--purple); }
+
+  /* Section label */
+  .section-label { font-size: 14px; font-weight: 700; color: var(--dark); margin: 16px 0 8px; }
+
+  /* Quote */
+  .quote { background: var(--purple-bg); border-left: 4px solid var(--purple); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: var(--dark); margin: 12px 0; font-style: italic; }
+
+  /* Comparison grid */
+  .comp-header { background: var(--dark); color: white; }
+  .comp-header th { color: rgba(255,255,255,0.9); border-bottom-color: rgba(255,255,255,0.2); }
+  .highlight-row { background: var(--purple-bg); font-weight: 600; }
+
+  /* Risk tiers visual */
+  .risk-tiers { display: flex; gap: 12px; margin: 12px 0; }
+  .risk-tier { flex: 1; border-radius: 12px; padding: 14px; text-align: center; }
+  .risk-tier-icon { font-size: 28px; margin-bottom: 4px; }
+  .risk-tier-label { font-size: 13px; font-weight: 700; }
+  .risk-tier-range { font-size: 11px; margin-top: 2px; }
+  .risk-tier-desc { font-size: 11px; margin-top: 6px; color: var(--gray); }
+  .rt-green { background: var(--green-bg); color: var(--green-text); }
+  .rt-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+  .rt-red { background: var(--red-bg); color: var(--red-text); }
+
+  /* Phone mockup mini */
+  .phone-mini { width: 140px; background: var(--dark); border-radius: 16px; padding: 6px; display: inline-block; vertical-align: top; margin: 4px; }
+  .phone-mini-screen { background: white; border-radius: 11px; padding: 8px; min-height: 200px; font-size: 9px; text-align: center; }
+  .phone-mini-label { font-size: 10px; color: var(--gray); text-align: center; margin-top: 6px; font-weight: 600; }
+  .phones-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 24px; margin: 12px 0; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--purple), var(--purple-light), #ddd); }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-item::before { content: ''; position: absolute; left: -20px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--purple); border: 2px solid white; }
+  .tl-title { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .tl-duration { font-size: 11px; color: var(--purple); font-weight: 600; }
+  .tl-desc { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+  /* Footer */
+  .slide-footer { padding: 0 36px 16px; font-size: 10px; color: #b2bec3; text-align: right; }
+
+  @media (max-width: 768px) {
+    .slide-header { padding: 22px 20px 0; }
+    .slide-body { padding: 12px 20px 24px; }
+    .slide-footer { padding: 0 20px 14px; }
+    .cover { padding: 36px 20px; }
+    .cover-title { font-size: 28px; }
+    .cards-4 { grid-template-columns: 1fr 1fr; }
+    .cards-3, .cards-2 { grid-template-columns: 1fr; }
+    .risk-tiers { flex-direction: column; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .pres-meta { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 0 10px 28px; }
+    .cards-4 { grid-template-columns: 1fr; }
+    .slide-title { font-size: 18px; }
+    .flow-row { gap: 4px; }
+    .flow-node { min-width: 68px; padding: 6px 8px; font-size: 10px; }
+  }
+
+  @media print {
+    body { padding: 0; background: #fff; }
+    .pres-topbar { display: none; }
+    .slide { box-shadow: none; margin-bottom: 16px; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="pres-topbar" aria-label="Presentation navigation">
+  <a class="pres-back-link" href="../../index.html#projects">← กลับหน้าพอร์ตโฟลิโอ / Back to Portfolio</a>
+  <span class="pres-meta">MindBloom · AI FOR ALL Thailand 2026</span>
+</nav>
+
+<!-- ===== SLIDE 1: COVER ===== -->
+<div class="slide">
+  <div class="cover">
+    <div class="cover-emoji">🧠🌸</div>
+    <div class="cover-title">MindBloom</div>
+    <div class="cover-tagline">ดูแลสมอง ดูแลอนาคต — AI + Actuarial Dementia Risk Screening</div>
+    <div class="cover-line">🏥 Health & Aging Society · AI for All Thailand Innovation Sprint</div>
+    <div class="cover-line">Team PAVIDA · 1 Actuarial Science + 4 Digital Science & Technology</div>
+    <div class="cover-line">October 2026</div>
+    <div class="cover-badge">🟢 APPROVED FOR SUBMISSION</div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 2: PROBLEM ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 02</div>
+    <div class="slide-title">🔴 The Problem — Late Detection of Dementia in Thai Elderly</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="cards cards-4" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-icon">👴</div>
+        <div class="card-label">Population 60+</div>
+        <div class="card-value">>20%</div>
+        <div class="card-note">Thailand = aged society</div>
+      </div>
+      <div class="card card-yellow">
+        <div class="card-icon">🧠</div>
+        <div class="card-label">Dementia Risk</div>
+        <div class="card-value">~10%</div>
+        <div class="card-note">of elderly population</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-icon">⏰</div>
+        <div class="card-label">Diagnosed Late</div>
+        <div class="card-value">>60%</div>
+        <div class="card-note">mid-to-late stage only</div>
+      </div>
+      <div class="card card-green">
+        <div class="card-icon">💡</div>
+        <div class="card-label">Golden Window</div>
+        <div class="card-value">MISSED</div>
+        <div class="card-note">early intervention lost</div>
+      </div>
+    </div>
+    <div class="section-label">Three Root Causes</div>
+    <ul class="checklist">
+      <li>❌ <strong>No accessible screening outside hospitals</strong> — MMSE/MoCA require trained clinicians</li>
+      <li>❌ <strong>Families don't recognize early signs</strong> — decline mistaken for normal aging</li>
+      <li>❌ <strong>No Thai-language elderly app</strong> — all existing tools are academic prototypes or clinical instruments</li>
+    </ul>
+    <div class="quote">"มากกว่า 60% ไม่ได้รับการวินิจฉัยจนกว่าจะอยู่ในระยะกลาง-ปลาย เพราะไม่มีเครื่องมือคัดกรองที่เข้าถึงง่ายนอกโรงพยาบาล"<br>— Participant PAVIDA</div>
+  </div>
+  <div class="slide-footer">[source: participant] · [source: web research — Frontiers in Digital Health 2026]</div>
+</div>
+
+<!-- ===== SLIDE 3: SOLUTION ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 03</div>
+    <div class="slide-title">💡 The Solution — MindBloom</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <p style="font-size: 14px; color: var(--gray); margin-bottom: 16px;">The <strong>first app</strong> to combine <strong>AI-driven gamified cognitive screening</strong> with <strong>actuarial risk scoring</strong> — a dual-signal approach no competitor offers globally.</p>
+
+    <div class="section-label">How It Works — 4 Steps in ≤4 Minutes</div>
+    <div class="flow-row">
+      <div class="flow-node fn-blue">📋 Health<br>Profile</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-green">🎮 Play 3<br>Brain Games</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-yellow">📊 Actuarial<br>Risk Score</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node fn-pink">💡 Personalized<br>Recommendations</div>
+    </div>
+
+    <div class="section-label">3 Brain Games (~1 min each)</div>
+    <div class="cards cards-3" style="margin-bottom: 16px;">
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🖼️</div>
+        <div style="font-size: 13px; font-weight: 600;">จำภาพ</div>
+        <div style="font-size: 11px; color: var(--gray);">Memory — Short-term recall</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">🔢</div>
+        <div style="font-size: 13px; font-weight: 600;">เรียงลำดับ</div>
+        <div style="font-size: 11px; color: var(--gray);">Sequence — Executive function</div>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="card-icon">⚡</div>
+        <div style="font-size: 13px; font-weight: 600;">ตอบเร็ว</div>
+        <div style="font-size: 11px; color: var(--gray);">Reaction — Processing speed</div>
+      </div>
+    </div>
+
+    <div class="section-label">Risk Tiers</div>
+    <div class="risk-tiers">
+      <div class="risk-tier rt-green">
+        <div class="risk-tier-icon">🟢</div>
+        <div class="risk-tier-label">Low</div>
+        <div class="risk-tier-range">0–30%</div>
+        <div class="risk-tier-desc">Brain activities + next date</div>
+      </div>
+      <div class="risk-tier rt-yellow">
+        <div class="risk-tier-icon">🟡</div>
+        <div class="risk-tier-label">Medium</div>
+        <div class="risk-tier-range">31–60%</div>
+        <div class="risk-tier-desc">Lifestyle tips + doctor visit</div>
+      </div>
+      <div class="risk-tier rt-red">
+        <div class="risk-tier-icon">🔴</div>
+        <div class="risk-tier-label">High</div>
+        <div class="risk-tier-range">61–100%</div>
+        <div class="risk-tier-desc">Urgent referral + family alert</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">[source: participant]</div>
+</div>
+
+<!-- ===== SLIDE 4: DUAL-SIGNAL ARCHITECTURE ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 04</div>
+    <div class="slide-title">⚙️ Dual-Signal Architecture — The Core Innovation</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="cards cards-2" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--purple);">Signal 1 — AI Cognitive Screening</div>
+        <ul style="font-size: 12px; margin-top: 8px; padding-left: 16px; color: var(--gray);">
+          <li>Real-time cognitive measurement</li>
+          <li>3 gamified tasks (memory, sequence, reaction)</li>
+          <li>Adaptive difficulty (3 levels)</li>
+          <li>Normalized scoring per domain</li>
+        </ul>
+      </div>
+      <div class="card" style="background: #e8f8f5;">
+        <div class="card-icon">📐</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--green);">Signal 2 — Actuarial Risk Scoring</div>
+        <ul style="font-size: 12px; margin-top: 8px; padding-left: 16px; color: var(--gray);">
+          <li>Population-level risk quantification</li>
+          <li>Age, gender, family history, comorbidities</li>
+          <li>Game score trends over time</li>
+          <li>Weighted Scoring Formula (MMSE/MoCA/Lancet 2020)</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align: center; margin: 12px 0;">
+      <div class="flow-row">
+        <div class="flow-node fn-purple" style="font-weight: 700;">Signal 1 + Signal 2</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-yellow" style="font-weight: 700;">Composite Risk Score (0–100%)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node fn-pink" style="font-weight: 700;">3-Tier Classification + Recommendations</div>
+      </div>
+    </div>
+    <div class="quote">จุดเด่นที่สุดของ MindBloom คือ Dual-Signal Approach — ผสาน Actuarial Risk Score กับ AI Cognitive Score เป็นแอปเดียว ซึ่งไม่มีใครในตลาดทำได้<br>— Participant PAVIDA</div>
+    <div class="section-label">Scientific Precedent</div>
+    <p style="font-size: 12px; color: var(--gray);">The ZeBRA model demonstrated that routine health data can predict dementia <strong>up to a decade before clinical diagnosis</strong>. Thai researchers validated app-based cognitive screening with <strong>87.1% sensitivity</strong> for MCI. MindBloom builds on these foundations.</p>
+  </div>
+  <div class="slide-footer">[source: web research — Stage 2] · [source: participant]</div>
+</div>
+
+<!-- ===== SLIDE 5: COMPETITIVE LANDSCAPE ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 05</div>
+    <div class="slide-title">🏆 Competitive Landscape — MindBloom's Unique Position</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <table>
+      <thead class="comp-header">
+        <tr><th>Feature</th><th>BrainCheck</th><th>Linus Health</th><th>CogniFit</th><th>Cogniciti</th><th style="color: #a29bfe;">MindBloom</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Thai Language</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td class="highlight-row">✅</td></tr>
+        <tr><td><strong>Actuarial Risk Model</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td class="highlight-row">✅</td></tr>
+        <tr><td><strong>Gamified Screening</strong></td><td>❌</td><td>❌</td><td>✅ (training)</td><td>❌</td><td class="highlight-row">✅ (screening)</td></tr>
+        <tr><td><strong>Family Dashboard</strong></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td class="highlight-row">✅</td></tr>
+        <tr><td><strong>Elderly-Specific UX</strong></td><td>Moderate</td><td>Low</td><td>Low</td><td>Low</td><td class="highlight-row">✅ High</td></tr>
+        <tr><td><strong>Mobile-Native</strong></td><td>✅</td><td>✅</td><td>✅</td><td>❌ Web</td><td class="highlight-row">✅</td></tr>
+        <tr><td><strong>Primary User</strong></td><td>Clinician</td><td>Clinician</td><td>Consumer</td><td>Consumer</td><td class="highlight-row">Elderly + Family</td></tr>
+        <tr><td><strong>Funding</strong></td><td>$58.15M</td><td>Significant VC</td><td>Established</td><td>$0.73M</td><td class="highlight-row">POC Stage</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top: 16px; padding: 12px; background: var(--purple-bg); border-radius: 8px; font-size: 13px;">
+      <strong>🎯 Market Gap:</strong> No Thai-language, consumer-facing, gamified cognitive screening app with actuarial risk integration exists — anywhere in the world.
+    </div>
+  </div>
+  <div class="slide-footer">[source: web research — BrainCheck, CBInsights, JMIR 2026] · [source: Stage 2 competitive analysis]</div>
+</div>
+
+<!-- ===== SLIDE 6: MARKET SIZE ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 06</div>
+    <div class="slide-title">📈 Market Opportunity</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="cards cards-4" style="margin-bottom: 16px;">
+      <div class="card">
+        <div class="card-label">Thai Health Market</div>
+        <div class="card-value" style="font-size: 18px;">$39.1B</div>
+        <div class="card-note">2025 → $52.0B by 2034</div>
+      </div>
+      <div class="card card-green">
+        <div class="card-label">Elderly 60+</div>
+        <div class="card-value" style="font-size: 18px;">~13M</div>
+        <div class="card-note">20% of population; >30% by 2031</div>
+      </div>
+      <div class="card card-yellow">
+        <div class="card-label">Dementia Risk</div>
+        <div class="card-value" style="font-size: 18px;">~1.3M</div>
+        <div class="card-note">~10% of elderly</div>
+      </div>
+      <div class="card card-red">
+        <div class="card-label">Urban Smartphone</div>
+        <div class="card-value" style="font-size: 18px;">3–5M</div>
+        <div class="card-note">Initial addressable market</div>
+      </div>
+    </div>
+    <div class="cards cards-2">
+      <div class="card" style="background: #e8f0fe;">
+        <div class="section-label" style="margin: 0 0 8px;">🏥 Regulatory Pathway</div>
+        <ul style="font-size: 12px; padding-left: 16px; color: var(--gray);">
+          <li><strong>Thai FDA:</strong> SaMD guidance May 2024; expedited NCD pathway available</li>
+          <li><strong>PDPA:</strong> Health = sensitive data; explicit consent; domestic processing</li>
+          <li><strong>Strategy:</strong> Position as wellness/screening tool for POC</li>
+        </ul>
+      </div>
+      <div class="card" style="background: #e8f8f5;">
+        <div class="section-label" style="margin: 0 0 8px;">🤝 Partnership Targets</div>
+        <ul style="font-size: 12px; padding-left: 16px; color: var(--gray);">
+          <li><strong>AIA Thailand:</strong> 800K+ Vitality members; AIA+ platform</li>
+          <li><strong>Academic:</strong> Siriraj / Chulalongkorn for clinical validation</li>
+          <li><strong>Community:</strong> อสม. 1.07M village health volunteers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">[source: web research — IMARC 2026, ERIA, Frontiers in Digital Health 2026] · [source: participant] · [source: assumption — smartphone estimate]</div>
+</div>
+
+<!-- ===== SLIDE 7: SCREENS & UX ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 07</div>
+    <div class="slide-title">📱 Key Screens & User Experience</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="phones-row">
+      <div>
+        <div class="phone-mini">
+          <div class="phone-mini-screen">
+            <div style="font-size: 20px; margin: 8px 0;">🧠🌸</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--purple);">MindBloom</div>
+            <div style="font-size: 8px; color: #999; margin: 4px 0;">ดูแลสมอง ดูแลอนาคต</div>
+            <div style="background: var(--purple); color: white; border-radius: 6px; padding: 4px; font-size: 8px; margin: 6px 4px;">🎮 เริ่มต้นใช้งาน</div>
+            <div style="background: var(--purple-bg); color: var(--purple); border-radius: 6px; padding: 4px; font-size: 8px; margin: 4px;">👨‍👩‍👧 ครอบครัว</div>
+            <div style="background: var(--yellow-bg); border-radius: 4px; padding: 2px; font-size: 7px; color: var(--yellow-text); margin-top: 8px;">⚠️ เครื่องมือคัดกรอง</div>
+          </div>
+        </div>
+        <div class="phone-mini-label">Welcome</div>
+      </div>
+      <div>
+        <div class="phone-mini">
+          <div class="phone-mini-screen">
+            <div style="font-size: 9px; font-weight: 600; margin: 6px 0;">📋 ข้อมูลสุขภาพ</div>
+            <div style="font-size: 7px; color: #999;">ขั้นตอน 1/3</div>
+            <div style="text-align: left; margin: 6px 0;">
+              <div style="font-size: 8px; color: #555; margin-bottom: 2px;">อายุ</div>
+              <div style="background: #f0edff; border-radius: 4px; padding: 3px; font-size: 8px;">68 ปี</div>
+              <div style="font-size: 8px; color: #555; margin: 4px 0 2px;">เพศ</div>
+              <div style="display: flex; gap: 3px;">
+                <div style="flex:1; background: var(--purple-bg); border: 1px solid var(--purple); border-radius: 3px; padding: 2px; font-size: 7px; text-align: center; color: var(--purple);">หญิง</div>
+                <div style="flex:1; background: #f5f5f5; border-radius: 3px; padding: 2px; font-size: 7px; text-align: center;">ชาย</div>
+              </div>
+            </div>
+            <div style="background: var(--purple); color: white; border-radius: 4px; padding: 3px; font-size: 8px; margin-top: 12px;">ถัดไป →</div>
+          </div>
+        </div>
+        <div class="phone-mini-label">Health Profile</div>
+      </div>
+      <div>
+        <div class="phone-mini">
+          <div class="phone-mini-screen">
+            <div style="font-size: 9px; font-weight: 600; margin: 6px 0;">🎮 เกมทดสอบสมอง</div>
+            <div style="background: #f8f7ff; border: 1px solid #e8e5ff; border-radius: 6px; padding: 5px; margin: 4px 0; display: flex; align-items: center; gap: 4px;">
+              <span style="font-size: 14px;">🖼️</span>
+              <span style="font-size: 8px;"><strong>จำภาพ</strong><br><span style="color: #999;">✅ เล่นแล้ว</span></span>
+            </div>
+            <div style="background: #f8f7ff; border: 1px solid var(--purple); border-radius: 6px; padding: 5px; margin: 4px 0; display: flex; align-items: center; gap: 4px;">
+              <span style="font-size: 14px;">🔢</span>
+              <span style="font-size: 8px;"><strong>เรียงลำดับ</strong><br><span style="color: var(--purple);">🔵 เล่นต่อ</span></span>
+            </div>
+            <div style="background: #f8f7ff; border: 1px solid #e8e5ff; border-radius: 6px; padding: 5px; margin: 4px 0; display: flex; align-items: center; gap: 4px;">
+              <span style="font-size: 14px;">⚡</span>
+              <span style="font-size: 8px;"><strong>ตอบเร็ว</strong><br><span style="color: #999;">⬜ ยังไม่เล่น</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="phone-mini-label">Game Selection</div>
+      </div>
+      <div>
+        <div class="phone-mini">
+          <div class="phone-mini-screen">
+            <div style="font-size: 9px; font-weight: 600; margin: 6px 0;">📊 ผลการคัดกรอง</div>
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #fff3cd, #ffeaa7); border: 2px solid #f39c12; margin: 8px auto; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+              <div style="font-size: 16px; font-weight: 800; color: #856404; font-family: monospace;">42%</div>
+              <div style="font-size: 6px; color: #856404;">ปานกลาง</div>
+            </div>
+            <div style="font-size: 7px; margin: 4px 0;">
+              <div style="background: #f8f7ff; border-left: 2px solid var(--purple); padding: 3px; margin: 2px 0; border-radius: 0 3px 3px 0;">🏃 ออกกำลังกาย 30 นาที/วัน</div>
+              <div style="background: #f8f7ff; border-left: 2px solid var(--purple); padding: 3px; margin: 2px 0; border-radius: 0 3px 3px 0;">🏥 ปรึกษาแพทย์ 3 เดือน</div>
+            </div>
+            <div style="background: var(--yellow-bg); border-radius: 3px; padding: 2px; font-size: 6px; color: var(--yellow-text); margin-top: 4px;">⚠️ ไม่ใช่การวินิจฉัย</div>
+          </div>
+        </div>
+        <div class="phone-mini-label">Risk Score</div>
+      </div>
+      <div>
+        <div class="phone-mini">
+          <div class="phone-mini-screen">
+            <div style="font-size: 9px; font-weight: 600; margin: 6px 0;">👨‍👩‍👧 แดชบอร์ดครอบครัว</div>
+            <div style="display: flex; align-items: center; gap: 4px; background: #f8f7ff; border-radius: 6px; padding: 4px; margin: 4px 0;">
+              <span style="font-size: 16px;">👵</span>
+              <span style="font-size: 7px;"><strong>คุณแม่สมศรี</strong><br><span class="badge badge-yellow" style="font-size: 6px; padding: 1px 4px;">🟡 42%</span></span>
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 2px; height: 30px; margin: 6px 2px;">
+              <div style="flex:1; background: var(--green); height: 80%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--green); height: 70%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--yellow); height: 60%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--yellow); height: 50%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--red); height: 40%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--red); height: 35%; border-radius: 2px;"></div>
+              <div style="flex:1; background: var(--red); height: 30%; border-radius: 2px;"></div>
+            </div>
+            <div style="background: var(--red-bg); border-radius: 4px; padding: 3px; font-size: 7px; color: var(--red-text); margin-top: 6px;">🔔 คะแนนลดลง 3 ครั้ง</div>
+            <div style="background: var(--green); color: white; border-radius: 4px; padding: 3px; font-size: 7px; margin-top: 4px;">📞 โทรหาคุณแม่</div>
+          </div>
+        </div>
+        <div class="phone-mini-label">Family Dashboard</div>
+      </div>
+    </div>
+
+    <div class="section-label">7 Design Principles</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
+      <span class="badge badge-purple">🇹🇭 Thai First</span>
+      <span class="badge badge-purple">🔍 Big & Simple</span>
+      <span class="badge badge-purple">🔊 Voice as Guide</span>
+      <span class="badge badge-purple">😊 Joy, Not Anxiety</span>
+      <span class="badge badge-purple">👨‍👩‍👧 Family-Assisted</span>
+      <span class="badge badge-purple">🔓 Transparency</span>
+      <span class="badge badge-purple">⏩ Proactive</span>
+    </div>
+  </div>
+  <div class="slide-footer">[source: participant] · [source: Stage 6]</div>
+</div>
+
+<!-- ===== SLIDE 8: FEASIBILITY & SCOPE ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 08</div>
+    <div class="slide-title">✅ Feasibility & Scope</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="cards cards-4" style="margin-bottom: 16px;">
+      <div class="card card-green" style="text-align: center;">
+        <div class="card-icon">⚙️</div>
+        <div style="font-size: 11px; font-weight: 600;">Technical</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--green-text);">CONDITIONAL GO</div>
+      </div>
+      <div class="card card-green" style="text-align: center;">
+        <div class="card-icon">👥</div>
+        <div style="font-size: 11px; font-weight: 600;">Resource</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--green-text);">CONDITIONAL GO</div>
+      </div>
+      <div class="card card-green" style="text-align: center;">
+        <div class="card-icon">⏱️</div>
+        <div style="font-size: 11px; font-weight: 600;">Timeline</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--green-text);">GO</div>
+      </div>
+      <div class="card card-green" style="text-align: center;">
+        <div class="card-icon">💰</div>
+        <div style="font-size: 11px; font-weight: 600;">Budget</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--green-text);">CONDITIONAL GO</div>
+      </div>
+    </div>
+
+    <div class="cards cards-2" style="margin-bottom: 16px;">
+      <div>
+        <div class="section-label">🔴 P0 — Must Have (8 items)</div>
+        <ul class="checklist" style="font-size: 12px;">
+          <li>🖼️ Memory Game (จำภาพ)</li>
+          <li>🔢 Sequence Game (เรียงลำดับ)</li>
+          <li>⚡ Reaction Time Game (ตอบเร็ว)</li>
+          <li>📐 Actuarial Risk Score Engine</li>
+          <li>📋 User Onboarding & Health Profile</li>
+          <li>🇹🇭 Thai Elderly-Friendly UI</li>
+          <li>💡 Risk-Level Recommendations</li>
+          <li>⚠️ Screening Disclaimer & PDPA Consent</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label">🟡 P1 — Should Have (5 items)</div>
+        <ul class="checklist" style="font-size: 12px;">
+          <li>📖 Storytelling Game (เล่าเรื่อง)</li>
+          <li>👨‍👩‍👧 Family Dashboard (Basic)</li>
+          <li>🔔 Alert System (3 rules)</li>
+          <li>📈 Longitudinal Trend Tracking</li>
+          <li>💰 Cost-Benefit Analysis Display</li>
+        </ul>
+        <div class="section-label" style="margin-top: 12px;">🟢 P2 — Nice-to-Have (3 items)</div>
+        <ul class="checklist" style="font-size: 12px;">
+          <li>🎤 Speech Analysis (Whisper API)</li>
+          <li>🧩 Activity Library</li>
+          <li>🏆 Gamification Rewards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">Tech Stack</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <span class="badge badge-purple">Flutter</span>
+      <span class="badge badge-purple">Python FastAPI</span>
+      <span class="badge badge-purple">PostgreSQL</span>
+      <span class="badge badge-purple">Firebase</span>
+      <span class="badge badge-purple">AWS/GCP Asia Pacific</span>
+      <span class="badge badge-purple">Whisper API (P2)</span>
+    </div>
+  </div>
+  <div class="slide-footer">[source: Stage 3, Stage 4]</div>
+</div>
+
+<!-- ===== SLIDE 9: TIMELINE & SUCCESS ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 09</div>
+    <div class="slide-title">🗓️ Timeline & Success Criteria</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-title">Phase 1: POC / Hackathon Prototype</div>
+        <div class="tl-duration">8–12 weeks · Budget: <55,000 THB</div>
+        <div class="tl-desc">3 cognitive games, actuarial risk score, Thai UI prototype, demo-grade composite score</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Phase 2: Clinical Pilot</div>
+        <div class="tl-duration">6–9 months</div>
+        <div class="tl-desc">Hospital partnership, 100–200 elderly participants, gold-standard validation</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Phase 3: MVP Launch</div>
+        <div class="tl-duration">12–18 months</div>
+        <div class="tl-desc">Full dual-signal model, AIA integration pilot, Thai FDA NCD registration</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">Phase 4: Scale</div>
+        <div class="tl-duration">18–24 months</div>
+        <div class="tl-desc">VHV distribution, multi-insurer partnerships, longitudinal tracking at scale</div>
+      </div>
+    </div>
+
+    <div class="section-label">Success Criteria</div>
+    <div class="cards cards-2">
+      <div>
+        <table>
+          <thead><tr><th colspan="2">12-Month Targets</th></tr></thead>
+          <tbody>
+            <tr><td>👥 User Adoption</td><td><strong>500–1,000</strong> users</td></tr>
+            <tr><td>🎯 Accuracy</td><td><strong>>70%</strong> sensitivity/specificity</td></tr>
+            <tr><td>💰 Economic Impact</td><td>Cost-benefit model <strong>complete</strong></td></tr>
+            <tr><td>🏥 Public Health</td><td>≥1 partnership <strong>initiated</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th colspan="2">POC Targets (8–12 weeks)</th></tr></thead>
+          <tbody>
+            <tr><td>✅ Completion Rate</td><td><strong>≥80%</strong></td></tr>
+            <tr><td>⏱️ Assessment Time</td><td><strong>≤4 min</strong></td></tr>
+            <tr><td>👴 Elderly Usability</td><td><strong>≥70%</strong> unassisted</td></tr>
+            <tr><td>📊 Dual-Signal Demo</td><td><strong>≥50%</strong> cases different</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">[source: participant] · [source: Stage 3, Stage 4]</div>
+</div>
+
+<!-- ===== SLIDE 10: RISKS & GO/NO-GO ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-num">Slide 10</div>
+    <div class="slide-title">⚡ Key Risks & Final Verdict</div>
+  </div>
+  <div class="slide-body">
+    <hr class="divider">
+    <table style="margin-bottom: 16px;">
+      <thead><tr><th>Risk</th><th>Prob.</th><th>Impact</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>R1: Dual-signal ≠ better than single</td><td><span class="badge badge-yellow">Med</span></td><td><span class="badge badge-red">High</span></td><td>Head-to-head validation; pivot to cognitive-only if needed</td></tr>
+        <tr><td>R3: AIA partnership fails</td><td><span class="badge badge-yellow">Med</span></td><td><span class="badge badge-red">High</span></td><td>Parallel channels: Muang Thai Life, public health, VHV</td></tr>
+        <tr><td>R4: Global competitor enters Thailand</td><td><span class="badge badge-green">Low-Med</span></td><td><span class="badge badge-red">High</span></td><td>Speed + Thai language + actuarial = multi-dimensional moat</td></tr>
+        <tr><td>R5: Low elderly adoption</td><td><span class="badge badge-yellow">Med</span></td><td><span class="badge badge-yellow">Med</span></td><td>VHV-assisted delivery; family proxy mode; iterative UX testing</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Conditions for MVP (Post-POC)</div>
+    <ul class="checklist" style="font-size: 12px; margin-bottom: 16px;">
+      <li>🔴 <strong>Secure clinical advisor/partner</strong> — single most critical dependency</li>
+      <li>🔴 <strong>Obtain Thai population health data</strong> for actuarial model calibration</li>
+      <li>🟡 <strong>Validate elderly users can complete assessment</strong> via real user testing</li>
+      <li>🟡 <strong>Confirm Thai FDA NCD pathway</strong> via pre-submission consultation</li>
+    </ul>
+
+    <div style="background: linear-gradient(135deg, var(--dark), #2d2b55); border-radius: 12px; padding: 20px; text-align: center; color: white;">
+      <div style="font-size: 24px; margin-bottom: 4px;">🟢</div>
+      <div style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">VERDICT: GO (Conditional)</div>
+      <div style="font-size: 12px; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto;">
+        MindBloom fills a clear market gap with a unique dual-signal approach. POC is achievable in 8–12 weeks with a 5-person team and <55K THB budget. The first-mover window in Thailand's unoccupied AI dementia screening market is MindBloom's strongest strategic asset.
+      </div>
+      <div style="margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--purple-light);">
+        🌸 ดูแลสมอง ดูแลอนาคต — Take care of the mind, take care of the future.
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">[source: Stage 3, Stage 7] · MindBloom — AI for All Thailand Innovation Sprint 2026</div>
+</div>
+
+</body>
+</html>
