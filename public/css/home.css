@@ -617,6 +617,10 @@
   overflow: hidden;
 }
 
+.project-body .chips {
+  margin-bottom: 16px;
+}
+
 .project-actions {
   display: flex;
   align-items: center;

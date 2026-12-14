@@ -484,7 +484,7 @@
               <h3 class="project-title">${escapeHTML(pick(p.title, lang))}</h3>
               <p class="project-desc">${escapeHTML(pick(p.desc, lang))}</p>
               <div class="chips">
-                ${(p.tech || []).slice(0, 5).map((item) => `<span class="chip">${escapeHTML(item)}</span>`).join('')}
+                ${(p.tech || []).map((item) => `<span class="chip">${escapeHTML(item)}</span>`).join('')}
               </div>
               <div class="project-actions">
                 <button type="button" class="card-action-btn" data-open-project="${escapeHTML(p.id)}">
