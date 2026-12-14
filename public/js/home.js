@@ -60,6 +60,8 @@
       journeySubtitle: 'บันทึกประสบการณ์ฝึกงานที่ผ่านมา และพื้นที่เตรียมไว้สำหรับปี 3 และปี 4',
       viewInternship: 'ดูรายละเอียดฝึกงาน',
       viewRoadmap: 'ดูหน้าเตรียมความพร้อม',
+      internSitesCount: '{count} เว็บไซต์จริง',
+      internSitesCountSingular: '1 เว็บไซต์จริง',
       contactKicker: '05 / CONTACT',
       contactTitle: 'พูดคุยหรือติดต่อร่วมงาน',
       contactDesc: 'หากสนใจดูโปรเจกต์เพิ่มเติมหรือสอบถามเรื่องฝึกงานและงานพัฒนาเว็บ สามารถทักมาได้ทุกช่องทางครับ',
@@ -118,6 +120,8 @@
       journeySubtitle: 'Completed experience alongside dedicated Coming Soon spaces for Year 3 and Year 4.',
       viewInternship: 'View Internship Page',
       viewRoadmap: 'View Roadmap',
+      internSitesCount: '{count} live sites',
+      internSitesCountSingular: '1 live site',
       contactKicker: '05 / CONTACT',
       contactTitle: 'Let us connect',
       contactDesc: 'Feel free to reach out about internships, full-stack web projects, or collaboration opportunities.',
@@ -623,6 +627,21 @@
       .map((item) => {
         const isDone = item.status === 'completed';
         const href = urls[item.id] || `internship/index.html?id=${encodeURIComponent(item.id)}`;
+        const periodText = pick(item.period, lang);
+        const roleText = pick(item.role, lang);
+        const siteCount = Array.isArray(item.websites) ? item.websites.length : 0;
+
+        const metaHtml = periodText || roleText
+          ? `<div class="journey-meta">
+              ${periodText ? `<span class="journey-meta-item is-period"><i class="ri-calendar-line" aria-hidden="true"></i><span>${escapeHTML(periodText)}</span></span>` : ''}
+              ${roleText ? `<span class="journey-meta-item"><i class="ri-briefcase-4-line" aria-hidden="true"></i><span>${escapeHTML(roleText)}</span></span>` : ''}
+            </div>`
+          : '';
+
+        const sitesBadge = siteCount > 0
+          ? `<span class="chip">${escapeHTML(formatCopy(siteCount === 1 ? 'internSitesCountSingular' : 'internSitesCount', { count: siteCount }))}</span>`
+          : '';
+
         return `
           <a class="journey-card ${isDone ? '' : 'is-coming-soon'}" href="${href}">
             <div class="journey-card-top">
@@ -634,11 +653,15 @@
             </div>
             <h3>${escapeHTML(pick(item.title, lang))}</h3>
             <p class="journey-org">${escapeHTML(pick(item.organization, lang))}</p>
+            ${metaHtml}
             <p class="journey-summary">${escapeHTML(pick(item.summary, lang))}</p>
-            <span class="journey-cta">
-              ${escapeHTML(isDone ? t('viewInternship') : t('viewRoadmap'))}
-              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
-            </span>
+            <div class="journey-footer">
+              <span class="journey-cta">
+                ${escapeHTML(isDone ? t('viewInternship') : t('viewRoadmap'))}
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </span>
+              ${sitesBadge}
+            </div>
           </a>
         `;
       })
