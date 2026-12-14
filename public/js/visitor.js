@@ -20,6 +20,18 @@
     }
   }
 
+  function isAutomatedBot() {
+    try {
+      if (navigator.webdriver) return true;
+      if (document.visibilityState === 'prerender') return true;
+      const ua = navigator.userAgent || '';
+      if (!ua) return true;
+      return /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|Chrome-Lighthouse|PageSpeed|Netlify|GTmetrix|Pingdom|UptimeRobot|StatusCake|bingpreview|facebookexternalhit|twitterbot|discordbot|linkedinbot|slackbot|whatsapp|telegrambot|applebot|googlebot|yandexbot|baiduspider|duckduckbot|semrushbot|ahrefsbot|mj12bot|petalbot|bytespider|\bbot\b|crawler|spider|prerender/i.test(ua);
+    } catch {
+      return false;
+    }
+  }
+
   function getSessionId() {
     try {
       let id = sessionStorage.getItem(SESSION_ID_KEY);
@@ -191,15 +203,19 @@
     initialized = true;
 
     const ignored = isIgnored();
+    const bot = isAutomatedBot();
+    const skipTrack = ignored || bot;
     try {
-      const stats = ignored ? await fetchReadOnlyStats() : await sendTrack(null);
+      const stats = skipTrack ? await fetchReadOnlyStats() : await sendTrack(null);
       notify({
         total: stats.total,
         viewingNow: stats.active,
         ready: true
       });
-      setupPresence(ignored);
-      setupHeartbeat(ignored);
+      if (!bot) {
+        setupPresence(ignored);
+        setupHeartbeat(ignored);
+      }
     } catch {
       // Analytics backend not deployed yet — stay silent without breaking UI
     }
@@ -207,7 +223,7 @@
   }
 
   async function trackProjectView(projectId) {
-    if (!projectId || isIgnored()) return;
+    if (!projectId || isIgnored() || isAutomatedBot()) return;
     if (viewedProjects.has(projectId)) return;
     viewedProjects.add(projectId);
     try {
@@ -221,6 +237,7 @@
   window.FolioVisitor = {
     IGNORE_KEY,
     isIgnored,
+    isAutomatedBot,
     init,
     trackProjectView,
     getStats: () => ({ ...latestStats })
